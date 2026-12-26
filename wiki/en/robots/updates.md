@@ -6,6 +6,10 @@ description: "Track Robot Assistant releases, Steam Workshop status, new sentine
 
 <ReleaseBadge mod="robots" />
 
+## Unreleased {#unreleased}
+
+- Open the same Manage windows in multiplayer as in single player. The server handles transfers. Closing the window or walking away returns held items to your main inventory. Overflow drops at your feet. On disconnect, held items drop where you left the world. `/robot` and `/vjra mine` remain available.
+
 ## 0.3.0 · 2026-12-20 {#v0-3-0}
 
 - All five robots now exchange every 100 coins deposited for one coin of the next denomination, up to platinum. They keep the original coins if there is no room for change.

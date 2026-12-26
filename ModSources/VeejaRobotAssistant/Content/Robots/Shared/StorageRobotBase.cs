@@ -267,6 +267,12 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
     public string CustomDisplayName => string.IsNullOrWhiteSpace(customName) ? NPC.TypeName : customName;
     public string CustomName => customName;
     public Item[] InventoryItems => inventory;
+    void IStorageRobot.ApplyRemoteInventory(Item[] items)
+    {
+        if (RobotUi.Remote && items.Length is >= RobotCargo.PageSize and <= RobotCargo.MaxSlots &&
+            items.Length % RobotCargo.PageSize == 0)
+            inventory = items;
+    }
     public bool ShowWorkArea => showWorkArea;
     protected int WorkRadius => workAreaRadius;
     protected int WorkHeight => workAreaHeight;
@@ -334,15 +340,7 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
     {
         if (firstButton)
         {
-            if (Main.netMode == NetmodeID.SinglePlayer)
-            {
-                ModContent.GetInstance<Common.UI.RobotManagementSystem>().Open(NPC.whoAmI);
-            }
-            else
-            {
-                Network.Request($"{NPC.whoAmI} status");
-                Main.npcChatText = Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.MultiplayerHelp", NPC.whoAmI);
-            }
+            ModContent.GetInstance<Common.UI.RobotManagementSystem>().Open(NPC.whoAmI);
             return;
         }
 

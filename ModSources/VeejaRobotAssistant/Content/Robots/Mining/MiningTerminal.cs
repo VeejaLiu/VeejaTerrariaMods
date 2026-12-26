@@ -95,7 +95,11 @@ public abstract class MiningControlTile : ModTile
 
         Tile part = Main.tile[i, j];
         Point desk = new(i - part.TileFrameX / 18, j - part.TileFrameY / 18);
-        if (Main.netMode == NetmodeID.MultiplayerClient) { Network.Console(desk); return true; }
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            RobotUi.OpenMine(desk, -1);
+            return true;
+        }
         if (Current.Connect(desk)) ModContent.GetInstance<MiningUI>().Open();
         return true;
     }
@@ -299,7 +303,11 @@ public sealed class MiningTerminal : ModNPC
             Vector2 pos = unit?.Position ?? station.Home;
             int id = NPC.NewNPC(new Terraria.DataStructures.EntitySource_Misc("Mine"), (int)pos.X, (int)pos.Y,
                 ModContent.NPCType<MiningTerminal>());
-            if (id < Main.maxNPCs && Main.npc[id].ModNPC is MiningTerminal terminal) terminal.Unit = unit;
+            if (id < Main.maxNPCs && Main.npc[id].ModNPC is MiningTerminal terminal)
+            {
+                terminal.Unit = unit;
+                terminal.NPC.netUpdate = true;
+            }
         }
         foreach (var unit in station.Fleet) Spawn(unit);
     }
@@ -338,7 +346,7 @@ public sealed class MiningTerminal : ModNPC
         return false;
     }
 
-    public override bool CanChat() => Main.netMode == NetmodeID.SinglePlayer;
+    public override bool CanChat() => RobotUi.Remote || Unit != null;
     public override string GetChat() => Text("Robot");
     public override void SetChatButtons(ref string button, ref string button2)
     {
@@ -348,8 +356,9 @@ public sealed class MiningTerminal : ModNPC
 
     public override void OnChatButtonClicked(bool firstButton, ref string shop)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer || Unit == null || Main.LocalPlayer.talkNPC != NPC.whoAmI) return;
-        if (firstButton) ModContent.GetInstance<MiningUI>().Open();
+        if (Main.LocalPlayer.talkNPC != NPC.whoAmI) return;
+        if (firstButton && RobotUi.Remote) RobotUi.OpenNpc(NPC.whoAmI, UiKind.Mine);
+        else if (firstButton) ModContent.GetInstance<MiningUI>().Open();
         else ModContent.GetInstance<MiningUI>().RequestRecall(this);
     }
 }

@@ -61,7 +61,7 @@ Garden and Woodland Sentinels can pick up visible drops just beyond the work are
 - [Mining Sentinel](./mining.md) — Mining Control Computer, shared pickaxe, shaft planning and fleet upgrades
 - [Combat Sentinel](./combat.md) — MK-I to MK-III chassis, four chip families, escort and patrol
 - [Crafting & Calculator](./craft.md) — All 18 item recipes and material total calculator
-- [Multiplayer](./online.md) — Server requirements and shared `/robot` chat commands
+- [Multiplayer](./online.md) — Server requirements, Manage windows and shared `/robot` chat commands
 - [Installation](./install.md) — Steam Workshop subscription, local builds and server setup
 - [FAQ](./faq.md) — Troubleshooting rebuilds, shared pickaxes, chip gems and unfavorited items
 - [Updates & Migration](./updates.md) — Version history and save migration notes

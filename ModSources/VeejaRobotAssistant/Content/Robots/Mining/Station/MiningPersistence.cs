@@ -22,6 +22,10 @@ public sealed partial class MiningStation
         room = null;
         legacy = false;
         Fleet.Clear();
+        clientRecords.Clear();
+        clientStock = clientStorage = null;
+        clientReclaim = clientComplete = false;
+        clientBranch = clientIron = clientGold = 0;
         CancelDispatch();
         bypassPending = false;
         obstacleChecks.Clear();

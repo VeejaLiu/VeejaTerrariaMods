@@ -81,7 +81,7 @@ description: "了解花圃巡卫的部署方法、均衡种植与原地补种策
 
 ## 联机 {#multiplayer}
 
-附近玩家可先输入 `/robot status` 查询编号，再用 `/robot <编号> area`、`/robot <编号> put`、`/robot <编号> take`、`/robot <编号> cargo` 共享管理。详见[多人联机与命令](./online.md)。
+附近玩家可右键打开与单人相同的「管理」窗口，也可先输入 `/robot status` 再用命令共享管理。详见[多人联机与命令](./online.md)。
 
 ## 相关页面 {#related}
 

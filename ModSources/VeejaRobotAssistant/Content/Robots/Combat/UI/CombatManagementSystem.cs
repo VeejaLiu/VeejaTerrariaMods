@@ -29,10 +29,12 @@ public sealed class CombatManagementSystem : ModSystem
     private int noticeTicks;
 
     internal bool IsOpenFor(CombatSentinel robot) => ReferenceEquals(current, robot);
+    internal bool IsManagingInventory() =>
+        userInterface?.CurrentState is CombatState { UsesInventory: true } && current is CombatSentinel;
     internal bool HandleShiftDeposit(ref Item item)
     {
         if (userInterface?.CurrentState is not CombatState { UsesInventory: true } ||
-            current is not CombatSentinel robot || !Main.playerInventory || !robot.CanManage(Main.LocalPlayer))
+            current is not CombatSentinel robot || !Main.playerInventory || !robot.InReach(Main.LocalPlayer))
             return false;
         if (robot.Kit.Deposit(ref item))
             SoundEngine.PlaySound(SoundID.Grab);
@@ -46,13 +48,14 @@ public sealed class CombatManagementSystem : ModSystem
 
     internal void Open(CombatSentinel robot)
     {
-        if (!robot.CanManage(Main.LocalPlayer))
+        if (!robot.InReach(Main.LocalPlayer))
             return;
         current = robot;
         userInterface ??= new UserInterface();
         userInterface.SetState(new CombatState(this, robot));
         clearChat = true;
         noticeTicks = 0;
+        RobotUi.OpenNpc(robot.NPC.whoAmI, UiKind.Combat);
     }
 
     private void Close()
@@ -60,6 +63,7 @@ public sealed class CombatManagementSystem : ModSystem
         if (userInterface?.CurrentState is CombatState state) state.RestoreInventory();
         current = null;
         userInterface?.SetState(null);
+        RobotUi.Close();
     }
 
     private static void CloseChat()
@@ -82,7 +86,8 @@ public sealed class CombatManagementSystem : ModSystem
         {
             pendingRecall = null;
             CloseChat();
-            recall.Recall(Main.LocalPlayer);
+            if (RobotUi.Remote) RobotUi.Recall(recall.NPC.whoAmI, UiKind.Combat);
+            else recall.Recall(Main.LocalPlayer);
         }
         if (current is not CombatSentinel robot)
             return;
@@ -91,8 +96,9 @@ public sealed class CombatManagementSystem : ModSystem
             CloseChat();
             clearChat = false;
         }
-        if ((userInterface?.CurrentState is CombatState { UsesInventory: true } && !Main.playerInventory) ||
-            Main.LocalPlayer.chest != -1 || Main.LocalPlayer.talkNPC >= 0 || !robot.CanManage(Main.LocalPlayer) ||
+        if (RobotUi.Remote && !RobotUi.SessionOpen ||
+            (userInterface?.CurrentState is CombatState { UsesInventory: true } && !Main.playerInventory) ||
+            Main.LocalPlayer.chest != -1 || Main.LocalPlayer.talkNPC >= 0 || !robot.InReach(Main.LocalPlayer) ||
             (Main.keyState.IsKeyDown(Keys.Escape) && !Main.oldKeyState.IsKeyDown(Keys.Escape)))
         {
             Close();
@@ -117,7 +123,7 @@ public sealed class CombatManagementSystem : ModSystem
 
     private bool DrawLayer()
     {
-        if (current is not CombatSentinel robot || !robot.CanManage(Main.LocalPlayer))
+        if (current is not CombatSentinel robot || !robot.InReach(Main.LocalPlayer))
             return true;
         try { userInterface?.Draw(Main.spriteBatch, new GameTime()); }
         catch (Exception error) { HandleError(error); }
@@ -190,9 +196,20 @@ public sealed class CombatManagementSystem : ModSystem
             Select(Page.Equipment);
         }
 
+        private int shownTier, shownLevel;
+
+        public override void Update(GameTime gameTime)
+        {
+            if (RobotUi.Remote && page is Page active && (shownTier != kit.Tier || shownLevel != kit.CargoLevel))
+                Select(active, true);
+            base.Update(gameTime);
+        }
+
         private void Select(Page next, bool refresh = false)
         {
             if (page == next && !refresh) return;
+            shownTier = kit.Tier;
+            shownLevel = kit.CargoLevel;
             bool hadInventory = UsesInventory;
             page = next;
             if (!UsesInventory) RestoreInventory();
@@ -254,7 +271,11 @@ public sealed class CombatManagementSystem : ModSystem
                 Place(content, new RobotButton(() => "›", () => TurnPage(1)), 216, 110, 36, 30);
             }
             Place(content, new RobotButton(() => Text(kit.AutoLoot ? "LootOn" : "LootOff"),
-                () => kit.AutoLoot = !kit.AutoLoot), 260, 110, 158, 30);
+                () =>
+                {
+                    if (RobotUi.Remote) RobotUi.CombatSet(3, (byte)(kit.AutoLoot ? 0 : 1));
+                    else kit.AutoLoot = !kit.AutoLoot;
+                }), 260, 110, 158, 30);
             content.Append(new RobotLabel(424, 114, 140, () =>
             {
                 int used = 0;
@@ -281,15 +302,37 @@ public sealed class CombatManagementSystem : ModSystem
                     x += 152;
                 }
             }
-            Choices(0, "ModeLabel", () => kit.Mode, v => kit.Mode = v);
-            Choices(43, "PriorityLabel", () => kit.Priority, v => kit.Priority = v);
+            Choices(0, "ModeLabel", () => kit.Mode, v =>
+            {
+                if (RobotUi.Remote) RobotUi.CombatSet(0, (byte)v);
+                else { kit.Mode = v; robot.FollowName = Main.LocalPlayer.name; robot.Reanchor(); }
+            });
+            Choices(43, "PriorityLabel", () => kit.Priority, v =>
+            {
+                if (RobotUi.Remote) RobotUi.CombatSet(1, (byte)v);
+                else kit.Priority = v;
+            });
             Section(0, 88, 576, 98);
             content.Append(new RobotLabel(12, 101, 260, () => Text("Anchor", (int)robot.Anchor.X / 16, (int)robot.Anchor.Y / 16)));
-            Place(content, new RobotButton(() => Text("Reanchor"), robot.Reanchor), 12, 139, 260, 32);
+            Place(content, new RobotButton(() => Text("Reanchor"), () =>
+            {
+                if (RobotUi.Remote) RobotUi.CombatSet(4, 0);
+                else robot.Reanchor();
+            }), 12, 139, 260, 32);
             content.Append(new RobotLabel(292, 101, 272, () => Text("PatrolRadius"), color: Accent));
-            Place(content, new RobotButton(() => "−", () => kit.PatrolTiles = Math.Max(6, kit.PatrolTiles - 2)), 292, 139, 40, 32);
+            Place(content, new RobotButton(() => "−", () =>
+            {
+                int next = Math.Max(6, kit.PatrolTiles - 2);
+                if (RobotUi.Remote) RobotUi.CombatSet(2, (byte)next);
+                else kit.PatrolTiles = next;
+            }), 292, 139, 40, 32);
             content.Append(new RobotLabel(336, 144, 184, () => Text("Range", kit.PatrolTiles)));
-            Place(content, new RobotButton(() => "+", () => kit.PatrolTiles = Math.Min(40, kit.PatrolTiles + 2)), 524, 139, 40, 32);
+            Place(content, new RobotButton(() => "+", () =>
+            {
+                int next = Math.Min(40, kit.PatrolTiles + 2);
+                if (RobotUi.Remote) RobotUi.CombatSet(2, (byte)next);
+                else kit.PatrolTiles = next;
+            }), 524, 139, 40, 32);
         }
 
         private void Upgrades()
@@ -309,6 +352,11 @@ public sealed class CombatManagementSystem : ModSystem
             {
                 Place(content, new RobotButton(() => Cargo("FishExpand", RobotCargo.Capacity(level + 1)), () =>
                 {
+                    if (RobotUi.Remote)
+                    {
+                        RobotUi.CombatCargo(level);
+                        return;
+                    }
                     if (kit.CargoLevel != level || !robot.UpgradeCargo(Main.LocalPlayer))
                     {
                         SoundEngine.PlaySound(SoundID.MenuClose);
@@ -328,6 +376,7 @@ public sealed class CombatManagementSystem : ModSystem
             }
             Place(content, new RobotButton(() => Text(kit.Tier == 1 ? "UpgradeToII" : "UpgradeToIII"), () =>
             {
+                if (RobotUi.Remote) { RobotUi.CombatUpgrade(kit.Tier); return; }
                 if (!robot.Upgrade(Main.LocalPlayer)) { owner.Notify("KitMissing"); return; }
                 SelectAfterUpgrade();
             }), 0, 102, 362, 36);
@@ -357,13 +406,31 @@ public sealed class CombatManagementSystem : ModSystem
 
     private sealed class EquipmentSlot(CombatManagementSystem owner, CombatSentinel robot, int index) : UIElement
     {
+        public override void RightMouseDown(UIMouseEvent evt)
+        {
+            base.RightMouseDown(evt);
+            if (RobotUi.Remote && robot.Kit.IsUnlocked(index))
+                RobotUi.Click(UiStore.Combat, index, UiClick.Right);
+        }
+
         public override void LeftMouseDown(UIMouseEvent evt)
         {
             base.LeftMouseDown(evt);
             if (!robot.Kit.IsUnlocked(index))
                 return;
             ref Item item = ref robot.Kit.Items[index];
-            if (index >= CombatLoadout.BackpackStart && ItemSlot.ShiftInUse && Main.mouseItem.IsAir && !item.IsAir)
+            if (RobotUi.Remote)
+            {
+                if (index >= CombatLoadout.BackpackStart && ItemSlot.ShiftInUse && RobotUi.Cursor.IsAir && !item.IsAir)
+                    RobotUi.Click(UiStore.Combat, index, UiClick.Shift);
+                else if (!robot.Kit.Accepts(index, RobotUi.Cursor))
+                    owner.Notify(index < CombatLoadout.AmmoStart ? "WeaponRejected" :
+                        index >= CombatLoadout.BackpackStart ? "BackpackRejected" : "SlotRejected");
+                else
+                    RobotUi.Click(UiStore.Combat, index, UiClick.Left);
+                return;
+            }
+            if (index >= CombatLoadout.BackpackStart && ItemSlot.ShiftInUse && RobotUi.Cursor.IsAir && !item.IsAir)
             {
                 item = Main.LocalPlayer.GetItem(Main.myPlayer, item.Clone(),
                     GetItemSettings.InventoryEntityToPlayerInventorySettings);

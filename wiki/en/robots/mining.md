@@ -48,7 +48,7 @@ The three panel captures below use the English 0.2.1 development interface with 
 
 ## Inspect a miner’s pack {#cargo}
 
-In single player, talk to a miner and choose **Mine controls** to see its pack. From the computer, open **Miner packs** and select a number.
+Talk to the miner you want to inspect and choose **Pack**. Use the arrows to page through its read-only inventory. Stand near the Mining Control Computer to manage the mine and supplies.
 
 ![Miner packs with miner 1 selected, eight of twenty slots occupied and page arrows highlighted](/ui/cargo.png)
 
@@ -118,7 +118,7 @@ Former drill levels were replaced by the shared pickaxe slot; insert a pickaxe u
 
 ## Multiplayer {#multiplayer}
 
-Hold an unfavorited pickaxe near the Mining Control Computer and run `/vjra mine pick` to equip or swap it, `/vjra mine unpick` to remove it, and `/vjra mine status` to check fleet stats. See [Multiplayer](./online.md).
+Right-click the Mining Control Computer to manage the mine. Approach a miner to view its pack or recall it. You can also hold an unfavorited pickaxe and use `/vjra mine pick`, `/vjra mine unpick` and `/vjra mine status`. See [Multiplayer](./online.md).
 
 ## Related pages {#related}
 

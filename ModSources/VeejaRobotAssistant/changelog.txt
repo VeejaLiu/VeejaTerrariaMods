@@ -1,3 +1,9 @@
+Unreleased / 未发布
+
+- Open the same Manage windows in multiplayer as in single player. The server handles transfers. Closing the window or walking away returns held items to your main inventory. Overflow drops at your feet. On disconnect, held items drop where you left the world. /robot and /vjra mine remain available.
+
+- 联机可打开与单人相同的管理窗口。服务器负责物品转移。关闭窗口或走远时，手上物品会放回主背包，放不下的部分掉在脚边。断线时，手上物品会掉在角色离线的位置。/robot 与 /vjra mine 仍可使用。
+
 0.3.0 (Submitted / 提交于 2026-12-20)
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · tModLoader 2026.10.3.1 · [Source 9b50157](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/9b50157c946c74e1adf26782d2005cffc8ab54d6) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.3.0)
 SHA-256 `0adc8d33b641b19debb47408c3459045216363f7937c68171803cc56eb0588ed`

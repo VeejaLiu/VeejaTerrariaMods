@@ -22,7 +22,7 @@ Upgrades, manual repairs and the shared pickaxe slot only accept [unfavorited](.
 
 ## Do friends need to install Robot Assistant in multiplayer? {#multiplayer-share}
 
-Yes. The server and every connected client must run matching builds. Nearby teammates can run `/robot status` to list active IDs, then use `/robot <id> take`, `/robot <id> recall` or `/vjra mine` to collaborate; see [Multiplayer](./online.md) for all commands.
+Yes. The server and every connected client must run matching builds. Nearby teammates can open **Manage** the same way as in single player, or run `/robot status` and use commands; see [Multiplayer](./online.md).
 
 ---
 

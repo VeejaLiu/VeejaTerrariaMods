@@ -16,7 +16,7 @@ description: "Subscribe to Robot Assistant on Steam Workshop, install local .tmo
 
 - Robot Assistant runs on **both client and server**. Hosts, dedicated servers and all connected players must run the **exact same version**.
 - When testing unreleased builds in multiplayer, compare the SHA-256 checksum of `VeejaRobotAssistant.tmod` across server and clients.
-- See [Multiplayer](./online.md) for ownership rules and shared commands.
+- Nearby players can open the same Manage windows as in single player. See [Multiplayer](./online.md) for ownership rules and shared commands.
 
 ## Local packages and source builds {#source}
 

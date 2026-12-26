@@ -33,7 +33,11 @@ From this project directory run `python3 tools/check_robot_art.py`, `python3 too
 
 The management panel must block world interaction while open, close with `Esc`, and hide the work-area overlay when closed. Rendering code must own its SpriteBatch `Begin`/`End` pair and keep an error boundary around optional overlays, because an invalid world-draw call can crash the game.
 
-## Combat Sentinel (single player)
+In multiplayer, `RobotUi` keeps one server session per viewer. A request carries a session number and slot or action parameters. The client draws the held item without putting it in the vanilla cursor. The server checks the current NPC instance or console, range and player state before applying an action. It closes inactive sessions after 300 ticks. See [multiplayer](multiplayer.md) for overflow and disconnect behavior.
+
+Mining sends the selected pack and fleet summaries only to the viewer. A runtime miner ID keeps the selected pack stable across refreshes and fleet changes. The server omits unchanged periodic replies and splits large replies into ordered chunks.
+
+## Combat Sentinel
 
 The combat chassis is separate from `StorageRobotBase`: it does not scan farms, handle
 worker inventory packets, or use the worker HP system. Storage workers intercept lethal hits in CheckDead and retain their NPC through a server-authoritative rebuild. The remaining ticks persist with the deployed NPC or folded item. `CombatLoadout`
@@ -50,7 +54,7 @@ All five folded recipes call `RobotRecipes.Specialize`. A blank chassis is a cra
 
 `RobotCargo` saves empty slots too, so old inventory lengths determine capacity. Preserve excess items separately. `RobotMovement` defines speed percentages. `UpgradeBars` checks costs before consuming eligible stacks. Mining supplies its own station storage and persists fleet levels per world. Combat retains its equipment, fixed backpack and retrofit tiers.
 
-The mining station owns one serialized Item. Single-player cursor exchange and multiplayer commands both use `ExchangePickaxe`. The station reads pick power and use time directly. A separate player object isolates the hit buffer for Terraria's internal `GetPickaxeDamage` method. Recheck that signature when upgrading tModLoader. Normal terrain breaks after the number of hits needed for 100 damage. Fast mining remains a developer test setting.
+The mining station owns one serialized Item. Cursor exchange in Manage and the multiplayer commands both use `ExchangePickaxe`. The station reads pick power and use time directly. A separate player object isolates the hit buffer for Terraria's internal `GetPickaxeDamage` method. Recheck that signature when upgrading tModLoader. Normal terrain breaks after the number of hits needed for 100 damage. Fast mining remains a developer test setting.
 
 ## Testing
 

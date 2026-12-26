@@ -66,6 +66,7 @@ public sealed partial class RobotManagementSystem : ModSystem
         closeChatNextUpdate = true;
         storageState?.Open();
         userInterface?.SetState(storageState);
+        RobotUi.OpenNpc(npcIndex, UiKind.Worker);
     }
 
     public override void OnWorldUnload()
@@ -90,6 +91,7 @@ public sealed partial class RobotManagementSystem : ModSystem
         closeChatNextUpdate = false;
         storageOpen = false;
         userInterface?.SetState(null);
+        RobotUi.Close();
     }
 
     public static bool IsOpenFor(int npcIndex)
@@ -128,6 +130,8 @@ public sealed partial class RobotManagementSystem : ModSystem
         if (robot is null || item.IsAir || !IsWarehouseOpen())
             return false;
 
+        if (RobotUi.Remote)
+            return false;
         if (robot is FishingSentinelRobot angler && (storageState?.InTackle == true ||
             item.fishingPole > 0 || item.bait > 0))
             return angler.Tackle.Deposit(item);
@@ -142,7 +146,8 @@ public sealed partial class RobotManagementSystem : ModSystem
     {
         if (!storageOpen)
             return;
-        if (!HasOpenRobot() || Main.LocalPlayer.dead || (storageState?.InWarehouse == true && !Main.playerInventory
+        if (RobotUi.Remote && !RobotUi.SessionOpen ||
+            !HasOpenRobot() || Main.LocalPlayer.dead || (storageState?.InWarehouse == true && !Main.playerInventory
             && !storageState.LiveWarehouse)
             || (!closeChatNextUpdate && (Main.LocalPlayer.talkNPC >= 0 || Main.LocalPlayer.chest != -1)))
         {

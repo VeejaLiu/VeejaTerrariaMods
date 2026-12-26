@@ -45,7 +45,7 @@ Combat Sentinels inherit the deployer’s active enemy banner bonuses to damage 
 
 ## Storage upgrades {#storage}
 
-Open **Manage → Upgrades** at any chassis tier. Spend 8 Iron or Lead Bars to expand from 20 to 40 slots, then 8 Gold or Platinum Bars to reach 60. Mix either pair. Use the arrows on the Equipment page to switch between pages of 20 slots. In multiplayer, use `/robot 5 cargo` with the actual NPC ID.
+Open **Manage → Upgrades** at any chassis tier. Spend 8 Iron or Lead Bars to expand from 20 to 40 slots, then 8 Gold or Platinum Bars to reach 60. Mix either pair. Use the arrows on the Equipment page to switch between pages of 20 slots. In multiplayer, expand from the same Upgrades page or use `/robot 5 cargo` with the actual NPC ID.
 
 ## Auto-loot {#auto-loot}
 
@@ -57,7 +57,7 @@ Sentinels approach the nearest drop. Once a normal drop is drawn within 8 tiles,
 
 All unlocked backpack pages are used. Excess stays on the ground. Player drops, health and mana pickups, boss treasure bags and private drops are excluded.
 
-In multiplayer, use `/robot 5 loot off` or `/robot 5 loot on`. Replace 5 with the robot’s NPC ID.
+In multiplayer, toggle auto-loot on the same Equipment page or use `/robot 5 loot off` and `/robot 5 loot on`. Replace 5 with the robot’s NPC ID.
 
 ## Settings {#settings}
 
@@ -126,7 +126,7 @@ Yes. Diamonds can replace any or all three required gems when upgrading a level 
 
 ## Multiplayer {#multiplayer}
 
-Find the sentinel ID with `/robot status`. For robot 5, run `/robot 5 mode patrol` and `/robot 5 range 24` to set a **24-tile** patrol radius (allowed range **6–40 tiles**). See [Multiplayer](./online.md).
+Nearby players can right-click **Manage** the same way as in single player to equip weapons and change modes. You can also run `/robot status` and commands such as `/robot 5 mode patrol`. See [Multiplayer](./online.md).
 
 ## Related pages {#related}
 

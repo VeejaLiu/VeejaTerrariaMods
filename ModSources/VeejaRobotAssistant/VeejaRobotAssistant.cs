@@ -25,7 +25,8 @@ public sealed class VeejaRobotAssistant : Mod
 		Control,
 		Console,
 		UpgradeCargo,
-		CombatBanners
+		CombatBanners,
+		Ui
 	}
 
 	// Recall/rename are dialogue interactions; anything beyond normal NPC chat range is rejected.
@@ -34,13 +35,21 @@ public sealed class VeejaRobotAssistant : Mod
 	public override void HandlePacket(BinaryReader reader, int whoAmI)
 	{
 		PacketType type = (PacketType)reader.ReadByte();
-		if (Main.netMode == NetmodeID.MultiplayerClient && type == PacketType.Slot)
+		if (Main.netMode == NetmodeID.MultiplayerClient)
 		{
-			Network.ReceiveSlot(reader);
+			if (type == PacketType.Slot)
+				Network.ReceiveSlot(reader);
+			else if (type == PacketType.Ui)
+				RobotUi.ReceiveClient(reader);
 			return;
 		}
 		if (Main.netMode != NetmodeID.Server || whoAmI < 0 || whoAmI >= Main.maxPlayers)
 			return;
+		if (type == PacketType.Ui)
+		{
+			RobotUi.ReceiveServer(Main.player[whoAmI], reader);
+			return;
+		}
 
 		Player sender = Main.player[whoAmI];
 		if (type == PacketType.CombatBanners)

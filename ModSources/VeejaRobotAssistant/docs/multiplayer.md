@@ -1,8 +1,8 @@
 # Multiplayer testing · 联机测试
 
-Use the same Robot Assistant build on the server and all clients. Test with a disposable world and characters. Robots and the mine are shared. Nearby players can transfer items and recall robots. Use this build on a trusted server. The single-player management windows still use their original controls.
+Use the same Robot Assistant build on the server and all clients. Test with a disposable world and characters. Robots and the mine are shared. Nearby players can open the same Manage windows as in single player, transfer items and recall robots. Chat commands remain available. Use this build on a trusted server.
 
-服务端与所有客户端要使用同一份机器人模组。请先用测试角色和测试世界。机器人和采矿站为共享资源，附近玩家可存取、召回。当前仅建议在可信好友之间测试。单人管理窗口保持原有操作，联机用聊天命令管理。
+服务端与所有客户端要使用同一份机器人模组。请先用测试角色和测试世界。机器人和采矿站为共享资源。附近玩家可像单人一样打开管理窗口、存取物品并召回，也可继续使用聊天命令。当前仅建议在可信好友之间测试。
 
 | Chat command | Behavior / 用途 |
 | --- | --- |
@@ -23,6 +23,10 @@ Use the same Robot Assistant build on the server and all clients. Test with a di
 | `/robot 5 priority nearest` / `strongest` / `boss` | Combat priority. 选择目标优先级。 |
 | `/robot 5 recall` | Fold a worker or combat robot. 召回前请预留背包空位，工作机器人会掉落折叠物品。 |
 
+The server handles transfers. Closing the window or walking away returns held items to your main inventory. Overflow drops at your feet. On disconnect, held items drop where you left the world.
+
+服务器负责物品转移。关闭窗口或走远时，手上物品会放回主背包，放不下的部分掉在脚边。断线时，手上物品会掉在角色离线的位置。
+
 ## Mining / 采矿
 
 `/vjra mine` works in both modes. 单人和多人均可使用。
@@ -33,7 +37,7 @@ Right-click a computer in an enclosed control room with walls, a door and an unl
 - `/vjra mine stop` pauses work. Resume with `/vjra mine start` to keep the saved depth and reach. 首次省略参数时使用深度 30、单侧长度 20。已有矿井沿用原参数。
 - `/vjra mine pick` installs the held unfavorited pickaxe and returns the old tool to the same slot. `/vjra mine unpick` needs an empty slot and pauses mining. 手持未收藏的镐换装，旧镐回到手持栏。卸下需要一个空位，矿队会暂停。
 - `/vjra mine status` shows the shared tool, power and ticks per hit. 查看共享镐、镐力和每击间隔。
-- `/vjra mine supply` deposits held supplies. `/vjra mine upgrade movement` and `/vjra mine upgrade cargo` consume 15 Iron/Lead or 15 Gold/Platinum Bars from closed storage. 全队移速和仓库分别升至三级，依次消耗 15 铁/铅锭、15 金/铂金锭。
+- `/vjra mine supply` deposits held supplies. `/vjra mine upgrade movement` and `/vjra mine upgrade cargo` consume 15 Iron/Lead or 15 Gold/Platinum Bars from your inventory first, then closed linked chests. 全队移速和仓库分别升至三级，依次消耗 15 铁/铅锭、15 金/铂金锭。先用操作玩家的背包，再用已关闭的关联箱子。
 - `/vjra mine recall` recalls the last miner. Use `/vjra mine recall 1` to recall the first miner. 省略序号时取回最后一台。
 - `/vjra mine stock` lists supply rows. `/vjra mine take 1 2` withdraws row 1, column 2. 查询补给后按行和列取回整组物品，序号从 1 开始。
 - `/vjra mine import` moves eligible supplies from closed storage, excluding keys. 从已关闭的箱子导入补给，保留钥匙。

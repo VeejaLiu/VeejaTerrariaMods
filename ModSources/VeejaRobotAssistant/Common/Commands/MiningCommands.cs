@@ -78,7 +78,7 @@ internal static partial class Network
 #endif
         if (action == "upgrade" && args.Length == 3 &&
             Enum.TryParse<MiningStation.Part>(args[2], true, out var part) && Enum.IsDefined(part))
-            station.Upgrade(part);
+            station.Upgrade(part, p);
         if (action == "supply" && sameStack && station.CheckRoom(false))
         {
             station.DepositSupply(p.HeldItem);

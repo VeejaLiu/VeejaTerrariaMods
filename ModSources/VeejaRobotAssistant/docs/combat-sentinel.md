@@ -1,6 +1,6 @@
 # Combat Sentinel · 战斗哨兵
 
-In multiplayer, the server manages equipment, targeting and formations. Use the [multiplayer commands](multiplayer.md) to control individual robots. The panel instructions below apply to single player.
+In multiplayer, the server manages equipment, targeting and formations. Nearby players open the same Manage panel as in single player. [Chat commands](multiplayer.md) remain available.
 
 ## Get started
 

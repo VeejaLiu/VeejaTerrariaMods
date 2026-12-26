@@ -17,9 +17,9 @@ public sealed partial class MiningUI
         orig(brightness, color, lines, first, second);
         Player player = Main.LocalPlayer;
         int index = player.talkNPC;
-        if (Main.netMode != NetmodeID.SinglePlayer || (uint)index >= Main.maxNPCs ||
-            !Main.npc[index].active || Main.npc[index].ModNPC is not MiningTerminal { Unit: Miner unit } ||
-            !Current.Fleet.Contains(unit) || first != Text("Manage") || second != Text("Recall")) return;
+        if ((uint)index >= Main.maxNPCs ||
+            !Main.npc[index].active || Main.npc[index].ModNPC is not MiningTerminal terminal ||
+            (!RobotUi.Remote && (terminal.Unit == null || !Current.Fleet.Contains(terminal.Unit))) || first != Text("Manage") || second != Text("Recall")) return;
 
         // Vanilla exposes two actions plus Close. Align the extra action with the same row.
         string label = Text("TabCargo");
@@ -34,6 +34,7 @@ public sealed partial class MiningUI
         player.mouseInterface = true;
         if (!Main.mouseLeft || !Main.mouseLeftRelease) return;
         Main.mouseLeftRelease = false;
-        Open(unit);
+        if (RobotUi.Remote) RobotUi.OpenMine(Point.Zero, index);
+        else Open(terminal.Unit);
     }
 }

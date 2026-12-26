@@ -216,7 +216,12 @@ public sealed partial class RobotManagementSystem
         {
             Button(LiveWarehouse ? 8 : 148, 196, 280, () => Text(equipment ? "UnequipTackle" : "TakeAllFish"), () =>
             {
-                if (owner.GetRobot() != fish || Main.netMode != NetmodeID.SinglePlayer || !Main.mouseItem.IsAir) return;
+                if (owner.GetRobot() != fish || !RobotUi.Cursor.IsAir) return;
+                if (RobotUi.Remote)
+                {
+                    RobotUi.WithdrawAll(equipment);
+                    return;
+                }
                 var (moved, remaining) = WithdrawAll(fish, equipment);
                 if (moved) SoundEngine.PlaySound(SoundID.Grab);
                 if (remaining) Main.NewText(Text("FishLeftovers"), Color.Gold);
@@ -224,7 +229,7 @@ public sealed partial class RobotManagementSystem
             if (LiveWarehouse)
                 Button(300, 196, 268, () => Text(Main.playerInventory ? "WatchFishing" : "TransferFishing"), () =>
                 {
-                    if (!Main.mouseItem.IsAir) return;
+                    if (!RobotUi.Cursor.IsAir) return;
                     openedInventory = Main.playerInventory = !Main.playerInventory;
                 });
         }

@@ -22,6 +22,7 @@ internal sealed class MiningSupplyPanel : MineSection
         Append(new MineLabel(106, 6, 248, () => Text("SupplyTransfer")));
         var import = new RobotButton(() => Text("ImportSupplies"), () =>
         {
+            if (RobotUi.Remote) { RobotUi.Mine(MineAction.Import); return; }
             int count = Current.ImportSupplies();
             Notify(Text(count > 0 ? "SuppliesMoved" : "NoSuppliesMoved", count));
             if (count > 0) SoundEngine.PlaySound(SoundID.Grab);
@@ -79,14 +80,34 @@ internal sealed class MiningSupplyPanel : MineSection
             try
             {
                 Main.inventoryScale = GetDimensions().Width / 52f;
-                if (IsMouseHovering && Current.Connected && Main.netMode == NetmodeID.SinglePlayer)
+                if (IsMouseHovering && Current.Connected)
                 {
-                    if (!Main.mouseItem.IsAir && SupplyRow(Main.mouseItem) != row)
+                    if (!RobotUi.Cursor.IsAir && SupplyRow(RobotUi.Cursor) != row)
                     {
                         if (Main.mouseLeft && Main.mouseLeftRelease)
                             panel.Notify(Text("SupplyRowOnly", Text(Labels[row])));
                     }
-                    else if (ItemSlot.ShiftInUse && Main.mouseItem.IsAir)
+                    else if (RobotUi.Remote)
+                    {
+                        int slot = row * SupplyColumns + col;
+                        if (ItemSlot.ShiftInUse && Main.mouseLeft && Main.mouseLeftRelease && !item.IsAir)
+                        {
+                            RobotUi.Click(UiStore.Supplies, slot, UiClick.Shift);
+                            Main.mouseLeftRelease = false;
+                        }
+                        else if (Main.mouseLeft && Main.mouseLeftRelease)
+                        {
+                            RobotUi.Click(UiStore.Supplies, slot, UiClick.Left);
+                            Main.mouseLeftRelease = false;
+                        }
+                        else if (Main.mouseRight && Main.mouseRightRelease)
+                        {
+                            RobotUi.Click(UiStore.Supplies, slot, UiClick.Right);
+                            Main.mouseRightRelease = false;
+                        }
+                        ItemSlot.MouseHover(ref item, ItemSlot.Context.BankItem);
+                    }
+                    else if (ItemSlot.ShiftInUse && RobotUi.Cursor.IsAir)
                     {
                         if (Main.mouseLeft && Main.mouseLeftRelease && !item.IsAir)
                         {

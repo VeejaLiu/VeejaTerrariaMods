@@ -6,11 +6,11 @@
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [Guide](https://veejaliu.github.io/VeejaTerrariaMods/en/robots/) · [中文指南](https://veejaliu.github.io/VeejaTerrariaMods/robots/)
 
-Craft a **Blank Robot** at an Iron or Lead Anvil. Add materials at the same anvil to choose a permanent specialty. Deploy the folded robot and open **Manage** in single player.
+Craft a **Blank Robot** at an Iron or Lead Anvil. Add materials at the same anvil to choose a permanent specialty. Deploy the folded robot and open **Manage**. Multiplayer uses the same windows; `/robot` remains available.
 
 All five robots exchange every 100 coins for one of the next denomination on deposit, up to platinum. If change needs more space, they keep the original coins.
 
-Drag the title bar to save a window position for each robot type on this device. Miners skip unnecessary access shafts when supplies run out or another crew opens the tunnel. Adjust mine depth and length per side with −10, +10 and +100 buttons. With ore tracking and flood prevention enabled, miners replace safe shoreline ore with one stone block per tile as they mine it. Robot Settings groups local preferences and mining automation. Server Settings allows 1–32 deployed miners per world (default 8). In single player, right-click a miner and choose Pack to inspect its cargo. Flying robots light up nearby terrain with their thrusters. The glow softens while hovering.
+Drag the title bar to save a window position for each robot type on this device. Miners skip unnecessary access shafts when supplies run out or another crew opens the tunnel. Adjust mine depth and length per side with −10, +10 and +100 buttons. With ore tracking and flood prevention enabled, miners replace safe shoreline ore with one stone block per tile as they mine it. Robot Settings groups local preferences and mining automation. Server Settings allows 1–32 deployed miners per world (default 8). Right-click a miner and choose Pack to inspect its cargo. Flying robots light up nearby terrain with their thrusters. The glow softens while hovering.
 
 | Robot | Getting started |
 | --- | --- |
@@ -22,7 +22,7 @@ Drag the title bar to save a window position for each robot type on this device.
 
 **Check the mining area first.** Miners can dismantle buildings and wiring.
 
-Use `/vjra mine status` near the computer in single player or multiplayer. In multiplayer, install the same build on the server and clients. Use `/robot status` for other robots. See the [command reference](docs/multiplayer.md).
+In multiplayer, install the same build on the server and clients, then open **Manage** near the robot. `/robot` and `/vjra mine` still work. See the [command reference](docs/multiplayer.md).
 
 ## Development
 

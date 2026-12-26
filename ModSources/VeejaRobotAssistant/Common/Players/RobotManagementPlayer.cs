@@ -19,9 +19,22 @@ public sealed class RobotManagementPlayer : ModPlayer
             return false;
 
         ref Item item = ref inventory[slot];
-        if (Main.netMode == NetmodeID.SinglePlayer && ModContent.GetInstance<MiningUI>().HandleShiftDeposit(item))
+        if (RobotUi.Remote)
+        {
+            if (!RobotUi.BlocksInventory || inventory != Player.inventory) return false;
+            bool mining = ModContent.GetInstance<MiningUI>().IsManagingInventory();
+            if (mining ||
+                ModContent.GetInstance<CombatManagementSystem>().IsManagingInventory() ||
+                RobotManagementSystem.IsWarehouseOpen())
+            {
+                RobotUi.ShiftDeposit(slot, mining && ModContent.GetInstance<MiningUI>().HandlingUpgrades);
+                return true;
+            }
+            return RobotUi.BlocksInventory;
+        }
+        if (ModContent.GetInstance<MiningUI>().HandleShiftDeposit(item))
             return true;
-        if (Main.netMode == NetmodeID.SinglePlayer && ModContent.GetInstance<CombatManagementSystem>().HandleShiftDeposit(ref item))
+        if (ModContent.GetInstance<CombatManagementSystem>().HandleShiftDeposit(ref item))
             return true;
         if (!RobotManagementSystem.IsWarehouseOpen() || item.IsAir || item.favorited)
             return false;

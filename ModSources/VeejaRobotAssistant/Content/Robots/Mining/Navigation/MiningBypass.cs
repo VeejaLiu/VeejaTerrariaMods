@@ -56,7 +56,8 @@ public sealed partial class MiningStation
     private LakeBypass? OreReturn => Repairing ? bypasses.Find(p => p.Complete &&
         p.OrePower > 0 && p.Opened == repairAt && repairAt < p.Bottom - 2) : null;
 
-    internal bool ReclaimingOre => OreReturn != null;
+    internal bool ReclaimingOre => Main.netMode == Terraria.ID.NetmodeID.MultiplayerClient ? clientReclaim : OreReturn != null;
+    private bool clientReclaim;
 
     private void TryReturnForOre()
     {

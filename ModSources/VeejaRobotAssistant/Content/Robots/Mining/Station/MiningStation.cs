@@ -227,7 +227,8 @@ public sealed partial class MiningStation : ModSystem
     private IEnumerable<Item[]> Storage() =>
         Connected && room != null ? room.Storage() : Enumerable.Empty<Item[]>();
 
-    internal string StockSummary() => StockMessage().ToString();
+    private NetworkText? clientStock, clientStorage;
+    internal string StockSummary() => (RobotUi.Remote ? clientStock : null)?.ToString() ?? StockMessage().ToString();
 
     internal static NetworkText MiningMessage(string key, params object[] args) =>
         NetworkText.FromKey("Mods.VeejaRobotAssistant.Mining." + key, args);
@@ -253,7 +254,9 @@ public sealed partial class MiningStation : ModSystem
         return MiningMessage("Stock", wood, stone, rope, torch, platforms);
     }
 
-    internal string StorageSummary()
+    internal string StorageSummary() => (RobotUi.Remote ? clientStorage : null)?.ToString() ?? StorageMessage().ToString();
+
+    private NetworkText StorageMessage()
     {
         int count = 0, free = 0, total = 0;
         foreach (var slots in Storage())
@@ -262,7 +265,7 @@ public sealed partial class MiningStation : ModSystem
             free += slots.Count(item => item.IsAir);
             total += slots.Length;
         }
-        return PendingStacks > 0 ? Text("Migrating", PendingStacks) : Text("Chests", count, free, total);
+        return PendingStacks > 0 ? MiningMessage("Migrating", PendingStacks) : MiningMessage("Chests", count, free, total);
     }
 
     internal void UnloadCargo(Item[] cargo)

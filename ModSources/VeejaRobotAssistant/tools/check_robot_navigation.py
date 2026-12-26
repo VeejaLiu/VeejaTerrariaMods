@@ -21,17 +21,35 @@ namespace Microsoft.Xna.Framework
     public readonly record struct Point(int X, int Y){public static Point Zero=>default;}
 }
 
+namespace Terraria.ID
+{
+    public static class TileID { public const int ClayPot=28, PlanterBox=380; }
+}
+
 namespace Terraria
 {
+    public class Player
+    {
+        public bool dead, ghost;
+        public Vector2 Center, velocity;
+    }
+    public static class Main { public static Player[] ActivePlayers = []; }
+    public readonly record struct Tile(bool HasTile, bool IsActuated, int TileType);
+    public static class Framing
+    {
+        public static Tile GetTileSafely(int x, int y) =>
+            Collision.Platforms.Contains(new Point(x,y)) ? new Tile(true, false, ID.TileID.PlanterBox) : default;
+    }
     public static class WorldGen
     {
+        public static bool SolidTile(int x,int y) => Collision.Wall.Contains(new Point(x,y));
         public static bool InWorld(int x,int y,int pad) => x>=pad && y>=pad && x<80-pad && y<80-pad;
     }
 
     public class NPC
     {
         public Vector2 Center, velocity;
-        public int width=32, height=30;
+        public int width=32, height=30, direction, spriteDirection;
         public bool collideX, collideY;
         public Vector2 Bottom => Center + new Vector2(0,height/2);
     }
@@ -231,9 +249,9 @@ class Test
                 if(GardenNavigator.InReach(npc.Center,target))return;
                 if(i%45==0)Map();
                 Check(nav.TryStand(target,out var goal),"reachable pot");
-                Check(nav.Step(npc,goal,out var next),"connected route");
-                var v=next-npc.Center;
-                npc.Center+=v.Length()<=1.25f?v:Vector2.Normalize(v)*1.25f;
+                Check(nav.FlyTo(npc,target,1.25f),"connected route");
+                Check(npc.velocity.Length() <= 1.251f,"speed limit");
+                npc.Center+=npc.velocity;
                 Check(!Collision.SolidCollision(npc.Center-new Vector2(14,15),28,30),"body clearance");
             }
             throw new Exception("garden flight timed out");

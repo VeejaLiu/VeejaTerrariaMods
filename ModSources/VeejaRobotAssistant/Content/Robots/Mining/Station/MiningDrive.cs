@@ -57,18 +57,25 @@ public sealed partial class MiningStation
     internal static string UpgradeLabel(int level) =>
         Text(level == 1 ? "UpgradeIron" : "UpgradeGold", UpgradeCost(level));
 
-    private System.Collections.Generic.IEnumerable<Item> UpgradeStacks(int level) =>
-        (Main.dedServ ? Enumerable.Empty<Item>() : Main.LocalPlayer.inventory.Take(50)).Concat(Storage().SelectMany(slots => slots))
-        .Where(item => UpgradeBars.Accepts(item, level));
+    private int StoredBars(int level) => Storage().SelectMany(slots => slots)
+        .Where(item => UpgradeBars.Accepts(item, level)).Sum(item => item.stack);
 
-    internal int AvailableBars(int level) => UpgradeStacks(level).Sum(item => item.stack);
+    private int clientIron, clientGold;
+    internal int AvailableBars(int level) => UpgradeBars.Available(Main.LocalPlayer, level) +
+        (RobotUi.Remote ? (level == 1 ? clientIron : clientGold) : StoredBars(level));
 
-    internal bool Upgrade(Part part)
+    internal static bool SpendBars(Player player, int level, System.Collections.Generic.IEnumerable<Item> stored) =>
+        UpgradeBars.TrySpend(level, player.inventory.Take(50).Concat(stored), slot =>
+        {
+            if (slot < 50 && Main.netMode == NetmodeID.Server) Network.SyncSlot(player, slot);
+        }, fleet: true);
+
+    internal bool Upgrade(Part part, Player player)
     {
         int level = Level(part);
         if (part is not (Part.Movement or Part.Cargo) ||
             Main.netMode == NetmodeID.MultiplayerClient || level >= MaxLevel || !CheckRoom(true)) return false;
-        if (!UpgradeBars.TrySpend(level, UpgradeStacks(level), fleet: true))
+        if (!SpendBars(player, level, Storage().SelectMany(slots => slots)))
         {
             Main.NewText(Text("NeedBars", UpgradeLabel(level)));
             return false;

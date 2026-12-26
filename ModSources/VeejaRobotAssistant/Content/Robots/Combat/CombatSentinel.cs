@@ -29,6 +29,7 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
     internal CombatLoadout Kit { get; private set; } = new();
     internal CombatStatus Status { get; private set; }
     internal Vector2 Anchor { get; private set; }
+    internal void ApplyAnchor(Vector2 value) => Anchor = value;
     private readonly int[] cooldown = new int[2];
     private int leadHand;
     private readonly int[] mountSides = [1, 1];
@@ -139,9 +140,12 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
         SoundEngine.PlaySound(SoundID.Item4, player.Center);
     }
 
-    internal bool CanManage(Player player) =>
-        Main.netMode != NetmodeID.MultiplayerClient && player.active && !player.dead && NPC.active &&
+    internal bool InReach(Player player) =>
+        player.active && !player.dead && NPC.active &&
         Vector2.DistanceSquared(player.Center, NPC.Center) <= 320 * 320;
+
+    internal bool CanManage(Player player) =>
+        Main.netMode != NetmodeID.MultiplayerClient && InReach(player);
 
     public override bool CanChat() => true;
     public override string GetChat() => CombatText.Get("Talk");
@@ -154,13 +158,7 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
 
     public override void OnChatButtonClicked(bool firstButton, ref string shop)
     {
-        if (Main.netMode == NetmodeID.MultiplayerClient)
-        {
-            Network.Request($"{NPC.whoAmI} {(firstButton ? "status" : "recall")}");
-            if (firstButton) Main.npcChatText = CombatText.Get("MultiplayerHelp", NPC.whoAmI);
-            return;
-        }
-        if (!CanManage(Main.LocalPlayer))
+        if (!InReach(Main.LocalPlayer))
             return;
         if (firstButton)
             ModContent.GetInstance<CombatManagementSystem>().Open(this);
@@ -188,6 +186,7 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
             if (!player.active || player.dead) { Array.Clear(swings); NPC.velocity = Vector2.Zero; return; }
         }
         bool managing = player.talkNPC == NPC.whoAmI ||
+            RobotUi.IsOpen(NPC.whoAmI) ||
             (!Main.dedServ && ModContent.GetInstance<CombatManagementSystem>().IsOpenFor(this));
         if (phaseTicks > 0 && (!Escorting(player) || Kit.Disabled || managing)) EndPhase();
         NPC.friendlyRegen = 0;

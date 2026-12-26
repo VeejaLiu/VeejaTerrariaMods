@@ -67,7 +67,7 @@ Open **Manage → Upgrades** to upgrade speed and storage separately. Maxing bot
 
 ## Multiplayer {#multiplayer}
 
-Nearby players can run `/robot status` to find the ID, then use `/robot <id> area`, `/robot <id> cargo` and `/robot <id> repair`. See [Multiplayer](./online.md).
+Nearby players can right-click **Manage** the same way as in single player, or run `/robot status` and use commands. See [Multiplayer](./online.md).
 
 ## Related pages {#related}
 

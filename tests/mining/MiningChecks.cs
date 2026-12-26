@@ -17,6 +17,7 @@ public sealed partial class MiningStation
         {
             CheckMiningRecipes();
             CheckFleetLimit();
+            RobotUi.CheckMultiplayer();
             CheckMine();
             CheckAccessShafts();
             CheckCoins();

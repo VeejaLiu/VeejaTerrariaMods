@@ -30,10 +30,16 @@ public sealed partial class MiningUI : ModSystem
         recallRequest = null;
         Player player = Main.LocalPlayer;
         int index = player.talkNPC;
-        if (Main.netMode != NetmodeID.SinglePlayer || !player.active || player.dead ||
+        if (!player.active || player.dead ||
             (uint)index >= Main.maxNPCs || !Main.npc[index].active ||
-            !ReferenceEquals(Main.npc[index].ModNPC, terminal) || terminal.Unit is not Miner miner) return;
-        if (!Current.Recall(player, miner)) return;
+            !ReferenceEquals(Main.npc[index].ModNPC, terminal)) return;
+        if (RobotUi.Remote)
+        {
+            RobotUi.Recall(index, UiKind.Mine);
+            player.SetTalkNPC(-1);
+            return;
+        }
+        if (terminal.Unit is not Miner miner || !Current.Recall(player, miner)) return;
         player.SetTalkNPC(-1);
         Main.npcChatCornerItem = 0;
         Main.npcChatText = string.Empty;
@@ -41,12 +47,38 @@ public sealed partial class MiningUI : ModSystem
     }
     internal void Open(Miner? selected = null)
     {
-        if (!Current.Installed || Main.netMode != NetmodeID.SinglePlayer) return;
+        if (RobotUi.Remote)
+        {
+            RobotUi.OpenMine(Current.Desk, -1);
+            return;
+        }
+        OpenLocal(selected);
+    }
+
+    internal void OpenFromNetwork(int miner)
+    {
+        Miner? selected = Current.Fleet.Find(m => m.UiId == miner);
+        if (miner >= 0 && selected == null) { RobotUi.Close(); return; }
+        OpenLocal(selected);
+        if (ui?.CurrentState == null) RobotUi.Close();
+    }
+
+    internal void SetRetry(int skipped)
+    {
+        if (ui?.CurrentState is MinePanel panel) panel.SetRetry(skipped);
+    }
+
+    private void OpenLocal(Miner? selected)
+    {
+        if (!Current.Installed) return;
         if (selected == null ? !Current.CheckRoom(true) : !Current.Fleet.Contains(selected)) return;
         ui ??= new UserInterface();
         ui.SetState(new MinePanel(Close, selected));
         clearChat = true;
     }
+
+    internal bool IsManagingInventory() => ui?.CurrentState is MinePanel { UsesInventory: true };
+    internal bool HandlingUpgrades => ui?.CurrentState is MinePanel { InUpgrades: true };
 
     internal bool HandleShiftDeposit(Item item)
     {
@@ -65,6 +97,7 @@ public sealed partial class MiningUI : ModSystem
     {
         if (ui?.CurrentState is MinePanel panel) panel.RestoreInventory();
         ui?.SetState(null);
+        RobotUi.Close();
     }
     public override void OnWorldUnload()
     {
@@ -92,7 +125,8 @@ public sealed partial class MiningUI : ModSystem
             Main.LocalPlayer.chest = -1;
             clearChat = false;
         }
-        if (ui.CurrentState is MinePanel { Available: false } || Main.LocalPlayer.dead || Main.LocalPlayer.talkNPC >= 0 ||
+        if (RobotUi.Remote && !RobotUi.SessionOpen ||
+            ui.CurrentState is MinePanel { Available: false } || Main.LocalPlayer.dead || Main.LocalPlayer.talkNPC >= 0 ||
             (ui.CurrentState is MinePanel { UsesInventory: true } && !Main.playerInventory) || Main.LocalPlayer.chest != -1 ||
             Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.Escape)) Close();
         else ui.Update(gameTime);
@@ -182,7 +216,11 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
             int next = Math.Clamp(value() + delta, min, max);
             if (next == value()) return;
             set(next);
-            if (!following && Site == mine.Selected.Site) mine.ResizeSelected(Proposal);
+            if (!following && Site == mine.Selected.Site)
+            {
+                if (RobotUi.Remote) RobotUi.Mine(MineAction.Resize, Proposal.Site.X, Proposal.Site.Y, Proposal.Depth, Proposal.Reach);
+                else mine.ResizeSelected(Proposal);
+            }
         }
         parent.Append(new MineLabel(22, y + 6, 112, () => Text(title), alignLeft: true));
         parent.Append(new MineLabel(140, y + 6, 164, detail, color: new Color(187, 210, 246), alignLeft: true));
@@ -201,6 +239,11 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
     internal bool Available => cargoOwner == null ? mine.Connected : mine.Fleet.Contains(cargoOwner);
     private int refresh;
     private ulong forceRetryUntil;
+    internal void SetRetry(int skipped)
+    {
+        forceRetryUntil = skipped > 0 ? Main.GameUpdateCount + 240 : 0;
+        if (skipped > 0) Main.NewText(Text("Skipped", skipped));
+    }
     internal Point Site { get; private set; }
     internal string? Problem { get; private set; }
 
@@ -215,6 +258,13 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
     {
         base.Update(gameTime);
         if (cargoOwner != null) return;
+        if (RobotUi.Remote && following && mine.Selected.Site == Site) SelectLayout(mine.Selected);
+        if (RobotUi.Remote && InUpgrades && shownLevels != (mine.Level(Part.Movement), mine.Level(Part.Cargo)))
+        {
+            content.RemoveAllChildren();
+            ShowUpgrades();
+            content.Recalculate();
+        }
         if (--refresh <= 0 || (following && Site != MinePreview.Underfoot)) RefreshSite();
         if (shownFleetSize != mine.Fleet.Count)
         {
@@ -256,13 +306,15 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
     private void ConfirmSite()
     {
         RefreshSite();
-        if (mine.ConfirmMouth(Proposal)) SelectLayout(mine.Selected);
+        if (RobotUi.Remote) RobotUi.Mine(MineAction.Confirm, Proposal.Site.X, Proposal.Site.Y, Proposal.Depth, Proposal.Reach);
+        else if (mine.ConfirmMouth(Proposal)) SelectLayout(mine.Selected);
     }
 
     private void ToggleWork()
     {
         RefreshSite();
-        mine.ToggleWork(Proposal);
+        if (RobotUi.Remote) RobotUi.Mine(MineAction.Toggle, Proposal.Site.X, Proposal.Site.Y, Proposal.Depth, Proposal.Reach);
+        else mine.ToggleWork(Proposal);
         if (mine.Running || mine.AwaitingMiner) SelectLayout(mine.Selected);
         else RefreshSite();
     }
@@ -297,8 +349,8 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
         float margin = Math.Clamp(Main.screenWidth / Main.UIScale - 1180f, 16f, 210f);
         window.Left.Set(-margin, 0);
         window.Top.Set(0, 0);
-        window.Append(new MineLabel(0, 10, 486, () => mine.DeepestBranch > mine.Routes[0].Done
-            ? Text("SideTitle", mine.Fleet.Count, mine.Routes[0].Done, mine.DeepestBranch)
+        window.Append(new MineLabel(0, 10, 486, () => mine.UiBranch > mine.Routes[0].Done
+            ? Text("SideTitle", mine.Fleet.Count, mine.Routes[0].Done, mine.UiBranch)
             : Text("Title", mine.Fleet.Count, mine.Routes[0].Done)));
         window.RestorePosition("mining");
         Append(window);
@@ -331,7 +383,8 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
         if (empty)
             packButton = Button(window, 294, 438, 282, () => Text("Pack"), () =>
             {
-                mine.PackComputer(Main.LocalPlayer);
+                if (RobotUi.Remote) RobotUi.Mine(MineAction.Pack);
+                else mine.PackComputer(Main.LocalPlayer);
                 if (!mine.Installed) close();
             }, 40);
     }
@@ -381,13 +434,14 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
             try
             {
                 Main.inventoryScale = 1f;
-                if (IsMouseHovering && Main.netMode == NetmodeID.SinglePlayer)
+                if (IsMouseHovering)
                 {
                     Main.LocalPlayer.mouseInterface = true;
                     if (Main.mouseLeft && Main.mouseLeftRelease)
                     {
                         Main.mouseLeftRelease = false;
-                        if (Current.ExchangePickaxe(ref Main.mouseItem))
+                        if (RobotUi.Remote) RobotUi.Mine(MineAction.Pick);
+                        else if (Current.ExchangePickaxe(ref Main.mouseItem))
                             Terraria.Audio.SoundEngine.PlaySound(SoundID.Grab);
                     }
                     Item hover = Current.Pickaxe;
@@ -400,8 +454,10 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
         }
     }
 
+    private (int, int) shownLevels;
     private void ShowUpgrades()
     {
+        shownLevels = (mine.Level(Part.Movement), mine.Level(Part.Cargo));
         var tool = new MineSection(0, 0, 576, 100, "PickSlot", "PickHint");
         content.Append(tool);
         tool.Append(new PickSlot());
@@ -427,7 +483,8 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
             panel.Append(new MineLabel(6, 63, 248, () => Text("BarsAvailable", mine.AvailableBars(level), UpgradeCost(level))));
             Button(panel, 262, 56, 304, () => UpgradeLabel(level), () =>
             {
-                if (!mine.Upgrade(part)) return;
+                if (RobotUi.Remote) { RobotUi.Mine(MineAction.Upgrade, (int)part, level); return; }
+                if (!mine.Upgrade(part, Main.LocalPlayer)) return;
                 content.RemoveAllChildren();
                 ShowUpgrades();
                 content.Recalculate();
@@ -473,11 +530,10 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
         content.Append(routes);
         routes.Append(new MineLabel(10, 44, 556, BlockedRoute, color: Color.Gold));
         Button(routes, 284, 6, 280, () => Text(Main.GameUpdateCount < forceRetryUntil ? "ForceRetry" : "Retry",
-            mine.WorkRecords.Count(r => r.Obstacle != null)), () =>
+            mine.UiRecords.Count(r => r.Obstacle != null)), () =>
         {
-            int skipped = mine.RetryObstacles(Main.GameUpdateCount < forceRetryUntil);
-            forceRetryUntil = skipped > 0 ? Main.GameUpdateCount + 240 : 0;
-            if (skipped > 0) Main.NewText(Text("Skipped", skipped));
+            if (RobotUi.Remote) { RobotUi.Mine(MineAction.Retry, Main.GameUpdateCount < forceRetryUntil ? 1 : 0); return; }
+            SetRetry(mine.RetryObstacles(Main.GameUpdateCount < forceRetryUntil));
         });
 
     }
@@ -485,9 +541,9 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
     private string Guidance()
     {
         if (mine.Running && mine.Fleet.Any(m => m.Status == "DepotFull")) return Text("DepotFull");
-        if (mine.Running && mine.WorkRecords.Any(mine.WaitingForStock))
+        if (mine.Running && mine.UiRecords.Any(mine.WaitingForStock))
         {
-            var groups = mine.WorkRecords.Where(mine.WaitingForStock).GroupBy(r => r.Waiting switch
+            var groups = mine.UiRecords.Where(mine.WaitingForStock).GroupBy(r => r.Waiting switch
             {
                 SupplyNeed.Rope => "NeedRope",
                 SupplyNeed.Floor => "NeedFloor",
@@ -508,16 +564,16 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
         if (mine.Running && mine.Routes[0] is { Detour: LakeBypass path, Obstacle: null })
             return Automation.Rope ? Text(path.OrePower > 0 ? "OreBypassProgress" : "BypassProgress", path.Step, path.Length, path.Bottom)
                 : Text("BypassNeedsRope");
-        if (mine.PlanComplete()) return Text("Complete");
+        if (mine.UiComplete) return Text("Complete");
         return Text(mine.Running ? "WorkingNow" : "StoppedNow");
     }
 
     private string BlockedRoute()
     {
-        int count = mine.WorkRecords.Count(r => r.Obstacle != null);
+        int count = mine.UiRecords.Count(r => r.Obstacle != null);
         int index = count == 0 ? 0 : (int)(Main.GameUpdateCount / 240 % (ulong)count);
         Route? blocked = null;
-        foreach (Route r in mine.WorkRecords)
+        foreach (Route r in mine.UiRecords)
         {
             if (r.Obstacle == null || index-- > 0) continue;
             blocked = r;
@@ -541,7 +597,7 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
     {
         if (i >= mine.Fleet.Count) return string.Empty;
         Miner m = mine.Fleet[i];
-        return Text("Status", i + 1, m.Report.Detail, m.Job?.Completed ?? 0, RobotCargo.Used(m.Cargo), m.Cargo.Length);
+        return Text("Status", i + 1, m.Report.Detail, m.Job?.Completed ?? 0, RobotUi.Remote ? m.UiUsed : RobotCargo.Used(m.Cargo), m.Cargo.Length);
     }
 }
 

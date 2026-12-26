@@ -1,12 +1,20 @@
 ---
-title: "Robot Assistant multiplayer setup and /robot commands"
-description: "Check Robot Assistant server requirements. Find robot IDs, share cargo, repair workers and recall robots using chat commands."
+title: "Robot Assistant multiplayer windows and /robot commands"
+description: "Check Robot Assistant server requirements, manage shared robots from the same windows as single player, and keep /robot commands when needed."
 ---
-# Multiplayer and /robot commands
+# Multiplayer and shared management
 
 Install matching Robot Assistant versions on the server and all clients.
 
-## Shared robots {#shared-robots}
+## Management windows {#windows}
+
+Clear your cursor and open **Manage** near a robot or the mining computer. Left-click to move a stack, right-click to split it, or Shift-click for a quick transfer. Wait for confirmation before rearranging your inventory.
+
+The server handles transfers. Closing the window or walking away returns held items to your main inventory. Overflow drops at your feet. On disconnect, held items drop where you left the world.
+
+`/robot` and `/vjra mine` remain available when you need to act by ID.
+
+## Shared commands {#shared-robots}
 
 Nearby players can withdraw supplies and recall robots. Play with trusted friends. Use `/robot status` within 20 tiles of a worker or combat robot. Replace 5 with its current ID and check again after reconnecting.
 
@@ -21,7 +29,7 @@ Nearby players can withdraw supplies and recall robots. Play with trusted friend
 
 [Mining and combat commands](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md)
 
-Use `/vjra mine pick` to swap in the held pickaxe, `/vjra mine unpick` to remove it and `/vjra mine status` to check its stats.
+You can also hold an unfavorited pickaxe near the Mining Control Computer and run `/vjra mine pick` to swap it, `/vjra mine unpick` to remove it, and `/vjra mine status` to check fleet stats.
 
 ---
 

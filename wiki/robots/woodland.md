@@ -67,7 +67,7 @@ description: "了解坡地飞行和避障。了解林地巡卫的森林与神圣
 
 ## 联机 {#multiplayer}
 
-附近玩家可先输入 `/robot status` 查询编号，再用 `/robot <编号> area`、`/robot <编号> cargo`、`/robot <编号> repair` 共享管理。详见[多人联机与命令](./online.md)。
+附近玩家可右键打开与单人相同的「管理」窗口，也可先输入 `/robot status` 再用命令共享管理。详见[多人联机与命令](./online.md)。
 
 ## 相关页面 {#related}
 

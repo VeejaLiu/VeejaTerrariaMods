@@ -66,7 +66,8 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         ReleasePendingOverflowItems();
         // Keep the robot still while its dialogue or storage is open so players can interact reliably.
         bool dialogueOpen = Main.netMode != NetmodeID.Server && Main.LocalPlayer.talkNPC == NPC.whoAmI;
-        bool storageOpen = Main.netMode != NetmodeID.Server && Common.UI.RobotManagementSystem.IsOpenFor(NPC.whoAmI);
+        bool storageOpen = RobotUi.IsOpen(NPC.whoAmI) ||
+            Main.netMode != NetmodeID.Server && Common.UI.RobotManagementSystem.IsOpenFor(NPC.whoAmI);
         if (Recovering)
         {
             NPC.velocity.X = 0f;

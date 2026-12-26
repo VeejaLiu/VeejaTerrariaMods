@@ -91,6 +91,10 @@ internal sealed class Route(int level, int side, int offset = 0, Route? branch =
 
 internal sealed class Miner : IRobotStatus
 {
+    // Runtime identity survives list compaction and is not part of the save format.
+    private static int nextUiId;
+    internal int UiId = ++nextUiId;
+    internal int UiUsed;
     internal Vector2 Position;
     internal required Item[] Cargo;
     internal Item? ClaimedTorch;

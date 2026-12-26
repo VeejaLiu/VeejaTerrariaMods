@@ -76,7 +76,7 @@ Only storage can be upgraded. Expand twice under **Manage → Upgrades** for **8
 
 ## Multiplayer {#multiplayer}
 
-Nearby players can run `/robot status` to find the ID, then use `/robot <id> take`, `/robot <id> cargo` and `/robot <id> recall`. See [Multiplayer](./online.md).
+Nearby players can right-click **Manage** the same way as in single player, or run `/robot status` and use commands. See [Multiplayer](./online.md).
 
 ## Related pages {#related}
 

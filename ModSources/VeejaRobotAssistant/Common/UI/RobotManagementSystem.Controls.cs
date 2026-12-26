@@ -68,11 +68,32 @@ public sealed partial class RobotManagementSystem
                     if (hitbox.Contains(Main.mouseX, Main.mouseY))
                     {
                         Main.LocalPlayer.mouseInterface = true;
-                        bool reject = robot is FishingSentinelRobot && !Main.mouseItem.IsAir &&
-                            (Equipment ? !FishingTackle.Accepts(slot, Main.mouseItem)
-                                : Main.mouseItem.fishingPole > 0 || Main.mouseItem.bait > 0);
+                        bool reject = robot is FishingSentinelRobot && !RobotUi.Cursor.IsAir &&
+                            (Equipment ? !FishingTackle.Accepts(slot, RobotUi.Cursor)
+                                : RobotUi.Cursor.fishingPole > 0 || RobotUi.Cursor.bait > 0);
                         if (!Main.playerInventory || reject)
                         {
+                            if (!item.IsAir) ItemSlot.MouseHover(ref item, ItemSlot.Context.BankItem);
+                        }
+                        else if (RobotUi.Remote)
+                        {
+                            int index = Equipment ? slot : Page * Slots + slot;
+                            UiStore store = Equipment ? UiStore.Tackle : UiStore.Cargo;
+                            if (ItemSlot.ShiftInUse && Main.mouseLeft && Main.mouseLeftRelease && !item.IsAir)
+                            {
+                                RobotUi.Click(store, index, UiClick.Shift);
+                                Main.mouseLeftRelease = false;
+                            }
+                            else if (Main.mouseLeft && Main.mouseLeftRelease)
+                            {
+                                RobotUi.Click(store, index, UiClick.Left);
+                                Main.mouseLeftRelease = false;
+                            }
+                            else if (Main.mouseRight && Main.mouseRightRelease)
+                            {
+                                RobotUi.Click(store, index, UiClick.Right);
+                                Main.mouseRightRelease = false;
+                            }
                             if (!item.IsAir) ItemSlot.MouseHover(ref item, ItemSlot.Context.BankItem);
                         }
                         else if (ItemSlot.ShiftInUse && Main.mouseLeft && Main.mouseLeftRelease && !item.IsAir)

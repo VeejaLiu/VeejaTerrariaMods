@@ -1,4 +1,6 @@
-0.4.0 (Unreleased / 未发布)
+0.4.0 (Released / 发布于 2026-12-26)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · tModLoader 2026.10.3.1 · [Source ae0e769](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/ae0e769681e2db91b8e73f97f5abc7814d1e3fb6) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.0)
+SHA-256 `5098835577199f6e02b08f7c75a982b119b3e4e55ded9a878e04f4bcd71e70a6`
 
 Woodland Sentinels and multiplayer storage
 

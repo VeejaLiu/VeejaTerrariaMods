@@ -6,7 +6,7 @@ description: "Choose eight tree types, check soil under palms and boreal trees, 
 
 The Woodland Sentinel cuts trees, collects wood and acorns, and replants suitable ground.
 
-> Tree selection is part of the [unreleased update](./updates.md#v0-4-0). Workshop v0.3.0 handles only forest and Hallow trees.
+> Upgrading from v0.3.0 or earlier? Enable the extra tree types on each existing sentinel in **Manage → Trees**. See the [v0.4.0 release notes](./updates.md#v0-4-0).
 
 Idle sentinels descend with the terrain after crossing hills. Stop within 12 tiles of an idle sentinel inside its work area. It will try to hover two or three tiles beside you for interaction. New jobs take priority.
 

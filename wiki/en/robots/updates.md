@@ -6,7 +6,7 @@ description: "Track Robot Assistant releases, Steam Workshop status, new sentine
 
 <ReleaseBadge mod="robots" />
 
-## 0.4.0 · Unreleased {#v0-4-0}
+## 0.4.0 · 2026-12-26 {#v0-4-0}
 
 - Choose which trees each Woodland Sentinel cuts and replants under Manage → Trees. Alongside forest and Hallow trees, you can now harvest boreal trees on snow, palms on sand, jungle trees on Jungle Grass, and Corruption, Crimson and ash trees. Bare mud, stone and ice are excluded.
 - Existing sentinels keep forest and Hallow enabled. Turn on the extra types you want, even for sentinels that were folded before the update. New sentinels start with all eight enabled. Recall preserves your choices. Stock acorns for replanting. The sentinel checks for room for the wood before cutting.

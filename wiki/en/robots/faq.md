@@ -6,7 +6,7 @@ description: "Troubleshoot sentinel rebuilds, the shared mining pickaxe, Combat 
 
 ## Does the Woodland Sentinel only cut trees on grass? {#tree-types}
 
-Workshop v0.3.0 handles normal trunks on Dirt, Grass and Hallowed Grass. The unreleased build adds boreal trees, palms and more. For an existing sentinel, enable additional types under Manage → Trees. See [trees and ground types](./woodland.md#trees).
+As of v0.4.0, the sentinel can also harvest palms on sand and boreal trees on snow. On an existing sentinel, enable **Palm Wood** or **Boreal Wood** in **Manage → Trees**. Jungle trees need Jungle Grass on mud. Bare mud, stone and ice are excluded. See [trees and ground types](./woodland.md#trees).
 
 ## Do destroyed sentinels keep their inventory? {#destroyed-inventory}
 

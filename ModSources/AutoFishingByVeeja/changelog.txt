@@ -1,3 +1,11 @@
+Unreleased / 未发布
+
+- Stop and notify when neither your inventory nor your enabled Void Vault has a free slot. On by default. Turn the option off to keep fishing while items drop.
+- Add an optional auto-open for unfavorited fishing crates one at a time after a successful catch while space remains. Off by default. Favorited crates stay closed.
+
+- 背包和可用的虚空保险库都没有空格时停止并提示。默认开启。关闭后仍可继续钓，渔获可能掉在地上。
+- 新增可选的自动开匣：成功钓到物品后，有空格时逐个打开背包中未收藏的渔匣。默认关闭。已收藏的渔匣不会打开。
+
 2.0.0 (Submitted / 提交于 2026-12-20)
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) · tModLoader 2026.10.3.1 · [Source 8dad8c1](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/8dad8c188ad561971af08ae654329a017cbe6780) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/AutoFishingByVeeja/v2.0.0)
 SHA-256 `68cde2f404ba924e6e9c27cebbadab819693e57504596b5a1c8034e3a14e5b77`

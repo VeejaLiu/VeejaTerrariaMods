@@ -23,6 +23,16 @@ Configs: {
 			Tooltip: "按餌力比較彈藥欄、揹包和相容隨身揹包中的魚餌。預設最高優先，自動排序跳過鬆露蟲。僅影響自動釣魚。"
 		}
 
+		StopOnFull: {
+			Label: "揹包已滿時停止"
+			Tooltip: "預設開啟。背包和可用的虛空保險庫都沒有空格時停止，即使物品還能堆疊。"
+		}
+
+		AutoOpenCrates: {
+			Label: "自動開匣"
+			Tooltip: "預設關閉。成功釣到物品後，逐個開啟背包中未收藏的漁匣。沒有空格時暫停開匣。"
+		}
+
 		ShowMessages: {
 			Label: "顯示訊息"
 			Tooltip: "顯示漁獲和停止原因。關閉後也會停止分享訊息，角色腳下的狀態仍會顯示。"
@@ -136,6 +146,7 @@ PoolTooSmall: "這裡水太少，釣不到魚喔。現在有 {0} 格，還差 {1
 PoolSize: "這個釣點有 {0} 格水。"
 PoolPenalty: "這個釣點有 {0} 格水。水量偏少，漁力會降低。"
 NoCast: "拋竿或收線未完成，自動釣魚已停止。"
+InventoryFull: "揹包已滿，自動釣魚已停止。騰出空位後再按一次快捷鍵。"
 
 Items: {
 	AutomaticBugNet: {

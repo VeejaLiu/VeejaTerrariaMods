@@ -23,6 +23,16 @@ Configs: {
 			Tooltip: Compara iscas nos espaços de munição, no inventário e nas bolsas compatíveis que você carrega. Por padrão, usa a mais forte primeiro. Ambas as ordens por poder ignoram minhocas trufadas.
 		}
 
+		StopOnFull: {
+			Label: Parar com o inventário cheio
+			Tooltip: "Ativado por padrão. Para quando não há espaços vazios no inventário nem no Cofre do Vazio ativo, mesmo com pilhas incompletas."
+		}
+
+		AutoOpenCrates: {
+			Label: Abrir caixas automaticamente
+			Tooltip: "Desativado por padrão. Após uma captura, abre uma a uma as caixas de pesca não favoritas do inventário enquanto houver espaços livres."
+		}
+
 		ShowMessages: {
 			Label: Mostrar mensagens
 			Tooltip: Mostrar as capturas e parar razões. Desligar isto também para de partilhar. O estado abaixo do seu carácter permanece visível.
@@ -139,6 +149,7 @@ PoolTooSmall: Há pouca água para pescar aqui. Há {0} blocos de água e faltam
 PoolSize: Aqui há {0} blocos de água.
 PoolPenalty: Aqui há {0} blocos de água. A falta de água reduz o poder de pesca.
 NoCast: Falha ao lançar ou recolher a linha. Pesca automática interrompida.
+InventoryFull: Inventário cheio. Pesca automática interrompida. Abra espaço e pressione o atalho de novo.
 
 Items: {
 	AutomaticBugNet: {

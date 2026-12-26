@@ -23,6 +23,16 @@ Configs: {
 			Tooltip: Compare les appâts des emplacements de munitions, de l’inventaire et des sacs compatibles transportés. Le plus puissant passe en premier par défaut. Les deux tris par puissance ignorent les vers truffiers.
 		}
 
+		StopOnFull: {
+			Label: Arrêter si l’inventaire est plein
+			Tooltip: "Activé par défaut. Arrête la pêche si aucun emplacement n’est libre dans l’inventaire ou le coffre du Vide actif, même si des piles sont incomplètes."
+		}
+
+		AutoOpenCrates: {
+			Label: Ouvrir les caisses automatiquement
+			Tooltip: "Désactivé par défaut. Après une prise, ouvre une par une les caisses de pêche non favorites de l’inventaire tant qu’il reste des emplacements libres."
+		}
+
 		ShowMessages: {
 			Label: Afficher les messages
 			Tooltip: Afficher les captures et les raisons d'arrêt. Éteindre cela cesse également de partager. Le statut sous votre personnage reste visible.
@@ -139,6 +149,7 @@ PoolTooSmall: Il n’y a pas assez d’eau pour pêcher ici. Sur les cases néce
 PoolSize: Ce coin de pêche contient {0} blocs d’eau.
 PoolPenalty: Ce coin de pêche contient {0} blocs d’eau. Le manque d’eau réduit la puissance de pêche.
 NoCast: Impossible de lancer ou de ramener la ligne. Pêche automatique arrêtée.
+InventoryFull: Inventaire plein. Pêche automatique arrêtée. Faites de la place et appuyez de nouveau sur la touche.
 
 Items: {
 	AutomaticBugNet: {

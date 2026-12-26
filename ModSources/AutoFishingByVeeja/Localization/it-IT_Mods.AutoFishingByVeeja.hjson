@@ -23,6 +23,16 @@ Configs: {
 			Tooltip: Confronta le esche negli spazi munizioni, nell’inventario e nelle borse compatibili che porti con te. Di base usa prima le più potenti. Entrambi gli ordini per potenza ignorano i vermi tartufo.
 		}
 
+		StopOnFull: {
+			Label: Fermati se l’inventario è pieno
+			Tooltip: "Attivo di base. Si ferma quando non ci sono slot liberi né nell’inventario né nel Caveau del Vuoto attivo, anche se alcune pile non sono piene."
+		}
+
+		AutoOpenCrates: {
+			Label: Apri le casse automaticamente
+			Tooltip: "Disattivo di base. Dopo una cattura apre una alla volta le casse da pesca non preferite nell’inventario finché ci sono slot liberi."
+		}
+
 		ShowMessages: {
 			Label: Mostra messaggi
 			Tooltip: Mostrare le ragioni di cattura e arresto. Spegnere questo disattiva anche la condivisione. Lo stato sotto il vostro personaggio rimane visibile.
@@ -139,6 +149,7 @@ PoolTooSmall: Qui c’è troppo poca acqua per pescare. Ci sono {0} blocchi d’
 PoolSize: Qui ci sono {0} blocchi d’acqua.
 PoolPenalty: Qui ci sono {0} blocchi d’acqua. La scarsità d’acqua riduce la potenza di pesca.
 NoCast: Lancio o recupero non riuscito. Pesca automatica interrotta.
+InventoryFull: Inventario pieno. Pesca automatica interrotta. Libera spazio e premi di nuovo il tasto.
 
 Items: {
 	AutomaticBugNet: {

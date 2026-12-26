@@ -36,6 +36,12 @@ public sealed class AnglingConfig : ModConfig
     [DefaultValue(BaitPriority.Highest)]
     public BaitPriority BaitOrder { get; set; } = BaitPriority.Highest;
 
+    [DefaultValue(true)]
+    public bool StopOnFull { get; set; } = true;
+
+    [DefaultValue(false)]
+    public bool AutoOpenCrates { get; set; }
+
     [Header("Messages")]
     [DefaultValue(true)]
     public bool ShowMessages { get; set; } = true;

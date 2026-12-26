@@ -8,7 +8,7 @@
 
 Stand near water with bait and a pole. Press **K** to cast, reel in and recast automatically. Press **K** again to stop. Carry an Automatic Bug Net to catch bait even when fishing is off. The Automatic Bug Net skips town NPCs in every mode.
 
-The first time the bobber lands, you’ll see the pool size and any fishing power penalty. If the pool is too small to fish, you’ll see how many tiles are missing.
+The first time the bobber lands, you’ll see the pool size and any fishing power penalty. If the pool is too small to fish, you’ll see how many tiles are missing. By default fishing stops when neither your inventory nor your enabled Void Vault has a free slot. You can enable auto-open crates to open unfavorited fishing crates one at a time after a successful catch while space remains.
 
 Install the same build on the server and clients. When using `AutoFishingByVeeja`, disable `AutoAngling` and `AutoFishing`. Check key bindings and [migration notes](changelog.txt) before loading an existing character.
 

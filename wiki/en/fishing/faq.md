@@ -20,6 +20,10 @@ The first bobber splash counts continuous effective liquid tiles below the surfa
 
 The Automatic Bug Net works from your main inventory and compatible carried androLib bags such as the Vacuum Bags Fishing Belt, while nets stored in a Piggy Bank, Safe, Defender's Forge, Void Vault or Magic Storage remain inactive. On multiplayer servers, move the net to your main inventory if a carried bag does not trigger.
 
+## Does fishing stop when my inventory is full, and are crates opened automatically? {#full-inventory}
+
+By default Auto Fishing stops and notifies you when neither your inventory nor your enabled Void Vault has a free slot; make space and press **`K`** again. Turn off **Stop when inventory is full** if you want fishing to continue while extra items drop. **Auto-open crates** is off by default; when enabled, unfavorited fishing crates in your inventory open one at a time after a successful catch while space remains and favorited crates stay closed. Partial stacks do not count as free slots. Leave several slots free because one crate can drop multiple items.
+
 ## Do servers and friends need to install Auto Fishing too? {#multiplayer-required}
 
 Yes. Because casting and critter catching settle items on the server, the server and every client must install matching `AutoFishingByVeeja` builds; see [Installation](./install.md#multiplayer).

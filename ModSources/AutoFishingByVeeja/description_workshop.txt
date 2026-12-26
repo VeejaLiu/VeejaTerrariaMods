@@ -11,7 +11,7 @@ The first time the bobber lands, you’ll see the pool size and any fishing powe
 [b]v2.0.0 · Install on server and clients • No required mods • 9 in-game languages[/b]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/auto-cast-10fps.gif[/img]
-Close the map and dialogue and clear your cursor before starting. Press [b]K[/b] again, reel manually or switch items to stop. Fishing stops if you run out of bait or select a Truffle Worm.
+Close the map and dialogue and clear your cursor before starting. Press [b]K[/b] again, reel manually or switch items to stop. Fishing stops if you run out of bait or select a Truffle Worm. By default it also stops when neither your inventory nor your enabled Void Vault has a free slot. Auto-open crates is optional.
 
 [h2]Automatic Bug Net[/h2]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/en/net-framed.png[/img]
@@ -31,7 +31,7 @@ The net catches bait by default. Change the catch list, bait priority, casting s
 [b]v2.0.0 · 联机时服务端与客户端均需安装 • 无需前置模组 • 支持 9 种游戏语言[/b]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/auto-cast-10fps.gif[/img]
-开始前关闭地图和对话框，放下鼠标上拖着的物品。再按 [b]K[/b]、手动收线或切换物品即可停止。鱼饵耗尽或选中松露虫时会自动停止。
+开始前关闭地图和对话框，放下鼠标上拖着的物品。再按 [b]K[/b]、手动收线或切换物品即可停止。鱼饵耗尽或选中松露虫时会自动停止。默认还会在背包和可用的虚空保险库都没有空格时停止。自动开匣为可选。
 
 [h2]自动虫网[/h2]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/zh/net-framed.png[/img]

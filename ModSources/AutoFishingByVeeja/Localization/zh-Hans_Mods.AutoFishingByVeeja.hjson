@@ -23,6 +23,16 @@ Configs: {
 			Tooltip: 按饵力比较弹药栏、背包和兼容随身背包中的鱼饵。默认最高优先，自动排序跳过松露虫。仅影响自动钓鱼。
 		}
 
+		StopOnFull: {
+			Label: 背包已满时停止
+			Tooltip: "默认开启。背包和可用的虚空保险库都没有空格时停止，即使已有物品还能堆叠。"
+		}
+
+		AutoOpenCrates: {
+			Label: 自动开匣
+			Tooltip: "默认关闭。成功钓到物品后，逐个打开背包中未收藏的渔匣。没有空格时暂停开匣。"
+		}
+
 		ShowMessages: {
 			Label: 显示消息
 			Tooltip: 显示渔获和停止原因。关闭后也会停止分享消息，角色脚下的状态仍会显示。
@@ -139,6 +149,7 @@ PoolTooSmall: 这里水太少，钓不上来鱼哦。现在有 {0} 格，还差 
 PoolSize: 这个钓点有 {0} 格水。
 PoolPenalty: 这个钓点有 {0} 格水。水量偏少，有渔力惩罚。
 NoCast: 抛竿或收线未完成，自动钓鱼已停止。
+InventoryFull: 背包已满，自动钓鱼已停止。腾出空位后再按一次快捷键。
 
 Items: {
 	AutomaticBugNet: {

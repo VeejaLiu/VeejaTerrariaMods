@@ -6,6 +6,11 @@ description: "Track Auto Fishing and Automatic Bug Net releases and Steam Worksh
 
 <ReleaseBadge mod="fishing" />
 
+## Unreleased {#unreleased}
+
+- Stop and notify when neither your inventory nor your enabled Void Vault has a free slot. On by default; you can turn this off.
+- Add an optional auto-open for unfavorited fishing crates one at a time after a successful catch while space remains. Off by default. Favorited crates stay closed.
+
 ## 2.0.0 · 2026-12-20 {#v2-0-0}
 
 - Changed the mod ID from AutoAngling to AutoFishingByVeeja. Back up saves, disable the old package and the separate AutoFishing mod, and use matching versions on clients and servers.

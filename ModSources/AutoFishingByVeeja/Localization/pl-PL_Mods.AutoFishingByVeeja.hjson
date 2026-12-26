@@ -23,6 +23,16 @@ Configs: {
 			Tooltip: Porównuje przynęty w miejscach na amunicję, ekwipunku i noszonych zgodnych torbach. Domyślnie wybiera najsilniejszą. Oba tryby sortowania według mocy pomijają robaki truflowe.
 		}
 
+		StopOnFull: {
+			Label: Zatrzymaj przy pełnym ekwipunku
+			Tooltip: "Domyślnie włączone. Zatrzymuje łowienie, gdy w ekwipunku i aktywnym Skarbcu Pustki nie ma wolnych miejsc, nawet jeśli stosy są niepełne."
+		}
+
+		AutoOpenCrates: {
+			Label: Automatycznie otwieraj skrzynie
+			Tooltip: "Domyślnie wyłączone. Po udanym połowie otwiera po jednej skrzyni wędkarskiej z ekwipunku, pomijając ulubione, dopóki są wolne miejsca."
+		}
+
 		ShowMessages: {
 			Label: Pokaż wiadomości
 			Tooltip: Pokaż połów i zatrzymaj powody. Wyłączenie tego również przestaje się dzielić. Status poniżej Twojego znaku pozostaje widoczny.
@@ -139,6 +149,7 @@ PoolTooSmall: Jest tu za mało wody, żeby łowić ryby. Liczba bloków wody to 
 PoolSize: Liczba bloków wody w łowisku to {0}.
 PoolPenalty: Liczba bloków wody w łowisku to {0}. Mało wody obniża moc wędkowania.
 NoCast: Nie udało się zarzucić lub zwinąć żyłki. Automatyczne łowienie zatrzymane.
+InventoryFull: Ekwipunek jest pełny. Automatyczne łowienie zatrzymane. Zrób miejsce i naciśnij klawisz ponownie.
 
 Items: {
 	AutomaticBugNet: {

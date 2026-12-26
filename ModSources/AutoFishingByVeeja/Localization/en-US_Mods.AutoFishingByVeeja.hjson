@@ -23,6 +23,16 @@ Configs: {
 			Tooltip: Rank bait in ammo slots, inventory and compatible carried bags during automatic fishing. Highest power first by default. Ranked modes skip Truffle Worms.
 		}
 
+		StopOnFull: {
+			Label: Stop when inventory is full
+			Tooltip: "On by default. Stop when neither your inventory nor your enabled Void Vault has an empty slot, even if some stacks have room."
+		}
+
+		AutoOpenCrates: {
+			Label: Auto-open crates
+			Tooltip: "Off by default. After a successful catch, open unfavorited fishing crates in your inventory one at a time while empty slots remain."
+		}
+
 		ShowMessages: {
 			Label: Show messages
 			Tooltip: Show catches and stop reasons. Turning this off also stops sharing. The status below your character stays visible.
@@ -139,6 +149,7 @@ PoolTooSmall: This pool is too small to catch fish. It has {0} tiles and needs {
 PoolSize: This fishing spot has {0} tiles of water.
 PoolPenalty: This fishing spot has {0} tiles of water. Low water reduces fishing power.
 NoCast: Cast or retrieval failed. Automatic fishing has stopped.
+InventoryFull: Inventory is full. Automatic fishing has stopped. Make space and press the hotkey again.
 
 Items: {
 	AutomaticBugNet: {

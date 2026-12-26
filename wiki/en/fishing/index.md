@@ -1,6 +1,6 @@
 ---
 title: "Auto Fishing for Terraria – hotkeys, bait and bug nets"
-description: "Start casting with K, check pool size and fishing power penalties, choose bait priority, enable fast mode and troubleshoot automatic critter catching on multiplayer servers."
+description: "Start casting with K, check pool size and fishing power penalties, choose bait priority, stop when inventory is full, auto-open crates and troubleshoot critter catching."
 ---
 # Auto Fishing
 
@@ -36,11 +36,15 @@ All options below are client-side settings and take effect immediately:
 | **Enable auto fishing** | On | Allows toggling automatic casting with K | Turn off to disable the hotkey temporarily |
 | **Bait priority** | Highest | Choose Highest, Lowest or GameOrder | Switch to Lowest to use weak bait first |
 | **Fast mode** | Off | Skips extra waits after bites and retrieval | Turn on for maximum catch speed |
+| **Stop when inventory is full** | On | Stops and notifies when neither your inventory nor your enabled Void Vault has a free slot | Keep on while AFK; turn off if you still want items to drop |
+| **Auto-open crates** | Off | Opens unfavorited fishing crates in your inventory one at a time after a successful catch while space remains | Turn on to take crate loot immediately; favorite crates you want to keep |
 | **Enable automatic net** | On | Catches nearby critters when carried in inventory | Turn off when you want to leave critters untouched |
 | **Catch filter** | BaitOnly | Choose BaitOnly, All or Selected | Switch to All or Selected for non-bait critters |
 <!-- /specs -->
 
 **Casting and bait.** Normal mode searches ahead first. Fast mode compares both sides. Shimmer is skipped and lava requires suitable gear or bait. Ranked bait modes skip Truffle Worms and check ammo slots, inventory and compatible bags. Choose Game order for Terraria’s usual selection.
+
+**Inventory and crates.** By default fishing stops when neither your inventory nor your enabled Void Vault has a free slot. Auto-open crates is off by default; when enabled, unfavorited fishing crates open one at a time after a successful catch while space remains and favorited crates stay closed.
 
 **Messages.** Catch notices are private by default. Disabling messages also disables sharing. Filtering common catches hides notices only.
 

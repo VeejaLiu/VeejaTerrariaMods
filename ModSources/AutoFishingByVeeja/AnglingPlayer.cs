@@ -21,6 +21,7 @@ public sealed class AnglingPlayer : ModPlayer
     private int biteTicks, recoveredTicks;
     private int biteIdentity = -1;
     private int ticks;
+    private CatchHandling settlement = new();
     internal bool Running => phase != Phase.Idle;
     private static AnglingConfig Config => ModContent.GetInstance<AnglingConfig>();
 
@@ -33,10 +34,12 @@ public sealed class AnglingPlayer : ModPlayer
         biteTicks = recoveredTicks = 0;
         biteIdentity = -1;
         ticks = 0;
+        settlement.Reset();
         if (reason != null && Config.ShowMessages)
             Main.NewText(Language.GetTextValue("Mods.AutoFishingByVeeja." + reason, values), new Color(136, 255, 209));
     }
 
+    public override void Initialize() => settlement = new();
     public override void UpdateDead() => Stop();
     public override void OnEnterWorld() => Stop();
 
@@ -75,8 +78,27 @@ public sealed class AnglingPlayer : ModPlayer
         }
 
         rod = Player.HeldItem;
+        if (Config.StopOnFull && !CatchHandling.HasSpace(Player))
+        {
+            Stop("InventoryFull");
+            return;
+        }
         reportPool = Config.ShowMessages;
         phase = Phase.Ready;
+    }
+
+    // After a catch, wait for crate loot to land, then stop if the next catch
+    // would no longer fit. Favorited crates stay closed.
+    private bool SettleCatch()
+    {
+        if (phase == Phase.Returning && settlement.Waiting(Player, Config.AutoOpenCrates))
+            return false;
+        if (Config.StopOnFull && !CatchHandling.HasSpace(Player))
+        {
+            Stop("InventoryFull");
+            return false;
+        }
+        return true;
     }
 
     // The normal rod-use path handles consumption, accessories, rewards and networking.
@@ -207,6 +229,9 @@ public sealed class AnglingPlayer : ModPlayer
             if (phase == Phase.Returning && !Config.FastMode && recoveredTicks < PauseTicks)
                 return true;
 
+            if (!SettleCatch())
+                return true;
+
             Item? bait = SelectBait();
             if (bait == null) return true;
             Item pole = Player.HeldItem;
@@ -265,8 +290,10 @@ public sealed class AnglingPlayer : ModPlayer
     // Only announce the actual reward on return, never a prediction at bite time.
     public override void ModifyCaughtFish(Item fish)
     {
-        if (Player.whoAmI != Main.myPlayer || phase != Phase.Returning || !Config.ShowMessages ||
-            fish.IsAir || (Config.FilterSmallCatch && fish.rare <= ItemRarityID.White))
+        if (Player.whoAmI != Main.myPlayer || phase != Phase.Returning || fish.IsAir)
+            return;
+        settlement.RecordCatch();
+        if (!Config.ShowMessages || (Config.FilterSmallCatch && fish.rare <= ItemRarityID.White))
             return;
 
         Announce("Caught", ItemLabel(fish.type), ItemLabel(reelBait));

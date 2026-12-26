@@ -23,6 +23,16 @@ Configs: {
 			Tooltip: Compara el cebo de las ranuras de munición, el inventario y las bolsas compatibles que lleves. Por defecto usa primero el más potente. Ambos órdenes por potencia omiten los gusanos trufa.
 		}
 
+		StopOnFull: {
+			Label: Parar si el inventario está lleno
+			Tooltip: "Activado por defecto. Se detiene si no quedan espacios libres en el inventario ni en la Cámara del Vacío activa, aunque se puedan apilar objetos."
+		}
+
+		AutoOpenCrates: {
+			Label: Abrir cajas automáticamente
+			Tooltip: "Desactivado por defecto. Tras una captura, abre una a una las cajas de pesca del inventario no marcadas como favoritas mientras queden espacios libres."
+		}
+
 		ShowMessages: {
 			Label: Mostrar mensajes
 			Tooltip: Mostrar capturas y dejar las razones. Apagar esto también deja de compartir. El estado debajo de su personaje se mantiene visible.
@@ -139,6 +149,7 @@ PoolTooSmall: Hay muy poca agua para pescar aquí. Hay {0} bloques de agua y fal
 PoolSize: Aquí hay {0} bloques de agua.
 PoolPenalty: Aquí hay {0} bloques de agua. La falta de agua reduce el poder de pesca.
 NoCast: No se pudo lanzar o recoger el sedal. Se detuvo la pesca automática.
+InventoryFull: El inventario está lleno. Se detuvo la pesca automática. Haz hueco y vuelve a pulsar la tecla.
 
 Items: {
 	AutomaticBugNet: {

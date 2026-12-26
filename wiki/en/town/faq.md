@@ -16,6 +16,10 @@ No. NPC Happiness Display is a pure client-side readout mod that never writes to
 
 Green checks show active liked biome or neighbor bonuses that lower Buy prices and raise Sell rates; orange crosses list liked preferences that are not yet satisfied; red entries highlight crowding or disliked biome and neighbor penalties that raise prices.
 
+## How do I hide the happiness list under dialogue? {#hide-panel}
+
+Open **Settings → Mod Configuration**, turn off **Show happiness panel** and save. The toggle only affects your client; prices and housing rules stay the same. Turn it back on and talk to the NPC again to restore the list.
+
 ## Why does a newly rescued or homeless town NPC show no panel? {#unhoused-npc}
 
 Happiness calculations depend on assigned housing coordinates and nearby housed neighbors. Assign the NPC to a valid room in the housing menu first, then reopen dialogue to view the breakdown.

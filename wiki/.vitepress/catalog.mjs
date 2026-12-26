@@ -340,5 +340,8 @@ export const configs = {
   ],
   running: [
     { key: 'RunInBackground', name: ['后台运行', 'Run in background'], defaultVal: ['开', 'On'], effect: ['单人世界切出窗口时保持游戏运转（客户端配置，保存后即时生效）', 'Keeps single-player worlds running while unfocused (client-side, live toggle)'], when: ['希望恢复原版切窗自动暂停时关闭', 'Turn off to restore vanilla pause-on-unfocus'] }
+  ],
+  town: [
+    { key: 'ShowPanel', name: ['显示幸福度面板', 'Show happiness panel'], defaultVal: ['开', 'On'], effect: ['在 NPC 对话下方显示价格、邻居和住房建议（客户端配置，保存后即时生效）', 'Shows prices, neighbors and housing tips below NPC dialogue (client-side, live toggle)'], when: ['只想看原版对话时关闭', 'Turn off to keep vanilla dialogue only'] }
   ]
 }

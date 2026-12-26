@@ -10,7 +10,7 @@ description: "在 tModLoader 中订阅或从源码构建 NPC 幸福度显示 NPC
 
 1. 打开[NPC 幸福度显示 Steam 创意工坊页面](https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220)并点击「订阅」。
 2. 启动 tModLoader，打开「创意工坊 → 管理模组」。
-3. 启用 **NPC Happiness Display by Veeja** 并点击「重新加载模组」，无需任何额外设置即可在城镇 NPC 对话中查看折扣与邻居明细。
+3. 启用 **NPC Happiness Display by Veeja** 并点击「重新加载模组」。默认会在城镇 NPC 对话中显示折扣与邻居明细；可在模组配置中关闭面板。
 
 ## 纯客户端运行与联机 {#client-only}
 

@@ -12,6 +12,7 @@ Orange crosses mark unmet preferences.
 Red text explains price increases.
 
 After moving a housing flag, close and reopen the dialogue to refresh.
+Turn off Show happiness panel in Mod Configuration to hide the readout.
 
 See the Wiki below for happiness and distance rules. When reporting a bug, include your tModLoader version, game mode and steps to reproduce.
 
@@ -28,6 +29,7 @@ See the Wiki below for happiness and distance rules. When reporting a bug, inclu
 红字表示涨价原因。
 
 移动住房旗帜后，关闭对话再重新交谈即可刷新。
+可在模组配置中关闭「显示幸福度面板」。
 
 想了解完整的 NPC 幸福度与距离规则，请查看下方 Wiki。反馈问题请附上 tModLoader 版本、游戏模式和复现步骤。
 

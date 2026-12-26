@@ -18,3 +18,14 @@ HappinessDetails: {
 	HateLonely: 太孤单 · 最高价
 	HateBiome: 危险群系 · 最高价
 }
+
+Configs: {
+	HappinessConfig: {
+		DisplayName: NPC Happiness Display by Veeja
+
+		ShowPanel: {
+			Label: 显示幸福度面板
+			Tooltip: 在 NPC 对话下方显示价格、邻居和住房建议。默认开启。客户端配置，保存后立即生效。
+		}
+	}
+}

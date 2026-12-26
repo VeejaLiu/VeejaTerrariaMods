@@ -6,6 +6,10 @@ description: "查看 NPC Happiness Display 的版本历史与发布状态。"
 
 <ReleaseBadge mod="town" />
 
+## 未发布 {#unreleased}
+
+- 新增「显示幸福度面板」客户端配置，默认开启。关闭后对话下方不再显示价格和邻居清单。
+
 ## 1.0.0 · 2026-12-17 {#v1-0-0}
 
 对话中显示买卖价格、附近邻居和住房建议。支持[九种游戏语言](./install.md#languages)。

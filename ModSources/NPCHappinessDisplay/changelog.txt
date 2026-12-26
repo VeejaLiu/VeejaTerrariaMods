@@ -1,3 +1,9 @@
+Unreleased / 未发布
+
+- Add a client setting to show or hide the happiness panel. On by default. Saving applies immediately.
+
+- 新增客户端设置，可开关对话下方的幸福度面板。默认开启。保存后立即生效。
+
 1.0.0 (Submitted / 提交于 2026-12-17)
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220) · tModLoader 2026.10.3.1 · [Source 3896f52](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/3896f523fabcea40139d9eb6cc90942a4c395e8f)
 SHA-256 `bbb8397b159a8ecf791481e5545950ede3900604a005812ac4d099561512bc94`

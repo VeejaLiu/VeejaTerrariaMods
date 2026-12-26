@@ -110,6 +110,7 @@ test('Upgrade amounts, capacity, chassis and chip limits',()=>{
     assert(read(dir + 'fishing/index.md').includes('<!-- specs:fishing-settings -->'))
     assert(read(dir + 'angler/index.md').includes('<!-- specs:angler-settings -->'))
     assert(read(dir + 'running/index.md').includes('<!-- specs:running-settings -->'))
+    assert(read(dir + 'town/index.md').includes('<!-- specs:town-settings -->'))
     const combatDoc = read(dir + 'robots/combat.md')
     for (const mode of ['combat-chassis', 'combat-chip-effects'])
       assert(combatDoc.includes('<!-- specs:' + mode + ' -->'), dir + 'robots/combat.md missing ' + mode)
@@ -133,6 +134,8 @@ test('Upgrade amounts, capacity, chassis and chip limits',()=>{
   for (const opt of configs.angler) assert(anglerCfg.includes(opt.key + ' { get; set; }'), 'QuestConfig missing ' + opt.key)
   const runCfg = read('ModSources/KeepRunning/BackgroundConfig.cs')
   for (const opt of configs.running) assert(runCfg.includes(opt.key + ' { get; set; }'), 'BackgroundConfig missing ' + opt.key)
+  const townCfg = read('ModSources/NPCHappinessDisplay/Common/Configs/HappinessConfig.cs')
+  for (const opt of configs.town) assert(townCfg.includes(opt.key + ' { get; set; }'), 'HappinessConfig missing ' + opt.key)
   assert.deepEqual(plan('FishingSentinelRemote',{speed:3,storage:2}),{FishingSentinelRemote:1,IronBar:8})
   assert.deepEqual(plan('WoodlandSentinelRemote',{speed:3,storage:3}),{WoodlandSentinelRemote:1,IronBar:16,GoldTier:16})
   assert.deepEqual(totals(plan('CombatFolded',{tier:3})),{

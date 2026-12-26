@@ -18,3 +18,14 @@ HappinessDetails: {
 	HateLonely: Solitudine · prezzo massimo
 	HateBiome: Bioma pericoloso · prezzo massimo
 }
+
+Configs: {
+	HappinessConfig: {
+		DisplayName: NPC Happiness Display by Veeja
+
+		ShowPanel: {
+			Label: Mostra pannello felicità
+			Tooltip: Mostra prezzi, vicini e suggerimenti sull'alloggio sotto il dialogo dell'NPC. Attivo di default. Impostazione client, si applica al salvataggio.
+		}
+	}
+}

@@ -8,6 +8,7 @@ using Terraria.GameContent.Personalities;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using NPCHappinessDisplay.Common.Configs;
 
 namespace NPCHappinessDisplay.Common.UI;
 
@@ -187,6 +188,9 @@ public sealed class NPCHappinessSystem : ModSystem
         Color chatColor, int numLines, string focusText, string focusText3)
     {
         orig(superColor, chatColor, numLines, focusText, focusText3);
+
+        if (!ModContent.GetInstance<HappinessConfig>().ShowPanel)
+            return;
 
         Player player = Main.LocalPlayer;
         int index = player.talkNPC;

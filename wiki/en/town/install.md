@@ -10,7 +10,7 @@ description: "Subscribe to NPC Happiness Display on Steam Workshop, use it as a 
 
 1. Open the [NPC Happiness Display Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220) and click **Subscribe**.
 2. Launch tModLoader and open **Workshop → Manage Mods**.
-3. Enable **NPC Happiness Display by Veeja** and select **Reload Mods**—no configuration is needed, and happiness breakdowns appear immediately when talking to housed NPCs.
+3. Enable **NPC Happiness Display by Veeja** and select **Reload Mods**. Happiness breakdowns appear by default when talking to housed NPCs; turn the panel off in Mod Configuration if needed.
 
 ## Client-only operation and multiplayer {#client-only}
 

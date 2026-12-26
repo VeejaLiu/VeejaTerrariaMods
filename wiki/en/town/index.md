@@ -4,7 +4,7 @@ description: "Use NPC Happiness Display to check housing distances, neighbor pre
 ---
 # NPC Happiness Display
 
-Shows live buy/sell multipliers, nearby neighbors and housing tips whenever you talk to a housed NPC. **Client-side only** with zero configuration—servers and friends do not need it, and you can toggle it anytime.
+Shows live buy/sell multipliers, nearby neighbors and housing tips whenever you talk to a housed NPC. **Client-side only**—servers and friends do not need it, and you can hide the panel anytime.
 
 <ReleaseBadge mod="town" />
 
@@ -23,6 +23,14 @@ Shows live buy/sell multipliers, nearby neighbors and housing tips whenever you 
 - Reopen dialogue after moving housing flags to refresh the readout.
 
 ![NPC housing distance diagram (animated illustration)](/neighbors.gif)
+
+## Mod configuration {#settings}
+
+<!-- specs:town-settings -->
+| Option | Default | Effect | When to change |
+| --- | --- | --- | --- |
+| **Show happiness panel** | On | Shows prices, neighbors and housing tips below NPC dialogue (client-side, live toggle) | Turn off to keep vanilla dialogue only |
+<!-- /specs -->
 
 ---
 

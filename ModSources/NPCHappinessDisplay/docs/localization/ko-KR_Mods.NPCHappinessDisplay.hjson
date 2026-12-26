@@ -18,3 +18,14 @@ HappinessDetails: {
 	HateLonely: "외로움 · 최고 가격"
 	HateBiome: "위험한 지형 · 최고 가격"
 }
+
+Configs: {
+	HappinessConfig: {
+		DisplayName: "NPC Happiness Display by Veeja"
+
+		ShowPanel: {
+			Label: "행복도 패널 표시"
+			Tooltip: "NPC 대화 아래에 가격, 이웃, 주거 안내를 표시합니다. 기본값은 켜짐입니다. 클라이언트 설정이며 저장하면 바로 적용됩니다."
+		}
+	}
+}

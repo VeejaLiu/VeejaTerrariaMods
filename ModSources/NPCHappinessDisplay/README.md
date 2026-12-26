@@ -6,7 +6,7 @@
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220) · [Guide](https://veejaliu.github.io/VeejaTerrariaMods/en/town/) · [中文指南](https://veejaliu.github.io/VeejaTerrariaMods/town/)
 
-Talk to a housed NPC to see prices, neighbors and housing suggestions below the dialogue buttons. Reopen the conversation after moving a housing flag.
+Talk to a housed NPC to see prices, neighbors and housing suggestions below the dialogue buttons. Reopen the conversation after moving a housing flag. Turn **Show happiness panel** off in Mod Configuration to hide the readout.
 
 Green marks active discounts, orange marks unmet preferences and red marks penalties. The mod runs on the client and leaves trading and housing rules unchanged.
 

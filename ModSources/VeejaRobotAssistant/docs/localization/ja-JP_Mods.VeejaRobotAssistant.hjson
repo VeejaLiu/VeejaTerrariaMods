@@ -292,7 +292,7 @@ Items: {
 
 	WoodlandSentinelRemote: {
 		DisplayName: "折りたたみ式伐採ロボット"
-		Tooltip: "このレジデンシャルツリーカットロボットをデプロイします。名前と在庫を保持するためにそれをリコールします。"
+		Tooltip: "雪原の木やヤシを含む8種類の木を伐採します。\n「管理 → 樹種」で選択し、植え直し用のどんぐりを入れてください。回収しても設定と在庫は残ります。"
 		TypeName: "折りたたみ式伐採ロボット"
 		StateWorking: "オートメーション: 働くこと"
 		StatePaused: "オートメーション: パユース"
@@ -450,7 +450,9 @@ UI: {
 	BlueArea: "ブルー・ワークエリア"
 	GreenPots: "グリーン・リーチブルポット"
 	RedBlocked: "赤・到達不能"
-	AcornHint: "定期的にまたはハローした草に再植えるためにドングリを供給します。"
+	TabTrees: "樹種"
+	TreeHint: "伐採と植え直しの対象を木材の種類で選びます。"
+	AcornHint: "植え直しには倉庫のどんぐりを使います。草のない泥、石、氷は対象外です。"
 	AreaStep: "矢印は1つのタイルを動かします。各サイズの変更は1つの側面ごとのタイルを加えるか、または取除きます。"
 	UsedSlots: "貯蔵 · {0}/{1}のスロット"
 	HealthTitle: "健康と修理"
@@ -458,7 +460,7 @@ UI: {
 	NextSpeed: "次の速度 {0}% · {1} 利用可能な{2}/{3}"
 	PendingJobs: "キューイングジョブ・{0}"
 	HealthValue: "健康・{0} / {1}"
-	InspectionHint: "シングルプレーヤーでは、このウィンドウを閉じるときに作業再開します。"
+	InspectionHint: "全員が管理画面を閉じると作業を再開します。"
 	ManagementTitle: "管理 {0}"
 	StorageHint: "タイトルバーをドラッグします。Shift-clickで素早く入金するか、または引き出す"
 	WorkAreaCenter: "センター: {0}, {1} | 範囲: +/-{2} x +/-{3}"

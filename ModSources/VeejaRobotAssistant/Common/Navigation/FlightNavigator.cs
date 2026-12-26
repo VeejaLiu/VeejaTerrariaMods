@@ -26,9 +26,13 @@ internal sealed class FlightNavigator
         for (int i = 1; i <= steps; i++)
         {
             Vector2 to = i == steps ? b : a + delta * (i / (float)steps);
-            if (Collision.SolidCollision(Vector2.Min(from, to) - half,
-                width + (int)MathF.Ceiling(Math.Abs(to.X - from.X)),
-                height + (int)MathF.Ceiling(Math.Abs(to.Y - from.Y)))) return false;
+            // Round the edges independently. Rounding up the travel distance at a
+            // fractional origin can push the sweep into the floor during takeoff.
+            Vector2 min = Vector2.Min(from, to) - half;
+            Vector2 max = Vector2.Max(from, to) + half;
+            int left = (int)MathF.Floor(min.X), top = (int)MathF.Floor(min.Y);
+            if (Collision.SolidCollision(new Vector2(left, top),
+                (int)MathF.Ceiling(max.X) - left, (int)MathF.Ceiling(max.Y) - top)) return false;
             from = to;
         }
         return true;

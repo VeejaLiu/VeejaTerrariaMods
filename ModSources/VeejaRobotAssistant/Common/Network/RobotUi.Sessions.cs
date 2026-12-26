@@ -60,7 +60,7 @@ internal static partial class RobotUi
     internal static void TickServer(Player player)
     {
         if (sessions[player.whoAmI] is Session session && !Valid(player, session))
-            End(player);
+            End(player, disconnected: !player.active);
     }
 
     internal static void End(Player player, bool disconnected = false)
@@ -134,7 +134,7 @@ internal static partial class RobotUi
             UiAction.OpenNpc or UiAction.Recall => 5,
             UiAction.OpenMine => 12,
             UiAction.Click => 4,
-            UiAction.ShiftDeposit or UiAction.Inventory or UiAction.CombatSet => 2,
+            UiAction.ShiftDeposit or UiAction.Inventory or UiAction.CombatSet or UiAction.SetTree => 2,
             UiAction.WithdrawAll or UiAction.CombatUpgrade or UiAction.CombatCargo => 1,
             UiAction.Mine => 17,
             _ => 0

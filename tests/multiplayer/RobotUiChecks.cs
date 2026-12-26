@@ -94,6 +94,8 @@ internal static partial class RobotUi
             CheckRequests(p, npc);
             Check(((TestSocket)socket).Sent > 0, "inventory sync");
             CheckSnapshots();
+            CheckWorkers();
+            global::VeejaRobotAssistant.Content.Robots.Woodland.WoodlandSentinelRobot.CheckAutomation();
             Console.WriteLine("checked multiplayer transfers, sessions, fleet sync and upgrade payment");
         }
         finally

@@ -310,7 +310,7 @@ Items: {
 
 	WoodlandSentinelRemote: {
 		DisplayName: Folded Woodland Sentinel
-		Tooltip: Deploys this resident tree-cutting robot. Recall it to preserve its name and inventory.
+		Tooltip: "Cuts eight tree types, including boreal trees and palms.\nChoose in Manage → Trees. Supply acorns to replant. Recall keeps settings and cargo."
 		TypeName: Folded Woodland Sentinel
 		StateWorking: Automation: working
 		StatePaused: Automation: paused
@@ -477,7 +477,9 @@ UI: {
 	BlueArea: Blue · Work area
 	GreenPots: Green · Reachable pots
 	RedBlocked: Red · Unreachable
-	AcornHint: Supply acorns to replant on regular or Hallowed Grass.
+	TabTrees: "Trees"
+	TreeHint: "Choose which trees to cut and replant by wood type."
+	AcornHint: "Stock acorns to replant. Bare mud, stone and ice are excluded."
 	AreaStep: Arrows move one tile. Each size change adds or removes one tile per side.
 	UsedSlots: Storage · {0} / {1} slots
 	HealthTitle: Health and repairs
@@ -485,7 +487,7 @@ UI: {
 	NextSpeed: Next speed {0}% · {1} available {2}/{3}
 	PendingJobs: Queued jobs · {0}
 	HealthValue: Health · {0} / {1}
-	InspectionHint: In single player, work resumes when you close this window.
+	InspectionHint: "Work resumes when all players close Manage."
 	ManagementTitle: Manage {0}
 	StorageHint: Drag the title bar; Shift-click to quick deposit or withdraw
 	WorkAreaCenter: Center: {0}, {1} | Range: +/-{2} x +/-{3}

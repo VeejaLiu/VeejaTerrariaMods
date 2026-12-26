@@ -34,7 +34,7 @@ Drag the title bar and release to save the position locally. Each robot type has
 | Sentinel | Role | Specialty materials | Upgrades | Prerequisites |
 | --- | --- | --- | --- | --- |
 | ![Garden Sentinel](/GardenSentinelRemote.png) [Garden Sentinel](./garden.md) | Harvests mature potion herbs and replants seeds | Blank Robot + 3 Daybloom Seeds + 3 Clay Pots | Speed, Storage | Clay pots or planter boxes in the area and herb seeds in Warehouse |
-| ![Woodland Sentinel](/WoodlandSentinelRemote.png) [Woodland Sentinel](./woodland.md) | Fells forest and Hallow trees and replants acorns | Blank Robot + 1 Copper/Tin Axe + 10 Acorns | Speed, Storage | Cleared planting ground, acorns and free slots in Warehouse |
+| ![Woodland Sentinel](/WoodlandSentinelRemote.png) [Woodland Sentinel](./woodland.md) | Cuts selected trees, collects wood and replants acorns | Blank Robot + 1 Copper/Tin Axe + 10 Acorns | Speed, Storage | Cleared planting ground, acorns and free slots in Warehouse |
 | ![Fishing Sentinel](/FishingSentinelRemote.png) [Fishing Sentinel](./angler.md) | Casts from shore and collects catches automatically | Blank Robot + 1 Wood Fishing Pole + 3 Worms | Storage only | Reachable pond (≥75 liquid tiles) and at least 1 free cargo slot |
 | ![Mining Sentinel](/MiningRemote.png) [Mining Sentinel](./mining.md) | Digs shafts, side tunnels and ore veins with a control computer | Blank Robot + 1 standard pickaxe + 10 Torches | Fleet Speed, Fleet Storage | Mining Control Computer in a valid room with a shared pickaxe |
 | ![Combat Sentinel](/CombatFolded.png) [Combat Sentinel](./combat.md) | Guards, escorts or patrols with weapons, ammo and chips | Blank Robot + 2 Lenses | Chassis MK-I–III, 4 chip families | Equip weapons and ammo (uses fallback laser if empty) |
@@ -56,7 +56,7 @@ Garden and Woodland Sentinels can pick up visible drops just beyond the work are
 ## Detailed guides {#guides}
 
 - [Garden Sentinel](./garden.md) — Automatic herb harvesting, Balanced and Replant in place strategies
-- [Woodland Sentinel](./woodland.md) — Forest and Hallow logging, acorn replanting and clearance
+- [Woodland Sentinel](./woodland.md) — Eight tree switches, ground types and acorn replanting
 - [Fishing Sentinel](./angler.md) — Tackle setup, pond requirements and cargo expansion
 - [Mining Sentinel](./mining.md) — Mining Control Computer, shared pickaxe, shaft planning and fleet upgrades
 - [Combat Sentinel](./combat.md) — MK-I to MK-III chassis, four chip families, escort and patrol

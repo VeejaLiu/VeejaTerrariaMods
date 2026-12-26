@@ -207,7 +207,7 @@ export const sentinels = {
     itemId: 'WoodlandSentinelRemote',
     slug: 'woodland',
     name: ['林地巡卫', 'Woodland Sentinel'],
-    role: ['砍伐森林与神圣之地树木并补种橡实', 'Fells forest and Hallow trees and replants acorns'],
+    role: ['按树种砍伐、收集木材并用橡实补种', 'Cuts selected trees, collects wood and replants acorns'],
     materials: ['空白机器人 + 铜/锡斧 ×1 + 橡实 ×10', 'Blank Robot + 1 Copper/Tin Axe + 10 Acorns'],
     tracks: ['speed', 'storage'],
     trackLabel: ['移速、仓库', 'Speed, Storage'],

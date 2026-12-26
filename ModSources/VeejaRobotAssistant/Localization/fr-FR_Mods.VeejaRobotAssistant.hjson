@@ -310,7 +310,7 @@ Items: {
 
 	WoodlandSentinelRemote: {
 		DisplayName: Sentinelle des bois pliée
-		Tooltip: Déploie ce robot coupe-arbre résident. Rappelez-le pour conserver son nom et son inventaire.
+		Tooltip: "Abat huit types d’arbres, dont les arbres boréaux et les palmiers.\nChoisissez dans Gérer → Arbres. Ajoutez des glands pour replanter. Le rappel conserve les réglages et le stock."
 		TypeName: Sentinelle des bois pliée
 		StateWorking: Automatisation : fonctionne
 		StatePaused: Automatisation : en pause
@@ -477,7 +477,9 @@ UI: {
 	BlueArea: Bleu · Zone de travail
 	GreenPots: Vert · Pots accessibles
 	RedBlocked: Rouge · Inatteignable
-	AcornHint: Fournissez des glands pour replanter sur des graminées régulières ou hallowées.
+	TabTrees: "Arbres"
+	TreeHint: "Choisissez les arbres à abattre et à replanter par type de bois."
+	AcornHint: "Stockez des glands pour replanter. Boue nue, pierre et glace exclues."
 	AreaStep: Les flèches déplacent une tuile. Chaque changement de taille ajoute ou enlève une tuile par côté.
 	UsedSlots: Stockage · {0} / {1} emplacements
 	HealthTitle: Santé et réparations
@@ -485,7 +487,7 @@ UI: {
 	NextSpeed: Prochaine vitesse {0}% · {1} disponible {2}/{3}
 	PendingJobs: Emplois en ligne · {0}
 	HealthValue: Santé · {0} / {1}
-	InspectionHint: En un seul joueur, le travail reprend lorsque vous fermez cette fenêtre.
+	InspectionHint: "Le travail reprend quand tout le monde ferme le panneau."
 	ManagementTitle: Gérer {0}
 	StorageHint: Faites glisser la barre de titre ; Maj-cliquez pour effectuer un dépôt ou un retrait rapide
 	WorkAreaCenter: Centre : {0}, {1} | Plage : +/-{2} x +/-{3}

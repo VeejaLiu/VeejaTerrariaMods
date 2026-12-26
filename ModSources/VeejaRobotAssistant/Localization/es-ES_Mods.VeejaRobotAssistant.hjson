@@ -310,7 +310,7 @@ Items: {
 
 	WoodlandSentinelRemote: {
 		DisplayName: Centinela del bosque plegado
-		Tooltip: Implementa este robot residente para cortar árboles. Recuérdelo para preservar su nombre e inventario.
+		Tooltip: "Tala ocho tipos de árboles, incluidos los boreales y las palmeras.\nElige en Administrar → Árboles. Añade bellotas para replantar. Al recogerlo conserva los ajustes y la carga."
 		TypeName: Centinela del bosque plegado
 		StateWorking: Automatización: trabajando
 		StatePaused: Automatización: pausada
@@ -477,7 +477,9 @@ UI: {
 	BlueArea: Blue · Área de trabajo
 	GreenPots: Verde · Pozos alcanzables
 	RedBlocked: Rojo · Inalcanzable
-	AcornHint: Proporcione bellotas para replantear sobre la hierba regular o santificada.
+	TabTrees: "Árboles"
+	TreeHint: "Elige por tipo de madera qué árboles talar y replantar."
+	AcornHint: "Guarda bellotas para replantar. No sirve en lodo sin hierba, piedra ni hielo."
 	AreaStep: Las flechas mueven una baldosa. Cada cambio de tamaño añade o elimina una baldosa por lado.
 	UsedSlots: Almacenamiento · {0} / {1} ranuras
 	HealthTitle: Salud y reparaciones
@@ -485,7 +487,7 @@ UI: {
 	NextSpeed: Siguiente velocidad {0}% · {1} disponible {2}/{3}
 	PendingJobs: Trabajos solicitados · {0}
 	HealthValue: Salud · {0} / {1}
-	InspectionHint: En un solo jugador, el trabajo se reanudará cuando cierra esta ventana.
+	InspectionHint: "El trabajo se reanuda cuando todos cierran el panel."
 	ManagementTitle: Administrar {0}
 	StorageHint: Arrastra la barra de título; Mayús y clic para depositar o retirar rápidamente
 	WorkAreaCenter: Centro: {0}, {1} | Rango: +/-{2} x +/-{3}

@@ -310,7 +310,7 @@ Items: {
 
 	WoodlandSentinelRemote: {
 		DisplayName: 折叠林地巡卫
-		Tooltip: 在当前位置部署这台驻守型砍树机器人。收回后将保留名称和仓库物品。
+		Tooltip: "可砍伐八类树木，包括雪地树和棕榈树。\n在「管理 → 树种」选择，放入橡实可补种。召回保留设置和库存。"
 		TypeName: 折叠林地巡卫
 		StateWorking: 自动化：工作中
 		StatePaused: 自动化：已暂停
@@ -477,7 +477,9 @@ UI: {
 	BlueArea: 蓝色 · 工作区
 	GreenPots: 绿色 · 可接管花盆
 	RedBlocked: 红色 · 无法到达
-	AcornHint: 在仓库放入橡实，可在普通草地和神圣草地补种树苗。
+	TabTrees: "树种"
+	TreeHint: "选择这台巡卫要砍伐和补种的树种，按木材名称显示。"
+	AcornHint: "仓库放入橡实即可补种。裸泥块、石块和冰块不适用。"
 	AreaStep: 方向键每次移动中心 1 格，加减按钮每次向两侧各调整 1 格。
 	UsedSlots: 仓库占用 · {0} / {1} 格
 	HealthTitle: 生命值与维修
@@ -485,7 +487,7 @@ UI: {
 	NextSpeed: 下级移速 {0}% · 可用{1} {2}/{3}
 	PendingJobs: 等待任务 · {0}
 	HealthValue: 生命值 · {0} / {1}
-	InspectionHint: 单人模式下，关闭管理窗口后机器人将继续工作。
+	InspectionHint: "所有玩家关闭管理窗口后，巡卫继续工作。"
 	ManagementTitle: "{0}的管理"
 	StorageHint: 拖动标题栏移动窗口；Shift 点击可快速存入或取出
 	WorkAreaCenter: 中心：{0}, {1} | 范围：左右+/-{2}，上下+/-{3}

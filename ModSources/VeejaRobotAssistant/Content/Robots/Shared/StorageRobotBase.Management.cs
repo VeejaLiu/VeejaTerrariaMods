@@ -93,7 +93,7 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         NotifyPlayer("Messages.WorkAreaResized", CustomDisplayName, WorkRadius, WorkHeight);
     }
 
-    private void ResetJobsForRescan()
+    protected void ResetJobsForRescan()
     {
         // Revalidate terrain and inventory after moving the work area or rebuilding.
         if (currentJob is TJob job) OnJobFinishing(job);

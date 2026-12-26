@@ -292,7 +292,7 @@ Items: {
 
 	WoodlandSentinelRemote: {
 		DisplayName: "접힌 벌목 로봇"
-		Tooltip: "이 주민 트리 커팅 로봇을 배포합니다. 이름을 보존하고 재고를 저장하십시오."
+		Tooltip: "설원 나무와 야자수를 포함해 여덟 종류의 나무를 벱니다.\n관리 → 나무 종류에서 선택하고 다시 심을 도토리를 넣으세요. 회수해도 설정과 보관품이 유지됩니다."
 		TypeName: "접힌 벌목 로봇"
 		StateWorking: "자동화: 일"
 		StatePaused: "자동화: paused"
@@ -450,7 +450,9 @@ UI: {
 	BlueArea: "블루 · 작업 영역"
 	GreenPots: "녹색 · 도달 냄비"
 	RedBlocked: "빨강 · Unreachable"
-	AcornHint: "일반 또는 홀로즈드 잔디에 재배 할 수있는 도토리를 공급합니다."
+	TabTrees: "나무 종류"
+	TreeHint: "벌목하고 다시 심을 나무를 목재 종류별로 선택하세요."
+	AcornHint: "다시 심으려면 창고에 도토리를 넣으세요. 풀이 없는 진흙, 돌, 얼음은 제외됩니다."
 	AreaStep: "화살표는 한 타일을 이동합니다. 각 크기는 추가하거나 측면 당 하나의 타일을 제거합니다."
 	UsedSlots: "저장 · {0}/{1}의 구멍"
 	HealthTitle: "건강 및 수리"
@@ -458,7 +460,7 @@ UI: {
 	NextSpeed: "다음 속도 {0}% · {1} 사용 가능한 {2}/{3}"
 	PendingJobs: "작업 · {0}"
 	HealthValue: "건강 · {0} / {1}"
-	InspectionHint: "단일 플레이어에서, 이 창을 닫을 때 작업 이력서."
+	InspectionHint: "모두 관리 창을 닫으면 작업을 재개합니다."
 	ManagementTitle: "관리 {0}"
 	StorageHint: "제목 표시 줄을 드래그; 빠른 입금으로 클릭하거나 인출"
 	WorkAreaCenter: "센터: {0}, {1} | 범위: +/-{2} x +/-{3}"

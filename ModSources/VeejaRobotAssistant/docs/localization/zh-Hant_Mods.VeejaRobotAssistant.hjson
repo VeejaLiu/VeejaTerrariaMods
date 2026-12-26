@@ -292,7 +292,7 @@ Items: {
 
 	WoodlandSentinelRemote: {
 		DisplayName: "摺疊林地巡衛"
-		Tooltip: "在當前位置部署這臺駐守型砍樹機器人。收回後將保留名稱和倉庫物品。"
+		Tooltip: "可砍伐八類樹木，包括雪地樹和棕櫚樹。\n在「管理 → 樹種」選擇，放入橡實可補種。召回保留設定和庫存。"
 		TypeName: "摺疊林地巡衛"
 		StateWorking: "自動化：工作中"
 		StatePaused: "自動化：已暫停"
@@ -450,7 +450,9 @@ UI: {
 	BlueArea: "藍色 · 工作區"
 	GreenPots: "綠色 · 可接管花盆"
 	RedBlocked: "紅色 · 無法到達"
-	AcornHint: "在倉庫放入橡實，可在普通草地和神聖草地補種樹苗。"
+	TabTrees: "樹種"
+	TreeHint: "依木材名稱選擇這台巡衛要砍伐及補種的樹種。"
+	AcornHint: "在倉庫放入橡實即可補種。裸泥塊、石塊和冰塊不適用。"
 	AreaStep: "方向鍵每次移動中心 1 格，加減按鈕每次向兩側各調整 1 格。"
 	UsedSlots: "倉庫佔用 · {0} / {1} 格"
 	HealthTitle: "生命值與維修"
@@ -458,7 +460,7 @@ UI: {
 	NextSpeed: "下級移速 {0}% · 可用{1} {2}/{3}"
 	PendingJobs: "等待任務 · {0}"
 	HealthValue: "生命值 · {0} / {1}"
-	InspectionHint: "單人模式下，關閉管理視窗後機器人將繼續工作。"
+	InspectionHint: "所有玩家關閉管理視窗後，巡衛繼續工作。"
 	ManagementTitle: "{0}的管理"
 	StorageHint: "拖動標題欄移動視窗；Shift 點選可快速存入或取出"
 	WorkAreaCenter: "中心：{0}, {1} | 範圍：左右+/-{2}，上下+/-{3}"

@@ -17,6 +17,7 @@ using VeejaRobotAssistant.Common.Upgrades;
 using VeejaRobotAssistant.Content.Robots.Fishing;
 using VeejaRobotAssistant.Content.Robots.Garden;
 using VeejaRobotAssistant.Content.Robots.Shared;
+using VeejaRobotAssistant.Content.Robots.Woodland;
 
 namespace VeejaRobotAssistant.Common.UI;
 
@@ -24,7 +25,7 @@ public sealed partial class RobotManagementSystem
 {
     private sealed class StorageState(RobotManagementSystem owner) : UIState
     {
-        private enum Page { Area, Warehouse, Service, Status, Power, Tackle }
+        private enum Page { Area, Warehouse, Service, Status, Power, Tackle, Trees }
         private RobotWindow window = null!;
         private readonly UIElement content = new();
         private readonly UIElement tabs = new();
@@ -101,9 +102,12 @@ public sealed partial class RobotManagementSystem
             ResetPages();
             if (owner.GetRobot() is IStorageRobot selected) window.RestorePosition(selected.CenterKey);
             tabs.RemoveAllChildren();
-            bool fishing = owner.GetRobot() is FishingSentinelRobot;
-            Page[] pages = fishing ? [Page.Tackle, Page.Warehouse, Page.Power, Page.Service, Page.Status]
-                : [Page.Area, Page.Warehouse, Page.Service, Page.Status];
+            Page[] pages = owner.GetRobot() switch
+            {
+                FishingSentinelRobot => [Page.Tackle, Page.Warehouse, Page.Power, Page.Service, Page.Status],
+                WoodlandSentinelRobot => [Page.Area, Page.Trees, Page.Warehouse, Page.Service, Page.Status],
+                _ => [Page.Area, Page.Warehouse, Page.Service, Page.Status]
+            };
             int stride = 584 / pages.Length;
             int x = 0;
             foreach (Page target in pages)
@@ -125,6 +129,9 @@ public sealed partial class RobotManagementSystem
             switch (next)
             {
                 case Page.Area: ShowArea(robot); break;
+                case Page.Trees when robot is WoodlandSentinelRobot woodland:
+                    ShowTrees(woodland);
+                    break;
                 case Page.Tackle:
                 case Page.Warehouse:
                     if (!LiveWarehouse)
@@ -151,6 +158,28 @@ public sealed partial class RobotManagementSystem
                 case Page.Status: ShowStatus(robot); break;
             }
             content.Recalculate();
+        }
+
+        private void ShowTrees(WoodlandSentinelRobot robot)
+        {
+            Label(8, 4, 560, () => Text("TreeHint"), Accent);
+            for (int i = 0; i < (int)WoodKind.Count; i++)
+            {
+                WoodKind kind = (WoodKind)i;
+                Button(i % 2 * 292, 39 + i / 2 * 42, 284, () =>
+                {
+                    string state = Language.GetTextValue("Mods.VeejaRobotAssistant.Mining." +
+                        (robot.Manages(kind) ? "On" : "Off"));
+                    return Lang.GetItemNameValue(WoodlandTrees.Wood(kind)) + "  ·  " + state;
+                }, () =>
+                {
+                    if (owner.GetRobot() != robot) return;
+                    bool enable = !robot.Manages(kind);
+                    if (RobotUi.Remote) RobotUi.SetTree((byte)kind, enable);
+                    else robot.SetTree(kind, enable);
+                });
+            }
+            Label(8, 207, 560, () => Text("AcornHint"), Muted);
         }
 
         private void ShowArea(IStorageRobot robot)

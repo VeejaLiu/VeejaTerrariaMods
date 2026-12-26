@@ -70,9 +70,12 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
 
     public void Deploy(Player player)
     {
+        if (Main.netMode == NetmodeID.MultiplayerClient || !player.active || player.dead ||
+            Item.IsAir || !ReferenceEquals(player.HeldItem, Item))
+            return;
         int index = NPC.NewNPC(player.GetSource_ItemUse(Item), (int)player.Center.X, (int)player.Bottom.Y,
             ModContent.NPCType<TRobot>());
-        if (index >= 0 && index < Main.maxNPCs && Main.npc[index].ModNPC is TRobot spawned)
+        if (index >= 0 && index < Main.maxNPCs && Main.npc[index].active && Main.npc[index].ModNPC is TRobot spawned)
         {
             if (storedLife > 0)
                 spawned.NPC.life = System.Math.Min(storedLife, spawned.NPC.lifeMax);
@@ -82,7 +85,11 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
             // The folded robot becomes the deployed robot; it cannot exist in both places.
             Item.TurnToAir();
             if (Main.netMode == NetmodeID.Server)
+            {
                 Network.SyncSlot(player, player.selectedItem);
+                // Publish the fully restored state even before the first AI update.
+                NetMessage.SendData(MessageID.SyncNPC, number: index);
+            }
         }
     }
 

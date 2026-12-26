@@ -310,7 +310,7 @@ Items: {
 
 	WoodlandSentinelRemote: {
 		DisplayName: Sentinella del bosco piegata
-		Tooltip: Utilizza questo robot residente per il taglio degli alberi. Richiamatelo per preservarne il nome e l'inventario.
+		Tooltip: "Taglia otto tipi di alberi, tra cui quelli boreali e le palme.\nScegli nella scheda Alberi. Aggiungi ghiande per ripiantare. Il richiamo conserva impostazioni e scorte."
 		TypeName: Sentinella del bosco piegata
 		StateWorking: Automazione: funzionante
 		StatePaused: Automazione: in pausa
@@ -477,7 +477,9 @@ UI: {
 	BlueArea: Blue · Area di lavoro
 	GreenPots: Verde · POT accessibili
 	RedBlocked: Rosso · Inaccessibile
-	AcornHint: Fornire ghiande per ripiantare su erba regolare o Hallowed.
+	TabTrees: "Alberi"
+	TreeHint: "Scegli gli alberi da tagliare e ripiantare in base al legno."
+	AcornHint: "Deposita ghiande per ripiantare. Esclusi fango nudo, pietra e ghiaccio."
 	AreaStep: Ogni cambiamento di dimensione aggiunge o rimuove una piastrella per lato.
 	UsedSlots: Stoccaggio · {0} / {1} slot
 	HealthTitle: Salute e riparazioni
@@ -485,7 +487,7 @@ UI: {
 	NextSpeed: Prossima velocità {0}% · {1} disponibile {2}/{3}
 	PendingJobs: Posti di lavoro indicati · {0}
 	HealthValue: Salute · {0} / {1}
-	InspectionHint: In un singolo giocatore, il lavoro riprende quando si chiude questa finestra.
+	InspectionHint: "Il lavoro riprende quando tutti chiudono il pannello."
 	ManagementTitle: Gestisci {0}
 	StorageHint: Trascina la barra del titolo; Fai clic tenendo premuto il tasto Maiusc per depositare o prelevare rapidamente
 	WorkAreaCenter: Centro: {0}, {1} | Intervallo: +/-{2} x +/-{3}

@@ -90,6 +90,12 @@ Fishing calls `Projectile.FishingCheck()` with a simulated angler and copies of 
 
 The adapter uses internal scene fields. When upgrading tModLoader, check biome detection and the `ModifyFishingAttempt`, `CatchFish`, `ModifyCaughtFish`, stack and bait hooks. Mods requiring a real bobber or local player can behave differently.
 
+### Woodland tree selection
+
+[WoodlandTrees](../Content/Robots/Woodland/WoodlandTrees.cs) maps vanilla soils to trunk tiles and wood drops. Bit positions in `woodlandTrees` persist through NPC saves, the registry and folded items. Missing keys enable only forest and Hallow. A validated worker session updates one bit at a time, clears stale jobs and syncs via ExtraAI. Palm variants share one switch even when their wood differs. [Planting](../Content/Robots/Woodland/WoodlandPlanting.cs) verifies both halves of the sapling before spending an acorn.
+
+The isolated server suite also runs [woodland](../../../tests/woodland/README.md) and [worker multiplayer](../../../tests/multiplayer/README.md) checks.
+
 ### Woodland flight diagnostics (developer build)
 
 With **Robot background log** on, filter client.log for `[Woodland Sentinel]` and the NPC number. Each scan includes the inclusive soil bounds, eligible trees, blocked trees, planting jobs and acorns. The first three blocked trees and first unreachable planting site per scan include soil and target coordinates. Repeated messages share the existing five-second log limiter. A failed patrol or job also reports its target.

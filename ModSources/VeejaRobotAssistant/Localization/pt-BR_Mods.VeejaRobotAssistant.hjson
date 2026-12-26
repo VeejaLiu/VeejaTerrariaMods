@@ -310,7 +310,7 @@ Items: {
 
 	WoodlandSentinelRemote: {
 		DisplayName: Sentinela da Floresta Dobrada
-		Tooltip: Implanta este robô residente para corte de árvores. Lembre-se dele para preservar seu nome e inventário.
+		Tooltip: "Corta oito tipos de árvores, incluindo as boreais e as palmeiras.\nEscolha em Gerenciar → Árvores. Adicione bolotas para replantar. Ao recolher, mantém as opções e a carga."
 		TypeName: Sentinela da Floresta Dobrada
 		StateWorking: Automação: trabalhando
 		StatePaused: Automação: pausada
@@ -477,7 +477,9 @@ UI: {
 	BlueArea: Azul · Área de trabalho
 	GreenPots: Verde · Vasos alcançáveis
 	RedBlocked: Vermelho · Inalcançável
-	AcornHint: Forneça bolotas para replantar em grama regular ou santificada.
+	TabTrees: "Árvores"
+	TreeHint: "Escolha as árvores para corte e replantio pelo tipo de madeira."
+	AcornHint: "Guarde bolotas para replantar. Lama sem grama, pedra e gelo não servem."
 	AreaStep: As setas movem uma peça. Cada mudança de tamanho adiciona ou remove uma peça por lado.
 	UsedSlots: Armazenamento · {0} / {1} slots
 	HealthTitle: Saúde e reparação
@@ -485,7 +487,7 @@ UI: {
 	NextSpeed: Próxima velocidade {0}% · {1} disponível {2}/{3}
 	PendingJobs: Empregos em fila · {0}
 	HealthValue: Saúde · {0} / {1}
-	InspectionHint: Em um único jogador, o trabalho retoma quando você fecha esta janela.
+	InspectionHint: "O trabalho recomeça quando todos fecham o painel."
 	ManagementTitle: Gerenciar {0}
 	StorageHint: Arraste a barra de título; Shift-clique para depositar ou sacar rapidamente
 	WorkAreaCenter: Centro: {0}, {1} | Faixa: +/-{2} x +/-{3}

@@ -1,8 +1,22 @@
-Unreleased / 未发布
+0.4.0 (Unreleased / 未发布)
 
-- Open the same Manage windows in multiplayer as in single player. The server handles transfers. Closing the window or walking away returns held items to your main inventory. Overflow drops at your feet. On disconnect, held items drop where you left the world. /robot and /vjra mine remain available.
+Woodland Sentinels and multiplayer storage
 
-- 联机可打开与单人相同的管理窗口。服务器负责物品转移。关闭窗口或走远时，手上物品会放回主背包，放不下的部分掉在脚边。断线时，手上物品会掉在角色离线的位置。/robot 与 /vjra mine 仍可使用。
+- Choose which trees each Woodland Sentinel cuts and replants under Manage → Trees. Alongside forest and Hallow trees, you can now harvest boreal trees on snow, palms on sand, jungle trees on Jungle Grass, and Corruption, Crimson and ash trees. Bare mud, stone and ice are excluded.
+- Existing sentinels keep forest and Hallow enabled. Turn on the extra types you want, even for sentinels that were folded before the update. New sentinels start with all eight enabled. Recall preserves your choices. Stock acorns for replanting. The sentinel checks for room for the wood before cutting.
+- Use the same Manage windows in multiplayer as in single player. The server handles transfers. Closing the window or walking away returns held items to your inventory and drops any overflow. If you disconnect, held items drop where you left.
+- Fixed sentinels getting stuck on the ground after deployment and appearing to drift away after stopping in multiplayer. Restored robots now sync as soon as they deploy.
+
+Update the server and all clients together. The /robot and /vjra mine commands still work.
+
+林地巡卫与联机仓库
+
+- 在「管理 → 树种」为每台林地巡卫选择砍伐和补种的树种。除了普通树和神圣树，现在还支持雪地树、棕榈树、丛林树、腐化树、猩红树和白蜡树。沙子上可种棕榈树，雪块上可种雪地树，泥块需要先长出丛林草。裸泥块、石块和冰块不适用。
+- 旧巡卫保留原来的范围，只开启木材和珍珠木，更新前已折叠的巡卫也一样。请手动开启需要的树种。新制作的巡卫默认全开，召回后保留选择。仓库放入橡实即可补种，砍伐前巡卫会检查能否收下对应木材。
+- 联机可使用与单人相同的管理窗口。服务器统一处理物品转移。关窗或走远时，手上物品会放回背包，放不下的部分掉在脚边。断线时，手上物品掉在离线位置。
+- 修复巡卫贴地部署后无法起飞、联机时停下后画面中仍在漂移的问题。重新部署时，服务器会立即同步恢复后的机器人状态。
+
+请让服务器和所有客户端一起更新。/robot 和 /vjra mine 命令仍可使用。
 
 0.3.0 (Submitted / 提交于 2026-12-20)
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · tModLoader 2026.10.3.1 · [Source 9b50157](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/9b50157c946c74e1adf26782d2005cffc8ab54d6) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.3.0)

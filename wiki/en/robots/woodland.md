@@ -1,10 +1,12 @@
 ---
 title: "Woodland Sentinel – automatic logging and replanting"
-description: "Learn about flight over slopes. Harvest forest and Hallow trees, stock acorns, check sapling clearance, and upgrade Woodland Sentinel speed and storage."
+description: "Choose eight tree types, check soil under palms and boreal trees, distinguish Dirt from Mud and troubleshoot replanting in multiplayer."
 ---
 # Woodland Sentinel
 
-The Woodland Sentinel harvests forest and Hallow trees, collects Wood, Pearlwood and acorns, and replants suitable ground.
+The Woodland Sentinel cuts trees, collects wood and acorns, and replants suitable ground.
+
+> Tree selection is part of the [unreleased update](./updates.md#v0-4-0). Workshop v0.3.0 handles only forest and Hallow trees.
 
 Idle sentinels descend with the terrain after crossing hills. Stop within 12 tiles of an idle sentinel inside its work area. It will try to hover two or three tiles beside you for interaction. New jobs take priority.
 
@@ -24,11 +26,32 @@ The default Woodland Sentinel area shrinks from 121 × 61 to 41 × 21 tiles. Sav
 2. Stand at the center of your grove and use the folded item to deploy.
 3. Talk to the sentinel and open **Manage → Work area**. Click an arrow to shift the center by one tile. The up arrow sits above the row of left, down and right arrows. Use − and + on the right to resize the area.
 
+## Trees and ground types {#trees}
+
+Open **Manage → Trees** to choose which trees this sentinel cuts and replants. Switches use wood names. Recall, redeployment and world reload preserve each sentinel’s choices. Turning a type off still allows pickup of loose wood and acorns.
+
+**Newly crafted sentinels start with all eight types on.** Existing deployed or folded sentinels start with only Wood and Pearlwood on. Enable Boreal Wood for snow or turn off Palm Wood to protect a beach.
+
+| Switch | Block under the trunk | Tree |
+| --- | --- | --- |
+| Wood | Grass or Dirt | Forest |
+| Pearlwood | Hallowed Grass | Hallow |
+| Boreal Wood | Snow Block | Snow |
+| Palm Wood | Sand, Pearlsand, Ebonsand or Crimsand | Palm |
+| Rich Mahogany | Jungle Grass | Jungle |
+| Ebonwood | Corrupt Grass or Corrupt Jungle Grass | Corruption |
+| Shadewood | Crimson Grass or Crimson Jungle Grass | Crimson |
+| Ash Wood | Ash Grass | Ash |
+
+Palm Wood controls all four palm variants. In the order listed above, the sands yield Palm Wood, Pearlwood, Ebonwood and Shadewood.
+
+**Dirt and Mud behave differently.** Before planting forest trees, the sentinel tries to grow grass on Dirt inside its work area. Bare Mud needs Jungle Grass first. Bare Ash Blocks, ice, stone, gem trees and giant glowing mushrooms are outside its scope.
+
 ## Daily use {#daily-use}
 
 1. Open **Manage → Warehouse**, hold `Shift` and click acorns into storage, leaving free cargo slots.
 2. The sentinel fells trees, gathers wood and acorns, and replants valid ground automatically.
-3. Only weeds on the exact planting tile are cleared; nearby grass and Hallowed Grass are preserved.
+3. Work resumes once everyone closes Manage. Only a successfully planted sapling costs an acorn.
 
 ![Woodland Sentinel management UI: Warehouse tab and cargo slots highlighted](/ui/warehouse.png)
 
@@ -59,10 +82,14 @@ Open **Manage → Upgrades** to upgrade speed and storage separately. Maxing bot
 
 ## Troubleshooting {#troubleshooting}
 
+### Why did the sentinel skip a tree? {#no-chop}
+
+Check [tree switches and ground types](#trees), the root’s position inside the work area and the flight path. Leave a free slot or space in a stack of the expected wood. In multiplayer, check whether another player still has this sentinel’s Manage window open.
+
 ### Why does the sentinel chop but never replant? {#no-replant}
 
 1. Check acorn stock and verify the ground is inside the work area with a clear flight path.
-2. Confirm **5 adjacent** suitable surface tiles with **9 tiles** of clearance above; nearby saplings or buildings can block a site.
+2. Use **5 level blocks** of the same ground type at the surface, with **9 tiles** of clearance and a dry planting column. Dirt, Grass and Hallowed Grass can mix. Ash Grass also supports replanting underground.
 3. Only weeds on the exact planting tile are cleared; other obstacles must be cleared manually.
 
 ## Multiplayer {#multiplayer}

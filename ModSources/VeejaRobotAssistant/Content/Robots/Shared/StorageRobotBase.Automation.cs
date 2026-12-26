@@ -26,10 +26,17 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
 
     public override void AI()
     {
+        Vector2 previousVelocity = NPC.velocity;
         if (Flies && Main.netMode != NetmodeID.MultiplayerClient)
             NPC.velocity = Vector2.Zero;
         UpdateRepairs();
         RunAutomationAI();
+        // Clients extrapolate flight from the last server velocity. A waypoint or
+        // greeting can stop the robot without changing its job or pause state.
+        if (Main.netMode == NetmodeID.Server && Flies &&
+            ((previousVelocity == Vector2.Zero) != (NPC.velocity == Vector2.Zero) ||
+             Vector2.DistanceSquared(previousVelocity, NPC.velocity) > .01f))
+            NPC.netUpdate = true;
 #if VEEJA_DEV
         if (Vector2.DistanceSquared(NPC.Center, lastMotionAnchor) >= 1f)
         {

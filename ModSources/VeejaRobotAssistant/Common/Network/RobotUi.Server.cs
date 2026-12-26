@@ -10,6 +10,7 @@ using VeejaRobotAssistant.Content.Robots.Combat;
 using VeejaRobotAssistant.Content.Robots.Fishing;
 using VeejaRobotAssistant.Content.Robots.Mining;
 using VeejaRobotAssistant.Content.Robots.Shared;
+using VeejaRobotAssistant.Content.Robots.Woodland;
 
 namespace VeejaRobotAssistant;
 
@@ -19,6 +20,11 @@ internal static partial class RobotUi
     {
         switch (action)
         {
+            case UiAction.SetTree when session.Robot is WoodlandSentinelRobot woodland:
+                WoodKind kind = (WoodKind)reader.ReadByte();
+                byte value = reader.ReadByte();
+                if (value <= 1) woodland.SetTree(kind, value == 1);
+                break;
             case UiAction.Click:
                 ClickServer(player, session, (UiStore)reader.ReadByte(), reader.ReadUInt16(), (UiClick)reader.ReadByte());
                 break;

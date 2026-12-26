@@ -20,6 +20,9 @@ with tempfile.TemporaryDirectory() as folder:
     shutil.copy(here.parent / "combat" / "CombatLootChecks.cs", project)
     shutil.copy(here.parent / "combat" / "BannerChecks.cs", project)
     shutil.copy(here.parent / "garden" / "GardenChecks.cs", project)
+    for check in (here.parent / "woodland").glob("*.cs"):
+        shutil.copy(check, project)
+    shutil.copy(here.parent / "multiplayer" / "WorkerChecks.cs", project)
     env = dict(os.environ, VEEJA_MINING_CHECK='1')
     if sys.platform == 'darwin':
         native = game / 'Libraries/Native/OSX'
@@ -45,5 +48,9 @@ with tempfile.TemporaryDirectory() as folder:
                 time.sleep(0.25)
         finally:
             if proc.poll() is None: proc.kill()
-    print(text[-2300:])
+    if 'MINING-CHECK PASS' in text:
+        print('\n'.join(line for line in text.splitlines()
+                        if line.startswith(('checked ', 'GROVE ', 'MINING-CHECK '))))
+    else:
+        print(text[-3500:])
     if 'MINING-CHECK PASS' not in text: sys.exit(1)

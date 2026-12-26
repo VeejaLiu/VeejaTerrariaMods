@@ -16,7 +16,7 @@ internal enum UiAction : byte
     OpenNpc, OpenMine, Close, Refresh,
     Click, ShiftDeposit, Inventory, WithdrawAll,
     CombatSet, Recall, CombatUpgrade, CombatCargo,
-    Mine
+    Mine, SetTree
 }
 internal enum MineAction : byte
 {
@@ -137,6 +137,9 @@ internal static partial class RobotUi
     {
         if (Remote) Send(UiAction.WithdrawAll, packet => packet.Write(tackle));
     }
+
+    internal static void SetTree(byte kind, bool value) =>
+        Send(UiAction.SetTree, packet => { packet.Write(kind); packet.Write(value); });
 
     internal static void CombatSet(byte field, byte value)
     {

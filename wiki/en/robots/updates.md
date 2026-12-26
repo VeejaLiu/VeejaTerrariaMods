@@ -6,9 +6,14 @@ description: "Track Robot Assistant releases, Steam Workshop status, new sentine
 
 <ReleaseBadge mod="robots" />
 
-## Unreleased {#unreleased}
+## 0.4.0 · Unreleased {#v0-4-0}
 
-- Open the same Manage windows in multiplayer as in single player. The server handles transfers. Closing the window or walking away returns held items to your main inventory. Overflow drops at your feet. On disconnect, held items drop where you left the world. `/robot` and `/vjra mine` remain available.
+- Choose which trees each Woodland Sentinel cuts and replants under Manage → Trees. Alongside forest and Hallow trees, you can now harvest boreal trees on snow, palms on sand, jungle trees on Jungle Grass, and Corruption, Crimson and ash trees. Bare mud, stone and ice are excluded.
+- Existing sentinels keep forest and Hallow enabled. Turn on the extra types you want, even for sentinels that were folded before the update. New sentinels start with all eight enabled. Recall preserves your choices. Stock acorns for replanting. The sentinel checks for room for the wood before cutting.
+- Use the same Manage windows in multiplayer as in single player. The server handles transfers. Closing the window or walking away returns held items to your inventory and drops any overflow. If you disconnect, held items drop where you left.
+- Fixed sentinels getting stuck on the ground after deployment and appearing to drift away after stopping in multiplayer. Restored robots now sync as soon as they deploy.
+
+Update the server and all clients together. The `/robot` and `/vjra mine` commands still work.
 
 ## 0.3.0 · 2026-12-20 {#v0-3-0}
 

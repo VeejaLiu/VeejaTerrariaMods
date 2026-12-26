@@ -310,7 +310,7 @@ Items: {
 
 	WoodlandSentinelRemote: {
 		DisplayName: Gefalteter Waldsentinel
-		Tooltip: Setzt diesen Holzfällerroboter ein. Beim Einpacken bleiben Name und Inventar erhalten.
+		Tooltip: "Fällt acht Baumarten, darunter Schneebäume und Palmen.\nUnter Verwalten → Baumarten auswählen. Eicheln zum Nachpflanzen einlagern. Beim Rückruf bleiben Einstellungen und Inventar erhalten."
 		TypeName: Gefalteter Waldsentinel
 		StateWorking: Automatisierung: aktiv
 		StatePaused: Automatisierung: pausiert
@@ -471,7 +471,9 @@ UI: {
 	BlueArea: Blau · Arbeitsbereich
 	GreenPots: Grün · Erreichbare Töpfe
 	RedBlocked: Rot · Unerreichbar
-	AcornHint: Versorgen Sie Eicheln, um sie auf normalem oder heiligem Gras neu zu pflanzen.
+	TabTrees: "Baumarten"
+	TreeHint: "Wähle die Holzarten zum Fällen und Nachpflanzen."
+	AcornHint: "Eicheln zum Nachpflanzen einlagern. Kein Schlamm, Stein oder Eis."
 	AreaStep: Pfeile bewegen eine Kachel. Jede Größenänderung fügt oder entfernt eine Kachel pro Seite.
 	UsedSlots: Speicher · {0} / {1} Slots
 	HealthTitle: Gesundheit und Reparaturen
@@ -479,7 +481,7 @@ UI: {
 	NextSpeed: Nächste Geschwindigkeit {0}% · {1} verfügbar {2}/{3}
 	PendingJobs: Angestellte Jobs · {0}
 	HealthValue: Gesundheit · {0} / {1}
-	InspectionHint: Im Einzelspieler wird die Arbeit wieder aufgenommen, wenn Sie dieses Fenster schließen.
+	InspectionHint: "Die Arbeit geht weiter, sobald alle die Verwaltung schließen."
 	ManagementTitle: "{0} verwalten"
 	StorageHint: Titelleiste ziehen; Umschalt-Klick für schnelles Ein- oder Auslagern
 	WorkAreaCenter: Mitte: {0}, {1} | Bereich: +/-{2} x +/-{3}

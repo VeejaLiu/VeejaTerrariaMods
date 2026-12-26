@@ -310,7 +310,7 @@ Items: {
 
 	WoodlandSentinelRemote: {
 		DisplayName: Złożony Strażnik Leśny
-		Tooltip: Wykorzystuje tego rezydentnego robota do ścinania drzew. Przywołaj go, aby zachować jego nazwę i wyposażenie.
+		Tooltip: "Ścina osiem rodzajów drzew, w tym drzewa borealne i palmy.\nWybierz je w zakładce Drzewa. Dodaj żołędzie do sadzenia. Po złożeniu zachowuje ustawienia i zapasy."
 		TypeName: Złożony Strażnik Leśny
 		StateWorking: Automatyka: działa
 		StatePaused: Automatyka: wstrzymana
@@ -477,7 +477,9 @@ UI: {
 	BlueArea: Niebieski · Obszar roboczy
 	GreenPots: Zielony · Doniczki osiągalne
 	RedBlocked: Czerwony · Nieosiągalny
-	AcornHint: Zaopatrzenie żołędzi do ponownego sadzenia na trawie zwyczajnej lub święconej.
+	TabTrees: "Drzewa"
+	TreeHint: "Wybierz według drewna, które drzewa ścinać i sadzić."
+	AcornHint: "Dodaj żołędzie do sadzenia. Gołe błoto, kamień i lód są wykluczone."
 	AreaStep: Strzałki przesuwają jedną dachówkę. Każda zmiana rozmiaru dodaje lub usuwa jedną dachówkę na bok.
 	UsedSlots: Magazynowanie · {0} / {1} szczeliny
 	HealthTitle: Zdrowie i naprawy
@@ -485,7 +487,7 @@ UI: {
 	NextSpeed: Następna prędkość {0}% · {1} dostępna {2} / {3}
 	PendingJobs: Praca w kolejce · {0}
 	HealthValue: Zdrowie · {0} / {1}
-	InspectionHint: W pojedynczym odtwarzaczu, praca wznawia się po zamknięciu tego okna.
+	InspectionHint: "Praca zostanie wznowiona, gdy wszyscy zamkną panel."
 	ManagementTitle: Zarządzaj {0}
 	StorageHint: Przeciągnij pasek tytułu; Kliknij z wciśniętym klawiszem Shift, aby szybko dokonać wpłaty lub wypłaty
 	WorkAreaCenter: Środek: {0}, {1} | Zakres: +/-{2} x +/-{3}

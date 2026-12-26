@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
@@ -15,8 +14,7 @@ using VeejaRobotAssistant.Content.Robots.Shared;
 
 namespace VeejaRobotAssistant.Content.Robots.Woodland;
 
-// Conservative first pass: manages only ordinary vanilla trees rooted in dirt or grass.
-public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRobot.Job>
+public sealed partial class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRobot.Job>
 {
     private const int MinimumSaplingClearance = 9;
     private const int MaximumTreeTrunkSearchHeight = 60;
@@ -115,11 +113,9 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
                     jobs.Add(new Job(JobType.ChopTree, point));
                     added++;
                     if (DebugLogging)
-                        Log($"Queued ordinary tree at {x},{y}; height={height}.");
+                        Log($"Queued tree at {x},{y}; height={height}.");
                 }
-                continue;
             }
-
         }
 
         // Pick up wood and acorns before planting. This gives freshly felled drops a chance to
@@ -127,7 +123,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         for (int i = 0; i < Main.maxItems; i++)
         {
             Item item = Main.item[i];
-            if (!item.active || item.IsAir || !IsForestItem(item) || !IsWithinPickupRange(item.Center.ToTileCoordinates()) || HasPickup(i) || !Accessible(item.Center))
+            if (!IsValidPickupIndex(i) || !CanStore(item) || HasPickup(i) || !Accessible(item.Center))
                 continue;
             jobs.Add(new Job(JobType.Pickup, item.Center.ToTileCoordinates16(), i));
             added++;
@@ -159,7 +155,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
                 plantingBudget--;
             }
             if (DebugLogging)
-                Log($"Reforestation scan found {plantingSites} open dirt/grass site(s) for acorns.");
+                Log($"Reforestation scan found {plantingSites} open site(s) for acorns.");
         }
 
         Log($"scan trees={trees} blocked={blockedTrees} added={added} queued={jobs.Count} " +
@@ -177,122 +173,14 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         }
     }
 
-    private bool TryGetTreeRoot(Point16 point, out int height)
-    {
-        height = 0;
-        Tile trunk = Framing.GetTileSafely(point.X, point.Y - 1);
-        if (!IsPlantableSoil(point) || !trunk.HasTile || trunk.TileType != TileID.Trees)
-            return false;
-
-        height = GetTrunkHeight(point);
-        // A vanilla tree's bottom can span several adjacent soil columns.  Only its tallest
-        // vertical trunk is the actual chop point; the short side-root columns otherwise got
-        // queued as separate "trees" and left an unnatural pole after the first chop.
-        for (int offset = -1; offset <= 1; offset++)
-        {
-            if (offset == 0)
-                continue;
-
-            Point16 neighbor = new(point.X + offset, point.Y);
-            int neighborHeight = GetTrunkHeight(neighbor);
-            if (neighborHeight > height || (neighborHeight == height && neighborHeight > 0 && neighbor.X < point.X))
-                return false;
-        }
-        // A trunk tile means the sapling has already matured. Vanilla can generate short trees,
-        // so do not leave them indefinitely just because they are below an arbitrary height.
-        return height > 0;
-    }
-
-    private static int GetTrunkHeight(Point16 point)
-    {
-        if (!IsPlantableSoil(point))
-            return 0;
-
-        int height = 0;
-        for (int y = point.Y - 1; y >= point.Y - MaximumTreeTrunkSearchHeight && Framing.GetTileSafely(point.X, y).HasTile
-             && Framing.GetTileSafely(point.X, y).TileType == TileID.Trees; y--)
-            height++;
-        return height;
-    }
-
-    private static bool IsPlantableSoil(Point16 point)
-    {
-        Tile soil = Framing.GetTileSafely(point.X, point.Y);
-        if (!soil.HasTile)
-            return false;
-        return (soil.TileType is TileID.Dirt or TileID.Grass or TileID.HallowedGrass) && !Framing.GetTileSafely(point.X, point.Y - 1).IsHalfBlock;
-    }
-
-    private bool CanQueueSaplingAt(Point16 point)
-    {
-        int terrainSignature = GetSaplingTerrainSignature(point);
-        if (rejectedPlantSiteSignatures.TryGetValue(point, out int rejectedSignature))
-        {
-            if (rejectedSignature == terrainSignature)
-                return false;
-            rejectedPlantSiteSignatures.Remove(point);
-            Log($"Rechecking planting site {point.X},{point.Y}: surrounding terrain changed.");
-        }
-
-        if (!IsPlantableSoil(point))
-            return false;
-
-        // Terraria Wiki's tree rules: ordinary saplings need suitable open ground on both
-        // sides, a five-tile-wide branch column, 9+ tiles of height, and surface elevation.
-        if (point.Y >= Main.worldSurface)
-            return false;
-
-        for (int x = point.X - 2; x <= point.X + 2; x++)
-        {
-            if (!IsPlantableSoil(new Point16(x, point.Y)))
-                return false;
-            for (int y = point.Y - 1; y >= point.Y - MinimumSaplingClearance; y--)
-            {
-                // Low grass beside a sapling can stay. Only its own tile needs clearing.
-                if (y == point.Y - 1 && IsClearableForestWeed(new Point16(x, point.Y)))
-                    continue;
-                if (Framing.GetTileSafely(x, y).HasTile)
-                    return false;
-            }
-        }
-        return true;
-    }
-
-    private static int GetSaplingTerrainSignature(Point16 point)
-    {
-        unchecked
-        {
-            int hash = 17;
-            for (int x = point.X - 2; x <= point.X + 2; x++)
-            for (int y = point.Y - MinimumSaplingClearance; y <= point.Y; y++)
-            {
-                Tile tile = Framing.GetTileSafely(x, y);
-                hash = hash * 31 + (tile.HasTile ? 1 : 0);
-                hash = hash * 31 + tile.TileType;
-                hash = hash * 31 + (int)tile.Slope;
-                hash = hash * 31 + (tile.IsHalfBlock ? 1 : 0);
-            }
-            return hash;
-        }
-    }
-
-    private static bool IsClearableForestWeed(Point16 point)
-    {
-        if (!IsPlantableSoil(point))
-            return false;
-
-        // Only vanilla decorative grass occupies an otherwise valid sapling location. Do not
-        // treat all cuttable tiles as weeds: that would risk destroying player-made objects.
-        Tile above = Framing.GetTileSafely(point.X, point.Y - 1);
-        return above.HasTile && above.TileType is TileID.Plants or TileID.Plants2 or TileID.HallowedPlants or TileID.HallowedPlants2;
-    }
-
     private IEnumerable<Point16> ForestTiles()
     {
         for (int x = workCenter.X - WorkRadius; x <= workCenter.X + WorkRadius; x++)
         for (int y = workCenter.Y - WorkHeight; y <= workCenter.Y + WorkHeight; y++)
             yield return new Point16(x, y);
     }
+
+    protected override int JobPriority(Job job) => job.IsPickup ? 1 : 0;
 
     protected override void LogJobSelected(Job job)
     {
@@ -349,7 +237,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
 
     private void AnimateChop(Job job)
     {
-        if (!HasFreeStorage() || !TryGetTreeRoot(job.Position, out _))
+        if (!TryGetTreeRoot(job.Position, out _))
         {
             FinishJob(job, false);
             return;
@@ -381,7 +269,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
 
     private bool ChopTree(Point16 root)
     {
-        if (!HasFreeStorage() || !TryGetTreeRoot(root, out int height))
+        if (Main.netMode == NetmodeID.MultiplayerClient || !TryGetTreeRoot(root, out int height))
             return false;
         for (int i = 0; i < 10; i++)
             Dust.NewDust(root.ToWorldCoordinates(), 16, 16, DustID.WoodFurniture);
@@ -404,71 +292,6 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         return felled;
     }
 
-    private bool PlantAcorn(Point16 point)
-    {
-        if (!HasAcorn())
-        {
-            Log($"Could not plant at {point.X},{point.Y}: no acorns in storage.");
-            return false;
-        }
-        if (!CanQueueSaplingAt(point))
-        {
-            Log($"Could not plant at {point.X},{point.Y}: location no longer meets sapling placement rules.");
-            return false;
-        }
-
-        if (!PrepareGrassForSapling(point))
-        {
-            Log($"Could not prepare grass for planting at {point.X},{point.Y}.");
-            return false;
-        }
-
-        int plantY = point.Y - 1;
-        if (IsClearableForestWeed(point))
-        {
-            WorldGen.KillTile(point.X, plantY, noItem: true);
-            NetMessage.SendTileSquare(-1, point.X, plantY, 1);
-            if (Framing.GetTileSafely(point.X, plantY).HasTile)
-            {
-                rejectedPlantSiteSignatures[point] = GetSaplingTerrainSignature(point);
-                return false;
-            }
-        }
-
-        WorldGen.PlaceTile(point.X, plantY, TileID.Saplings, mute: true);
-        Tile planted = Framing.GetTileSafely(point.X, point.Y - 1);
-        if (!planted.HasTile || planted.TileType != TileID.Saplings)
-        {
-            rejectedPlantSiteSignatures[point] = GetSaplingTerrainSignature(point);
-            Log($"Plant placement failed at {point.X},{point.Y - 1}: tile={planted.TileType}, hasTile={planted.HasTile}.");
-            return false;
-        }
-        RemoveOne(ItemID.Acorn);
-        SoundEngine.PlaySound(SoundID.Grass, NPC.Center);
-        NetMessage.SendTileSquare(-1, point.X, point.Y - 1, 3);
-        Log($"Planted an acorn at {point.X},{point.Y - 1}; remaining acorns={CountItem(ItemID.Acorn)}.");
-        DebugChat(Text("Logs.Woodland.Planted", point.X, point.Y - 1));
-        return true;
-    }
-
-    private bool PrepareGrassForSapling(Point16 point)
-    {
-        // Ordinary acorns use Terraria's grass-based planting rule.  A player may level a
-        // forest into bare dirt, so restore the five-tile grass foundation before planting
-        // instead of trying to force a sapling directly into an invalid dirt tile.
-        for (int x = point.X - 2; x <= point.X + 2; x++)
-        {
-            Tile soil = Framing.GetTileSafely(x, point.Y);
-            if (!soil.HasTile || soil.TileType is not (TileID.Dirt or TileID.Grass or TileID.HallowedGrass))
-                return false;
-            if (soil.TileType == TileID.Dirt)
-                WorldGen.SpreadGrass(x, point.Y, TileID.Dirt, TileID.Grass, repeat: false);
-        }
-
-        NetMessage.SendTileSquare(-1, point.X, point.Y, 5);
-        return Framing.GetTileSafely(point.X, point.Y).TileType is TileID.Grass or TileID.HallowedGrass;
-    }
-
     protected override bool TryStorePickup(int index)
     {
         if (!IsValidPickupIndex(index) || !CanStore(Main.item[index]))
@@ -482,10 +305,9 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         return true;
     }
 
-    private static bool IsForestItem(Item item) => item.type is ItemID.Wood or ItemID.Pearlwood or ItemID.Acorn;
     protected override bool IsValidPickupIndex(int index) => index >= 0 && index < Main.maxItems && Main.item[index].active && !Main.item[index].IsAir
         && IsForestItem(Main.item[index]) && IsWithinPickupRange(Main.item[index].Center.ToTileCoordinates());
-    private bool InForest(Point point) => point.X >= workCenter.X - WorkRadius && point.X <= workCenter.X + WorkRadius && point.Y >= workCenter.Y - WorkHeight && point.Y <= workCenter.Y + WorkHeight;
+    private bool InForest(Point16 point) => point.X >= workCenter.X - WorkRadius && point.X <= workCenter.X + WorkRadius && point.Y >= workCenter.Y - WorkHeight && point.Y <= workCenter.Y + WorkHeight;
     private bool IsWithinPickupRange(Point point) => point.X >= workCenter.X - WorkRadius - PickupRangeMargin
         && point.X <= workCenter.X + WorkRadius + PickupRangeMargin
         && point.Y >= workCenter.Y - WorkHeight - PickupRangeMargin

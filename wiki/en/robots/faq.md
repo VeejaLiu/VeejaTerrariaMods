@@ -4,6 +4,10 @@ description: "Troubleshoot sentinel rebuilds, the shared mining pickaxe, Combat 
 ---
 # Robot Assistant · FAQ
 
+## Does the Woodland Sentinel only cut trees on grass? {#tree-types}
+
+Workshop v0.3.0 handles normal trunks on Dirt, Grass and Hallowed Grass. The unreleased build adds boreal trees, palms and more. For an existing sentinel, enable additional types under Manage → Trees. See [trees and ground types](./woodland.md#trees).
+
 ## Do destroyed sentinels keep their inventory? {#destroyed-inventory}
 
 [Garden](./garden.md), [Woodland](./woodland.md) and [Fishing](./angler.md) Sentinels rebuild in place for **60 seconds** after lethal damage while keeping all cargo, equipped gear and work area bounds. Spending one unfavorited Iron or Lead Bar on the health bar shortens rebuild time by **15 seconds**.

@@ -14,6 +14,8 @@ The server handles transfers. Closing the window or walking away returns held it
 
 `/robot` and `/vjra mine` remain available when you need to act by ID.
 
+Players share [tree settings](./woodland.md#trees) for each Woodland Sentinel. It pauses while anyone has its Manage window open and resumes when the last viewer closes it.
+
 ## Shared commands {#shared-robots}
 
 Nearby players can withdraw supplies and recall robots. Play with trusted friends. Use `/robot status` within 20 tiles of a worker or combat robot. Replace 5 with its current ID and check again after reconnecting.

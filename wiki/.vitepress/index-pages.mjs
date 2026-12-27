@@ -1,5 +1,6 @@
 import { guide } from './guides.mjs'
 import { modCatalog } from './catalog.mjs'
+import { workshopText } from './workshop.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { parse } from 'parse5'
@@ -92,7 +93,7 @@ for (const file of [...files].sort()) {
     })
   }
   if (localPath !== 'index.html') {
-    const body = guide(file.replace(/\.html$/, '.md'), url)
+    const body = localPath === 'workshop.html' ? workshopText(Number(en)) : guide(file.replace(/\.html$/, '.md'), url)
     full.push(body.split('\n')[0], '', url, graph[0].dateModified || '', '', body.slice(body.indexOf('\n')).trim(), '')
   }
   anchors.set(file,new Set(nodes.map(node=>attribute(node,'id')).filter(Boolean)))
@@ -193,8 +194,8 @@ for (const token of ['1600', '60 格', '60 slots', '防洪绕行', 'Prevent floo
 writeFileSync(new URL('llms-full.txt', dist), llmsFull)
 for (const [lang,heading] of [['zh-CN','简体中文'],['en-US','English']]) {
   lines.push('## ' + heading,'')
-  const portal = pages.find(p => p.lang === lang && !p.mod)
-  if (portal) lines.push('- [' + portal.title + '](' + portal.url + '): ' + portal.description)
+  for (const portal of pages.filter(p => p.lang === lang && !p.mod))
+    lines.push('- [' + portal.title + '](' + portal.url + '): ' + portal.description)
   for (const mod of modCatalog) {
     lines.push('', '### ' + (lang === 'en-US' ? mod.en : mod.zh), '')
     for (const page of pages.filter(p => p.lang === lang && p.mod === mod.slug))

@@ -106,7 +106,10 @@ function locale(en) {
     lang: en ? 'en-US' : 'zh-CN',
     themeConfig: {
       lastUpdated: { text: en ? 'Last updated' : '最后更新' },
-      nav: [{ text: en ? 'Switch Mod' : '切换模组', items: switcherItems }],
+      nav: [
+        { text: en ? 'Switch Mod' : '切换模组', items: switcherItems },
+        page('workshop', '工坊报表', 'Workshop Report')
+      ],
       sidebar: {
         [prefix + 'robots/']: [
           { text: en ? 'Robot Assistant' : '机器人助手', items: [page('robots/', '使用指南', 'Guide')] },

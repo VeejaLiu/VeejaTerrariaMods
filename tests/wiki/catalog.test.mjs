@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { modCatalog, items, questRewards, materials, totals, plan, tracks, chips, shoppingList, sentinels, upgradeTiers, combatChassis, combatChips, releases, configs, releaseLabel } from '../../wiki/.vitepress/catalog.mjs'
 import { recipes } from '../../wiki/.vitepress/recipes.mjs'
 import { replaceSpecs } from '../../wiki/.vitepress/specs.mjs'
+import { comments, highlights, metrics, signed, snapshots, threads, totals as workshopTotals, workshopText } from '../../wiki/.vitepress/workshop.mjs'
 
 const root = new URL('../../', import.meta.url)
 const read = path => readFileSync(new URL(path,root),'utf8')
@@ -172,4 +173,38 @@ test('Wiki terminology consistency, generated specs, and forbidden terms',()=>{
       assert(!text.includes(word), file + ': forbidden term "' + word + '"')
     }
   }
+})
+
+test('Workshop report snapshots and comments cover every mod', () => {
+  const slugs = modCatalog.map(mod => mod.slug).sort()
+  assert(snapshots.length > 0)
+  snapshots.forEach((snapshot, i) => {
+    assert.match(snapshot.date, /^\d{4}-\d{2}-\d{2}$/)
+    if (i) assert(snapshot.date > snapshots[i - 1].date, 'Snapshots must be chronological')
+    assert.deepEqual(Object.keys(snapshot.mods).sort(), slugs)
+    for (const values of Object.values(snapshot.mods)) {
+      assert.equal(values.length, metrics.length)
+      assert(values.every(n => Number.isInteger(n) && n >= 0))
+    }
+  })
+  const latest = snapshots.at(-1)
+  const commentIndex = metrics.findIndex(m => m.key === 'comments')
+  for (const slug of slugs) {
+    assert(comments[slug].length <= latest.mods[slug][commentIndex], slug + ': more replies than comments')
+    assert(threads[slug].bug && threads[slug].suggestion, slug + ': missing discussion threads')
+    for (const item of comments[slug]) {
+      assert.match(item.time, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/)
+      assert.equal(item.author, 'Veeja', slug + ': only author replies are published')
+      assert(item.text.length === 2 && item.text.every(Boolean))
+    }
+  }
+  for (const h of highlights) {
+    assert(slugs.includes(h.mod))
+    for (const pair of [h.title, h.body]) assert(pair.length === 2 && pair.every(Boolean))
+  }
+  const sum = workshopTotals(latest)
+  assert.equal(sum[0], slugs.reduce((n, slug) => n + latest.mods[slug][0], 0))
+  assert.equal(signed(3), '+3')
+  for (const dir of ['wiki/', 'wiki/en/']) assert(read(dir + 'workshop.md').includes('<WorkshopReport />'))
+  assert(workshopText(0).includes(String(sum[0])) && workshopText(1).includes('Total'))
 })

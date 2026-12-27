@@ -60,6 +60,17 @@
 .mod p,.wiki footer {font-size:14px;color:var(--vp-c-text-2)}
 .guide {font-weight:600}
 .guide svg:last-child {margin-left:auto}
+.report-link {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) auto; align-items:center; gap:14px;
+  border:2px solid var(--rim); background:var(--card); border-radius:8px;
+  box-shadow:inset 0 2px #ffffff0b,0 4px var(--lift); padding:16px 20px;
+  transition:transform .15s,border-color .15s;
+}
+.report-link:hover {transform:translateY(-3px);border-color:var(--gold)}
+.report-link .spark {display:grid; min-width:0; font-size:13px; color:var(--vp-c-text-2)}
+.report-link b {font:400 36px/1 "Jersey 10",monospace; color:var(--gold)}
+.report-link strong {display:flex; align-items:center; gap:6px; font:13px monospace; color:var(--vp-c-brand-1)}
+@media(max-width:860px){.report-link{grid-template-columns:repeat(2,minmax(0,1fr));padding:13px}}
 .wiki footer {margin-top:40px; border-top:1px solid var(--rim);padding-top:18px; flex-wrap:wrap}
 .wiki footer a {color:var(--vp-c-brand-1)}
 .vp-doc img {max-width:100%;border-radius:5px}

@@ -1,8 +1,16 @@
 <script setup>
 import { useData, withBase } from 'vitepress'
 import { computed } from 'vue'
-import { Search, ArrowUpRight, Boxes } from 'lucide-vue-next'
+import { Search, ArrowUpRight, Boxes, ChartLine } from 'lucide-vue-next'
 import { modCatalog, releaseLabel } from '../catalog.mjs'
+import { metrics, seriesColors, snapshots, totals } from '../workshop.mjs'
+import WorkshopChart from './WorkshopChart.vue'
+import './workshop.css'
+
+const latest = snapshots.at(-1)
+const sums = snapshots.map(totals)
+const dates = snapshots.map(s => s.date)
+const spark = i => [{ key: metrics[i].key, name: metrics[i].label[l.value], color: seriesColors[i % seriesColors.length], values: sums.map(s => s[i]) }]
 
 const { lang } = useData()
 const en = computed(() => lang.value === 'en-US')
@@ -36,6 +44,14 @@ function search() {
           <p>{{ mod.summary[l] }}</p>
         </a>
       </div>
+      <h2><ChartLine/>{{ t('创意工坊报表','Workshop Report') }}</h2>
+      <a class="report-link" :href="withBase((en ? '/en/' : '/') + 'workshop.html')">
+        <div v-for="(m, i) in metrics" :key="m.key" class="spark">
+          <b>{{ sums.at(-1)[i] }}</b>{{ m.label[l] }}
+          <WorkshopChart compact :dates="dates" :series="spark(i)" :label="m.label[l] + ' ' + sums.map(s => s[i]).join(' → ')"/>
+        </div>
+        <strong>{{ latest.date }}<ArrowUpRight :size="18"/></strong>
+      </a>
       <footer>
         Veeja Mods Wiki · {{ t('每个模组独立安装、独立发布，包含各自的使用指南、安装说明、常见问题与更新日志','Each mod is independent and includes its own guide, installation, FAQ and changelog') }}
         <a href="https://github.com/VeejaLiu/VeejaTerrariaMods/issues">{{ t('反馈问题','Report an issue') }} ↗</a>

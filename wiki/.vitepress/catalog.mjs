@@ -142,9 +142,9 @@ export const modCatalog = [
 
 export const releases = {
   robots: {
-    workshopVersion: '0.4.0',
+    workshopVersion: '0.4.1',
     status: 'published',
-    date: '2026-12-26',
+    date: '2026-12-29',
     workshopUrl: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223',
     videoUrl: 'https://youtu.be/OYOBNlyNP2w',
     statusText: ['已上架', 'Published']

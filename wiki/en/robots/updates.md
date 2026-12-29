@@ -6,7 +6,9 @@ description: "Track Robot Assistant releases, Steam Workshop status, new sentine
 
 <ReleaseBadge mod="robots" />
 
-## 0.4.1 · Unreleased {#v0-4-1}
+## 0.4.1 · 2026-12-29 {#v0-4-1}
+
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.1)
 
 Update the server and all clients to v0.4.1 together. Existing worlds and robots need no migration.
 

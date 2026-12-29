@@ -1,4 +1,6 @@
-0.4.1 (Unreleased / 未发布)
+0.4.1 (Released / 发布于 2026-12-29)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · tModLoader 2026.10.3.1 · [Source bf6378a](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/bf6378a55c055a5d0516ead84f12b04bdbeb5062) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.1)
+SHA-256 `b95b016ea29eed8773b63e7fac3059d855280004525241081bf42debc379d7f6`
 
 Garden Sentinel seedlings and multiplayer fixes
 

@@ -6,7 +6,9 @@ description: "查看机器人助手的版本历史、创意工坊发布状态、
 
 <ReleaseBadge mod="robots" />
 
-## 0.4.1 · 未发布 {#v0-4-1}
+## 0.4.1 · 2026-12-29 {#v0-4-1}
+
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.1)
 
 请将服务器和所有客户端一起更新至 v0.4.1。已有世界和机器人无需迁移。
 

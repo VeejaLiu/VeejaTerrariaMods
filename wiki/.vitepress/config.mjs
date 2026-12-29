@@ -160,7 +160,7 @@ export default defineConfig({
   locales: { root: locale(false), en: locale(true) },
   themeConfig: {
     versions,
-    socialLinks: [{ icon: 'github', link: repo }],
+    socialLinks: [{ icon: 'discord', link: 'https://discord.gg/GyGhJnwbK' }, { icon: 'github', link: repo }],
     search: {
       provider: 'local',
       options: {

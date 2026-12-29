@@ -4,7 +4,7 @@
 
 <h1 align="center">Keep Running – No Pause on Focus Loss by Veeja</h1>
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647) · [Guide](https://veejaliu.github.io/VeejaTerrariaMods/en/running/) · [中文指南](https://veejaliu.github.io/VeejaTerrariaMods/running/)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647) · [Guide](https://veejaliu.github.io/VeejaTerrariaMods/en/running/) · [中文指南](https://veejaliu.github.io/VeejaTerrariaMods/running/) · [Discord](https://discord.gg/GyGhJnwbK)
 
 Keeps single-player worlds running at normal speed when you switch apps or minimize the game. Install on the client only.
 

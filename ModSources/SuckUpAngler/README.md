@@ -17,7 +17,7 @@
 
 **Upgrading from `PopularAngler`?** Back up your player and world. Spend any remaining tokens before switching, as the new mod ID may leave them unrecognized. Disable the old mod before enabling `SuckUpAngler`.
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133) · [Install](../../README.md#install-a-local-build) · [Shop prices](../../wiki/en/angler/index.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133) · [Install](../../README.md#install-a-local-build) · [Shop prices](../../wiki/en/angler/index.md) · [Discord](https://discord.gg/GyGhJnwbK)
 
 ## 舔狗渔夫（The Suck-Up Angler）
 

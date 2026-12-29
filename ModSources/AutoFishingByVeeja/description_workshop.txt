@@ -47,3 +47,5 @@ The net catches bait by default. Change the catch list, bait priority, casting s
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant / 机器人助手[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display / NPC 幸福度显示[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running / 后台运行[/url]
+
+[url=https://discord.gg/GyGhJnwbK]Discord 交流[/url]

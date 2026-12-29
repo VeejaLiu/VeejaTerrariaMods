@@ -4,7 +4,7 @@
 
 <h1 align="center">NPC Happiness Display by Veeja</h1>
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220) · [Guide](https://veejaliu.github.io/VeejaTerrariaMods/en/town/) · [中文指南](https://veejaliu.github.io/VeejaTerrariaMods/town/)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220) · [Guide](https://veejaliu.github.io/VeejaTerrariaMods/en/town/) · [中文指南](https://veejaliu.github.io/VeejaTerrariaMods/town/) · [Discord](https://discord.gg/GyGhJnwbK)
 
 Talk to a housed NPC to see prices, neighbors and housing suggestions below the dialogue buttons. Reopen the conversation after moving a housing flag. Turn **Show happiness panel** off in Mod Configuration to hide the readout.
 

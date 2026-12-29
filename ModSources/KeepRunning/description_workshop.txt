@@ -2,6 +2,8 @@
 [b]AI 使用声明[/b] 本模组使用 AI 辅助美术创作和编程。
 
 [h1]Keep Running – No Pause on Focus Loss by Veeja[/h1]
+[url=https://discord.gg/hwrgHYgrNh][img]https://veejaliu.github.io/VeejaTerrariaMods/s/d.png[/img][/url]
+
 Switch windows or minimize Terraria and your single-player world keeps running at normal speed.
 
 [b]v1.0.0 · Single player • Client-side • No dependencies[/b]
@@ -29,5 +31,3 @@ Background play is on by default. To restore automatic pausing, turn off [b]Run 
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant / 机器人助手[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing / 自动钓鱼[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display / NPC 幸福度显示[/url]
-
-[url=https://discord.gg/hwrgHYgrNh]Discord 交流[/url]

@@ -4,7 +4,9 @@
 
 <h1 align="center">Robot Assistant（机器人助手）</h1>
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [Guide](https://veejaliu.github.io/VeejaTerrariaMods/en/robots/) · [中文指南](https://veejaliu.github.io/VeejaTerrariaMods/robots/) · [Discord](https://discord.gg/hwrgHYgrNh)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [Guide](https://veejaliu.github.io/VeejaTerrariaMods/en/robots/) · [中文指南](https://veejaliu.github.io/VeejaTerrariaMods/robots/)
+
+[![Join our Discord](https://veejaliu.github.io/VeejaTerrariaMods/s/d.png)](https://discord.gg/hwrgHYgrNh)
 
 Craft a **Blank Robot** at an Iron or Lead Anvil. Add materials at the same anvil to choose a permanent specialty. Deploy the folded robot and open **Manage**. Multiplayer uses the same windows; `/robot` remains available.
 

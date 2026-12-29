@@ -2,6 +2,8 @@
 [b]AI 使用声明[/b] 本模组使用 AI 辅助美术创作和编程。
 
 [h1]Robot Assistant（机器人助手）[/h1]
+[url=https://discord.gg/hwrgHYgrNh][img]https://veejaliu.github.io/VeejaTerrariaMods/s/d.png[/img][/url]
+
 
 All five robots exchange every 100 coins for one of the next denomination on deposit, up to platinum. If change needs more space, they keep the original coins.
 
@@ -27,7 +29,7 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots
 [b]Combat Sentinel[/b] guards, patrols or escorts you. New Combat Sentinels follow you in Escort mode by default. In Escort mode, Nearest prioritizes enemies closest to the protected player. Combat Sentinels inherit the deployer’s active enemy banner bonuses to damage and protection. Upgrade the backpack independently from 20 to 40 to 60 slots. Equip a Falcon Blade for close combat or a Fruitcake Chakram or boomerang for returning throws. Place Throwing Knives, Poisoned Knives or Shuriken in a weapon slot. Each successful throw uses one from the stack. Combat Sentinels can pull in multiple enemy drops while flying past, even in combat. When idle, they seek drops within 40 tiles. Idle sentinels move closer to submerged or stuck drops.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
 
-[b]Multiplayer[/b] Match server and client versions. Fishing Sentinels keep bait in its original slots in multiplayer. If two players start or stop the mine at the same time, the command runs once. Nearby players can open Manage, take items and recall shared robots. Play with trusted friends.
+[b]Multiplayer[/b] Match server and client versions. Bait stays in its slot. Simultaneous mine commands run once. Nearby players can open Manage, take items and recall shared robots. Play with trusted friends.
 
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/]📖 Wiki[/url]
 
@@ -67,5 +69,3 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing / 自动钓鱼[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display / NPC 幸福度显示[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running / 后台运行[/url]
-
-[url=https://discord.gg/hwrgHYgrNh]Discord 交流[/url]

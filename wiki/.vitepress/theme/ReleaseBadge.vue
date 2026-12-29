@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import { releases } from '../catalog.mjs'
 
 const props = defineProps({
@@ -25,6 +25,7 @@ const rel = computed(() => releases[props.mod])
     <template v-if="rel.videoUrl">
       · <a :href="rel.videoUrl" target="_blank" rel="noreferrer">{{ t('五种机器人实机演示', 'Gameplay video') }}</a>
     </template>
-    · <a href="https://discord.gg/hwrgHYgrNh" target="_blank" rel="noreferrer">{{ t('Discord 交流与反馈', 'Discord chat and feedback') }}</a>
+    <br>
+    <a href="https://discord.gg/hwrgHYgrNh" target="_blank" rel="noreferrer"><img :src="withBase('/s/d.png')" width="172" height="36" style="display:inline-block;margin-top:8px" alt="Join our Discord"></a>
   </p>
 </template>

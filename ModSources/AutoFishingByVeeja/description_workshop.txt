@@ -2,6 +2,8 @@
 [b]AI 使用声明[/b] 本模组使用 AI 辅助美术创作和编程。
 
 [h1]Auto Fishing（自动钓鱼） By veeja[/h1]
+[url=https://discord.gg/hwrgHYgrNh][img]https://veejaliu.github.io/VeejaTerrariaMods/s/d.png[/img][/url]
+
 Changed the mod ID from AutoAngling to AutoFishingByVeeja. Back up saves, disable the old package and the separate AutoFishing mod, and use matching versions on clients and servers.
 
 Stand near water with bait and press [b]K[/b] to cast, reel and recast automatically. Hold a rod or let the mod pick the strongest one on your hotbar.
@@ -47,5 +49,3 @@ The net catches bait by default. Change the catch list, bait priority, casting s
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant / 机器人助手[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display / NPC 幸福度显示[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running / 后台运行[/url]
-
-[url=https://discord.gg/hwrgHYgrNh]Discord 交流[/url]

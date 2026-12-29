@@ -2,6 +2,8 @@
 [b]AI 使用声明[/b] 本模组使用 AI 辅助美术创作和编程。
 
 [h1]NPC Happiness Display by Veeja[/h1]
+[url=https://discord.gg/hwrgHYgrNh][img]https://veejaliu.github.io/VeejaTerrariaMods/s/d.png[/img][/url]
+
 Talk to a housed NPC to see buy and sell price multipliers below the dialogue buttons, along with happiness bonuses and penalties.
 The mod leaves prices and housing rules unchanged.
 
@@ -41,5 +43,3 @@ See the Wiki below for happiness and distance rules. When reporting a bug, inclu
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant / 机器人助手[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing / 自动钓鱼[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running / 后台运行[/url]
-
-[url=https://discord.gg/hwrgHYgrNh]Discord 交流[/url]

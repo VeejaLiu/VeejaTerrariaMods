@@ -31,6 +31,7 @@ function search() {
       <button class="find" @click="search">
         <Search :size="21"/>{{ t('搜索全部模组（结果标明所属模组）…','Search across mods (results tagged by mod)…') }}<kbd>Ctrl K</kbd>
       </button>
+      <a href="https://discord.gg/hwrgHYgrNh" target="_blank" rel="noreferrer" style="display:inline-block;margin-top:12px"><img :src="withBase('/s/d.png')" width="172" height="36" alt="Join our Discord"></a>
     </header>
     <div class="shelf">
       <h2><Boxes/>{{ t('独立模组入口','Independent Mods') }}</h2>

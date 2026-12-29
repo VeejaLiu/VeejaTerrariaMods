@@ -17,7 +17,9 @@
 
 **Upgrading from `PopularAngler`?** Back up your player and world. Spend any remaining tokens before switching, as the new mod ID may leave them unrecognized. Disable the old mod before enabling `SuckUpAngler`.
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133) · [Install](../../README.md#install-a-local-build) · [Shop prices](../../wiki/en/angler/index.md) · [Discord](https://discord.gg/hwrgHYgrNh)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133) · [Install](../../README.md#install-a-local-build) · [Shop prices](../../wiki/en/angler/index.md)
+
+[![Join our Discord](https://veejaliu.github.io/VeejaTerrariaMods/s/d.png)](https://discord.gg/hwrgHYgrNh)
 
 ## 舔狗渔夫（The Suck-Up Angler）
 

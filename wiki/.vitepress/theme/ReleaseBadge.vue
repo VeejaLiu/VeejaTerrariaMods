@@ -26,6 +26,6 @@ const rel = computed(() => releases[props.mod])
       · <a :href="rel.videoUrl" target="_blank" rel="noreferrer">{{ t('五种机器人实机演示', 'Gameplay video') }}</a>
     </template>
     <br>
-    <a href="https://discord.gg/hwrgHYgrNh" target="_blank" rel="noreferrer"><img :src="withBase('/s/d.png')" width="172" height="36" style="display:inline-block;margin-top:8px" alt="Join our Discord"></a>
+    <a href="https://discord.gg/hwrgHYgrNh" target="_blank" rel="noreferrer"><img :src="withBase('/s/d.png')" width="125" height="18" style="display:inline-block;margin-top:8px" alt="Join our Discord"></a>
   </p>
 </template>

@@ -25,6 +25,6 @@ const rel = computed(() => releases[props.mod])
     <template v-if="rel.videoUrl">
       · <a :href="rel.videoUrl" target="_blank" rel="noreferrer">{{ t('五种机器人实机演示', 'Gameplay video') }}</a>
     </template>
-    · <a href="https://discord.gg/GyGhJnwbK" target="_blank" rel="noreferrer">{{ t('Discord 交流与反馈', 'Discord chat and feedback') }}</a>
+    · <a href="https://discord.gg/hwrgHYgrNh" target="_blank" rel="noreferrer">{{ t('Discord 交流与反馈', 'Discord chat and feedback') }}</a>
   </p>
 </template>

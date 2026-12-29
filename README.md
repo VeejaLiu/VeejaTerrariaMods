@@ -1,6 +1,6 @@
 # Terraria Mods by Veeja
 
-**English** · [简体中文](README.zh-CN.md) · [Player guides](https://veejaliu.github.io/VeejaTerrariaMods/en/) · [Discord](https://discord.gg/GyGhJnwbK)
+**English** · [简体中文](README.zh-CN.md) · [Player guides](https://veejaliu.github.io/VeejaTerrariaMods/en/) · [Discord](https://discord.gg/hwrgHYgrNh)
 
 Five independent tModLoader mods. For published mods, **players** can subscribe on Steam, then enable the mod under **Workshop → Manage Mods** and reload. No developer tools are needed to play.
 

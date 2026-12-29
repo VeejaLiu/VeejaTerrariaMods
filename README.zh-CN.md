@@ -1,6 +1,6 @@
 # Veeja 的泰拉瑞亚模组
 
-[English](README.md) · **简体中文** · [玩家指南](https://veejaliu.github.io/VeejaTerrariaMods/) · [Discord](https://discord.gg/GyGhJnwbK)
+[English](README.md) · **简体中文** · [玩家指南](https://veejaliu.github.io/VeejaTerrariaMods/) · [Discord](https://discord.gg/hwrgHYgrNh)
 
 五个模组都能独立使用。已发布的模组在 Steam 订阅后，进入 tModLoader「创意工坊 → 管理模组」，启用并重载即可，无需安装开发工具。
 

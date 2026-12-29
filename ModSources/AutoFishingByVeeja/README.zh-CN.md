@@ -4,7 +4,7 @@
 
 # Auto Fishing（自动钓鱼） By veeja
 
-[English](README.md) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) · [使用指南](https://veejaliu.github.io/VeejaTerrariaMods/fishing/) · [Discord](https://discord.gg/GyGhJnwbK)
+[English](README.md) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) · [使用指南](https://veejaliu.github.io/VeejaTerrariaMods/fishing/) · [Discord](https://discord.gg/hwrgHYgrNh)
 
 带上鱼竿和鱼饵，在水边按 **K** 自动抛竿、提竿，再按一次停止。随身携带自动虫网，停止钓鱼后也能抓饵。自动虫网在所有捕捉模式下都会跳过城镇 NPC。
 

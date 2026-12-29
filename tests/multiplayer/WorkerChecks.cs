@@ -34,6 +34,7 @@ internal static partial class RobotUi
             writer.Write(folded);
             data.Position = 0;
             mod.HandlePacket(new BinaryReader(data), first.whoAmI);
+            Check(data.Position == data.Length, "consumed deployment");
         }
         void SendUi(Player player, UiAction action, Action<BinaryWriter>? payload = null, uint id = 25)
         {
@@ -67,6 +68,23 @@ internal static partial class RobotUi
             void Disable(BinaryWriter w) { w.Write((byte)WoodKind.Palm); w.Write(false); }
             SendUi(first, UiAction.OpenNpc, Open);
             SendUi(second, UiAction.OpenNpc, Open);
+            void Move(int dx)
+            {
+                using var data = new MemoryStream();
+                using var writer = new BinaryWriter(data);
+                writer.Write((byte)VeejaRobotAssistant.PacketType.MoveWorkArea);
+                writer.Write(robot.NPC.whoAmI);
+                writer.Write(dx);
+                writer.Write(0);
+                data.Position = 0;
+                mod.HandlePacket(new BinaryReader(data), first.whoAmI);
+                Check(data.Position == data.Length, "consumed movement");
+            }
+            int start = robot.WorkCenter.X;
+            Move(1);
+            Move(int.MinValue);
+            Check(robot.WorkCenter.X == start + 1, "move one tile in active session");
+            Move(-1);
             SendUi(first, UiAction.SetTree, Disable, 24);
             SendUi(first, UiAction.SetTree, w => { w.Write(byte.MaxValue); w.Write(false); });
             Check(robot.TreeMask == 255, "stale or invalid filter");
@@ -80,12 +98,14 @@ internal static partial class RobotUi
             state.Position = 0;
             var replica = (WoodlandSentinelRobot)mirror.ModNPC;
             replica.ReceiveExtraAI(new BinaryReader(state));
-            Check(replica.TreeMask == 247 && state.Position == state.Length, "synced tree mask");
+            Check(replica.DeploymentId == robot.DeploymentId && replica.TreeMask == 247 && state.Position == state.Length, "synced tree mask");
             SendUi(first, UiAction.Click, Take);
             SendUi(second, UiAction.Click, Take);
             Check(sessions[0]!.Held.stack == 11 && sessions[1]!.Held.IsAir, "one worker withdrawal");
             CheckWorkerClient(robot, mirror, sessions[0]!.Previous!, sessions[1]!.Previous!);
             SendUi(first, UiAction.Close);
+            Move(1);
+            Check(robot.WorkCenter.X == start, "closed viewer cannot use another player's session");
             Check(IsOpen(robot.NPC.whoAmI) && first.inventory[0].stack == 11, "second viewer still open");
             int drop = Item.NewItem(first.GetSource_GiftOrReward(), robot.NPC.Hitbox, ItemID.Acorn, 2);
             Main.item[drop].Center = robot.NPC.Center;
@@ -113,8 +133,21 @@ internal static partial class RobotUi
             robot = Workers().Single();
             Check(robot.TreeMask == 247 && robot.InventoryItems[0].IsAir &&
                 robot.InventoryItems[1].stack == 8 && robot.CustomName == "Pine", "registry reload");
-            robot.PackUp(first.GetSource_GiftOrReward());
-            robot.PackUp(first.GetSource_GiftOrReward());
+            void Recall(string deployment)
+            {
+                using var data = new MemoryStream();
+                using var writer = new BinaryWriter(data);
+                writer.Write((byte)VeejaRobotAssistant.PacketType.RecallRobot);
+                writer.Write(robot.NPC.whoAmI);
+                writer.Write(deployment);
+                data.Position = 0;
+                mod.HandlePacket(new BinaryReader(data), first.whoAmI);
+                Check(data.Position == data.Length, "consumed recall");
+            }
+            Recall(Guid.NewGuid().ToString("N"));
+            Check(robot.NPC.active, "old deployment cannot recall a replacement");
+            Recall(replica.DeploymentId);
+            Recall(replica.DeploymentId);
             registry.PostUpdateNPCs();
             Check(Workers().Length == 0, "recall not resurrected");
             Item packed = Main.item.Single(i => i is { active: true } && i.type == folded);

@@ -157,7 +157,7 @@ internal static partial class Network
         if (op == Op.Console)
         {
             Point desk = new(reader.ReadInt32(), reader.ReadInt32());
-            if (!WorldGen.InWorld(desk.X, desk.Y, 10) || !p.WithinRange(desk.ToWorldCoordinates(), 240)) return;
+            if (!p.active || p.dead || !WorldGen.InWorld(desk.X, desk.Y, 10) || !p.WithinRange(desk.ToWorldCoordinates(), 240)) return;
             Tile t = Main.tile[desk.X, desk.Y];
             if (!MiningControlTile.IsComputer(t) || t.TileFrameX != 0 || t.TileFrameY != 0) return;
             Reply(p, station.Connect(desk) ? NetworkText.FromLiteral("/vjra mine start | stop | recall") : Local("Mining.Repair"));
@@ -165,13 +165,13 @@ internal static partial class Network
         }
 
         string command = reader.ReadString();
-        if (command.Length > 96) return;
         // Refuse a stale deposit if the player has already changed the hotbar
         // selection or moved the stack before the server processes the request.
         int selected = reader.ReadByte();
         int type = reader.ReadInt32();
         int count = reader.ReadInt32();
         int prefix = reader.ReadInt32();
+        if (!p.active || p.dead || command.Length > 96) return;
         bool sameStack = selected < 50 && selected == p.selectedItem &&
             type == p.HeldItem.type && count == p.HeldItem.stack && prefix == p.HeldItem.prefix;
         string[] args = command.Split(' ', StringSplitOptions.RemoveEmptyEntries);

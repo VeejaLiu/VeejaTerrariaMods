@@ -30,8 +30,7 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
     {
         // Each UI press is one tile. Reject arbitrary packet values so a multiplayer client
         // cannot move a robot's work area across the world in one request.
-        if ((Math.Abs(horizontalTiles) + Math.Abs(verticalTiles) != 1)
-            || Math.Abs(horizontalTiles) > 1 || Math.Abs(verticalTiles) > 1)
+        if (Math.Abs((long)horizontalTiles) + Math.Abs((long)verticalTiles) != 1)
             return;
 
         if (Main.netMode == NetmodeID.MultiplayerClient)
@@ -63,8 +62,7 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
 
     public void AdjustWorkAreaSize(int horizontalTiles, int verticalTiles)
     {
-        if ((Math.Abs(horizontalTiles) + Math.Abs(verticalTiles) != 1)
-            || Math.Abs(horizontalTiles) > 1 || Math.Abs(verticalTiles) > 1)
+        if (Math.Abs((long)horizontalTiles) + Math.Abs((long)verticalTiles) != 1)
             return;
 
         if (Main.netMode == NetmodeID.MultiplayerClient)

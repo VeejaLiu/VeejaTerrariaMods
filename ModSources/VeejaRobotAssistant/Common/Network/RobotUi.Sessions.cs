@@ -57,6 +57,10 @@ internal static partial class RobotUi
         };
     }
 
+    internal static bool ManagesWorker(Player player, int index) =>
+        sessions[player.whoAmI] is { Kind: UiKind.Worker } session &&
+        session.Target == index && Valid(player, session);
+
     internal static void TickServer(Player player)
     {
         if (sessions[player.whoAmI] is Session session && !Valid(player, session))

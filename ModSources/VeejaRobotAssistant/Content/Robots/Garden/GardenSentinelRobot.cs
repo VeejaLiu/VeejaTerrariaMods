@@ -131,7 +131,7 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
         public byte TypeByte => (byte)Type;
     }
 
-    // These are the vanilla TileID.Plants herb styles, explicitly paired with their seed items.
+    // These are the vanilla alchemy herb styles, explicitly paired with their seed items.
     // Keeping this table avoids accidental dependence on the ItemID declaration order.
     private static readonly HerbDefinition[] Herbs =
     {
@@ -316,7 +316,7 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
         {
             int style = plant.TileFrameX / 18;
             bool supported = Herbs.Any(herb => herb.PlantStyle == style);
-            decision = !supported ? "ClearWeed (unsupported alchemy plant)"
+            decision = !supported ? "Preserve (unknown herb)"
                 : !IsSupportedMatureHerb(plant) ? "Preserve (supported growing herb)"
                 : ReadyToHarvest(plant) ? "Harvest (supported mature herb)"
                 : "Wait (insufficient space for herb and seeds)";
@@ -334,7 +334,7 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
         int style = tile.TileFrameX / 18;
         bool knownHerb = Herbs.Any(candidate => candidate.PlantStyle == style);
         string seed = knownHerb ? Lang.GetItemNameValue(Herbs.First(candidate => candidate.PlantStyle == style).SeedType) : "unknown herb style";
-        bool mature = knownHerb && WorldGen.IsHarvestableHerbWithSeed(tile.TileType, style);
+        bool mature = IsSupportedMatureHerb(tile);
         return $"tile={tile.TileType}, style={style}, seed={seed}, mature={mature}, frame={tile.TileFrameX},{tile.TileFrameY}";
     }
 
@@ -368,15 +368,25 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
             : $"Discarded invalid {job.Type} job at {job.Position.X},{job.Position.Y}.";
     }
 
+    private static bool TargetStillValid(FarmJob job) => job.Type switch
+    {
+        JobType.Harvest => IsSupportedMatureHerb(Framing.GetTileSafely(job.Position.X, job.Position.Y)),
+        JobType.ClearWeed => IsUnwantedPlanterPlant(job.Position),
+        JobType.Plant => IsEmptyPlanter(job.Position) || IsUnwantedPlanterPlant(job.Position),
+        _ => false
+    };
+
     protected override void ExecuteJob(FarmJob job)
     {
-        if (job.IsPickup && !IsValidPickupIndex(job.ItemIndex))
+        // A player or another sentinel can replace the target while this job waits.
+        // Cancel before swinging, but let a completed action finish its recovery.
+        if (job.IsPickup ? !IsValidPickupIndex(job.ItemIndex) : !workApplied && !TargetStillValid(job))
         {
             FinishJob(job, false);
             return;
         }
 
-        Vector2 target = job.IsPickup && IsValidPickupIndex(job.ItemIndex)
+        Vector2 target = job.IsPickup
             ? Main.item[job.ItemIndex].Center
             : job.Type == JobType.Harvest ? job.Position.ToWorldCoordinates() : PlantTarget(job.Position);
         if (!GardenNavigator.InReach(NPC.Center, target))
@@ -472,21 +482,21 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
         int plantY = anchor.Y - 1;
         // PlaceAlch is vanilla's dedicated herb API. PlaceTile(TileID.Plants) instead chooses
         // a random decorative plant style, which is why the previous implementation made weeds.
-        WorldGen.PlaceAlch(anchor.X, plantY, herb.Value.PlantStyle);
+        if (!WorldGen.PlaceAlch(anchor.X, plantY, herb.Value.PlantStyle))
+            return false;
+        // A mod can replace the placed tile. Clients still need its final state.
+        NetMessage.SendTileSquare(-1, anchor.X, plantY, 1);
         Tile planted = Framing.GetTileSafely(anchor.X, plantY);
         int actualStyle = planted.TileFrameX / 18;
         if (!planted.HasTile || !Main.tileAlch[planted.TileType] || actualStyle != herb.Value.PlantStyle)
         {
-            // Never consume a seed if the tile API created a different plant than requested.
-            if (planted.HasTile && Main.tileAlch[planted.TileType])
-                WorldGen.KillTile(anchor.X, plantY, noItem: true);
+            // Leave unexpected plants intact and do not charge a seed for a failed placement.
             Mod.Logger.Error($"[Garden Sentinel #{NPC.whoAmI}] Rejected invalid herb placement at {anchor.X},{plantY}. Requested seed {herb.Value.SeedType}, style {herb.Value.PlantStyle}; got tile {planted.TileType}, style {actualStyle}.");
             return false;
         }
 
         pendingStyles.Remove(anchor);
         RemoveOne(herb.Value.SeedType);
-        NetMessage.SendTileSquare(-1, anchor.X, plantY, 1);
         Log($"Planted {Lang.GetItemNameValue(herb.Value.SeedType)} at {anchor.X},{plantY} (tile {planted.TileType}, herb style {herb.Value.PlantStyle}); seed stock is now {SeedCount()}.");
         return true;
     }
@@ -523,7 +533,7 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
         Log("Could not clear an obstacle; discarded the unreachable job and resumed patrol.");
     }
 
-    private bool IsEmptyPlanter(Point16 anchor)
+    private static bool IsEmptyPlanter(Point16 anchor)
     {
         Tile soil = Framing.GetTileSafely(anchor.X, anchor.Y);
         return IsPlanterBase(soil)
@@ -542,15 +552,8 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
         if (!plant.HasTile)
             return false;
 
-        // Vanilla pot foliage uses both Plants and Plants2. Potion herbs use the alchemy plant
-        // set; only the supported herb styles are preserved. Other obstructions stay untouched.
-        if (plant.TileType is TileID.Plants or TileID.Plants2)
-            return true;
-        if (!Main.tileAlch[plant.TileType])
-            return false;
-
-        int style = plant.TileFrameX / 18;
-        return !Herbs.Any(herb => herb.PlantStyle == style);
+        // Unknown herb styles may belong to another mod. Only remove vanilla pot foliage.
+        return plant.TileType is TileID.Plants or TileID.Plants2;
     }
 
     private IEnumerable<Point16> FarmTiles()
@@ -562,11 +565,12 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
 
     private static bool IsSupportedMatureHerb(Tile tile)
     {
-        if (!tile.HasTile || !Main.tileAlch[tile.TileType])
+        if (!tile.HasTile || tile.TileType is not (TileID.MatureHerbs or TileID.BloomingHerbs))
             return false;
 
         int style = tile.TileFrameX / 18;
-        return Herbs.Any(herb => herb.PlantStyle == style) && WorldGen.IsHarvestableHerbWithSeed(tile.TileType, style);
+        return tile.TileFrameX >= 0 && tile.TileFrameX % 18 == 0 &&
+            (uint)style < Herbs.Length && WorldGen.IsHarvestableHerbWithSeed(tile.TileType, style);
     }
 
     protected override NetworkText GetActivityMessage()

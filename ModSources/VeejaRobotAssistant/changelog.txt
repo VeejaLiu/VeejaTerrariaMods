@@ -1,3 +1,23 @@
+0.4.1 (Unreleased / 未发布)
+
+Garden Sentinel seedlings and multiplayer fixes
+
+Update the server and all clients to v0.4.1 together. Existing worlds and robots need no migration.
+
+- Garden Sentinels check the plant again while approaching and swinging. If a player or another sentinel has replanted the pot, the old job is cancelled. Unrecognized herbs are left in place.
+- Fishing Sentinels now show bait in the correct slots, even when earlier slots are empty or a stack runs out.
+- Two players pressing Start together no longer stop the mine. Repeated Stop requests keep it stopped.
+- Garden, Woodland and Fishing Sentinels ignore work area changes from closed windows. Delayed rename and recall requests no longer affect a replacement sentinel that reuses the same NPC slot.
+
+花圃幼苗保护与联机修复
+
+请将服务器和所有客户端一起更新至 v0.4.1。已有世界和机器人无需迁移。
+
+- 花圃巡卫在靠近目标和挥动工具时会再次检查植株。如果玩家或另一台巡卫已经补种，原来的任务会取消。花盆中无法识别的药草也会保留。
+- 修复钓鱼哨兵的鱼饵显示错位。前面的格子留空或一组鱼饵耗尽后，其余鱼饵仍显示在原位。
+- 两人同时点击启动时，采矿站不会立即停机。重复点击停止也不会重新启动。
+- 花圃巡卫、林地巡卫和钓鱼哨兵会忽略已关闭窗口发来的工作区调整。延迟到达的改名和召回请求不会影响复用同一编号的新机器人。
+
 0.4.0 (Released / 发布于 2026-12-26)
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · tModLoader 2026.10.3.1 · [Source ae0e769](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/ae0e769681e2db91b8e73f97f5abc7814d1e3fb6) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.0)
 SHA-256 `5098835577199f6e02b08f7c75a982b119b3e4e55ded9a878e04f4bcd71e70a6`

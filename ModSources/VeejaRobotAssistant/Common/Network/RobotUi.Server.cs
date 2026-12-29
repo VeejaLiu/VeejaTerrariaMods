@@ -182,8 +182,10 @@ internal static partial class RobotUi
         MineAction action = (MineAction)reader.ReadByte();
         int a = reader.ReadInt32(), b = reader.ReadInt32(), c = reader.ReadInt32(), d = reader.ReadInt32();
         var station = MiningStation.Current;
-        if (action is MineAction.Resize or MineAction.Confirm ||
-            action == MineAction.Toggle && !station.Running && !station.AwaitingMiner)
+        // Two players may both press Start before either receives a fresh snapshot.
+        bool started = station.Running || station.AwaitingMiner;
+        if ((action == MineAction.Start && started) || (action == MineAction.Stop && !started)) return;
+        if (action is MineAction.Resize or MineAction.Confirm or MineAction.Start)
         {
             if (!WorldGen.InWorld(a, b, 10) || c < 10 || c > MiningStation.MaxDepth(new Point(a, b)) ||
                 d is < 5 or > 500) return;
@@ -193,7 +195,8 @@ internal static partial class RobotUi
         {
             case MineAction.Confirm: station.ConfirmMouth(layout); break;
             case MineAction.Resize: station.ResizeSelected(layout); break;
-            case MineAction.Toggle: station.ToggleWork(layout); break;
+            case MineAction.Start:
+            case MineAction.Stop: station.ToggleWork(layout); break;
             case MineAction.Upgrade when Enum.IsDefined((MiningStation.Part)a):
                 if (station.Level((MiningStation.Part)a) == b) station.Upgrade((MiningStation.Part)a, player);
                 break;

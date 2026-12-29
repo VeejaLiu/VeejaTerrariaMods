@@ -20,7 +20,7 @@ internal enum UiAction : byte
 }
 internal enum MineAction : byte
 {
-    Confirm, Resize, Toggle, Upgrade, Import, Retry, Pack, Pick
+    Confirm, Resize, Start, Upgrade, Import, Retry, Pack, Pick, Stop
 }
 
 internal static partial class RobotUi

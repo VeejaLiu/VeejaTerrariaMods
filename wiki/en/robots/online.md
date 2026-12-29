@@ -10,6 +10,8 @@ Install matching Robot Assistant versions on the server and all clients.
 
 Clear your cursor and open **Manage** near a robot or the mining computer. Left-click to move a stack, right-click to split it, or Shift-click for a quick transfer. Wait for confirmation before rearranging your inventory.
 
+Fishing Sentinels keep bait in its original slots in multiplayer. If two players start or stop the mine at the same time, the command runs once.
+
 The server handles transfers. Closing the window or walking away returns held items to your main inventory. Overflow drops at your feet. On disconnect, held items drop where you left the world.
 
 `/robot` and `/vjra mine` remain available when you need to act by ID.

@@ -6,6 +6,15 @@ description: "Track Robot Assistant releases, Steam Workshop status, new sentine
 
 <ReleaseBadge mod="robots" />
 
+## 0.4.1 · Unreleased {#v0-4-1}
+
+Update the server and all clients to v0.4.1 together. Existing worlds and robots need no migration.
+
+- Garden Sentinels check the plant again while approaching and swinging. If a player or another sentinel has replanted the pot, the old job is cancelled. Unrecognized herbs are left in place.
+- Fishing Sentinels now show bait in the correct slots, even when earlier slots are empty or a stack runs out.
+- Two players pressing Start together no longer stop the mine. Repeated Stop requests keep it stopped.
+- Garden, Woodland and Fishing Sentinels ignore work area changes from closed windows. Delayed rename and recall requests no longer affect a replacement sentinel that reuses the same NPC slot.
+
 ## 0.4.0 · 2026-12-26 {#v0-4-0}
 
 - Choose which trees each Woodland Sentinel cuts and replants under Manage → Trees. Alongside forest and Hallow trees, you can now harvest boreal trees on snow, palms on sand, jungle trees on Jungle Grass, and Corruption, Crimson and ash trees. Bare mud, stone and ice are excluded.

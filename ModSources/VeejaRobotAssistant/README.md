@@ -14,7 +14,7 @@ Drag the title bar to save a window position for each robot type on this device.
 
 | Robot | Getting started |
 | --- | --- |
-| Garden | Idle Garden and Woodland Sentinels descend after high jobs and hover beside nearby players who stop in the work area. Place pots or planters and supply herb seeds. Garden Sentinels collect harvests first and wait for storage space. Balanced protects the last plant of each kind. Replant in place reserves one matching seed per harvested pot. |
+| Garden | Idle Garden and Woodland Sentinels descend after high jobs and hover beside nearby players who stop in the work area. Place pots or planters and supply herb seeds. Garden Sentinels leave seedlings and unrecognized herbs alone. They collect harvests first and wait for storage space. Balanced protects the last plant of each kind. Replant in place reserves one matching seed per harvested pot. |
 | Woodland | The default area is 41 × 21 tiles. Choose the wood types in [Manage → Trees](../../wiki/en/robots/woodland.md#trees). New units start with all eight enabled. Older units keep forest and Hallow only. Leave flight space and stock acorns for replanting. |
 | Fishing | Deploy by a pond and check the rod and bait in **Tackle**. |
 | Mining | Craft with a spare standard pickaxe. Connect a Mining Control Computer in a room with a chest. Insert one shared pickaxe and stock stone for sealing water and lava before mining Hellstone. |
@@ -22,7 +22,7 @@ Drag the title bar to save a window position for each robot type on this device.
 
 **Check the mining area first.** Miners can dismantle buildings and wiring.
 
-In multiplayer, install the same build on the server and clients, then open **Manage** near the robot. `/robot` and `/vjra mine` still work. See the [command reference](docs/multiplayer.md).
+In multiplayer, install the same build on the server and clients, then open **Manage** near the robot. `/robot` and `/vjra mine` still work. Fishing Sentinels keep bait in its original slots in multiplayer. If two players start or stop the mine at the same time, the command runs once. See the [command reference](docs/multiplayer.md).
 
 ## Development
 

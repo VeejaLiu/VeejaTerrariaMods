@@ -9,6 +9,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using VeejaRobotAssistant.Content.Robots.Combat;
+using VeejaRobotAssistant.Content.Robots.Fishing;
 using VeejaRobotAssistant.Content.Robots.Mining;
 using VeejaRobotAssistant.Content.Robots.Shared;
 
@@ -94,6 +95,26 @@ internal static partial class RobotUi
             CheckRequests(p, npc);
             Check(((TestSocket)socket).Sent > 0, "inventory sync");
             CheckSnapshots();
+            void Mine(Session viewer, MineAction action)
+            {
+                using var data = new MemoryStream();
+                using var writer = new BinaryWriter(data);
+                writer.Write((byte)action);
+                writer.Write(100);
+                writer.Write(400);
+                writer.Write(30);
+                writer.Write(20);
+                data.Position = 0;
+                MineServer(p, viewer, new BinaryReader(data));
+                Check(data.Position == data.Length, "consumed mine request");
+            }
+            station.Running = true;
+            Mine(other, MineAction.Start);
+            Check(station.Running, "late start keeps mine running");
+            Mine(console, MineAction.Stop);
+            Mine(other, MineAction.Stop);
+            Check(!station.Running && !station.AwaitingMiner, "duplicate stop");
+            CheckFishing();
             CheckWorkers();
             global::VeejaRobotAssistant.Content.Robots.Woodland.WoodlandSentinelRobot.CheckAutomation();
             Console.WriteLine("checked multiplayer transfers, sessions, fleet sync and upgrade payment");
@@ -104,6 +125,35 @@ internal static partial class RobotUi
             Main.npc[0] = original;
             station.ClearWorld();
         }
+    }
+
+    private static void CheckFishing()
+    {
+        static FishingSentinelRobot Create()
+        {
+            var npc = new NPC();
+            npc.SetDefaults(ModContent.NPCType<FishingSentinelRobot>());
+            return (FishingSentinelRobot)npc.ModNPC;
+        }
+        var server = Create();
+        var client = Create();
+        var slots = server.Tackle.Slots;
+        slots[0] = new Item(ItemID.WoodFishingPole);
+        slots[4] = new Item(ItemID.Worm, 7);
+        slots[5] = new Item(ItemID.MasterBait, 2);
+        void Sync()
+        {
+            using var data = new MemoryStream();
+            server.SendExtraAI(new BinaryWriter(data));
+            data.Position = 0;
+            client.ReceiveExtraAI(new BinaryReader(data));
+            Check(data.Position == data.Length && slots.Zip(client.Tackle.Slots).All(pair =>
+                pair.First.type == pair.Second.type && pair.First.stack == pair.Second.stack), "sparse tackle sync");
+        }
+        Sync();
+        slots[4].TurnToAir();
+        Sync();
+        Check(client.Bait?.type == ItemID.MasterBait, "next active bait");
     }
 
     private static void CheckRequests(Player player, NPC npc)
@@ -151,7 +201,18 @@ internal static partial class RobotUi
         End(player, disconnected: true);
         End(player, disconnected: true);
         Check(!IsOpen(0) && Drops() == before + 4 && player.inventory[3].stack == 11, "disconnect drops once");
+        var viewer = new Player { whoAmI = 1, active = true, Center = npc.Center };
+        sessions[1] = ForRobot(viewer, 99, 0, UiKind.Combat);
+        bag[CombatLoadout.BackpackStart] = new Item(ItemID.Wood, 6);
+        ClickServer(viewer, sessions[1]!, UiStore.Combat, CombatLoadout.BackpackStart, UiClick.Left);
+        Request(UiAction.OpenNpc, Target);
+        Request(UiAction.Click, Take);
+        Check(sessions[0]!.Held.IsAir && sessions[1]!.Held.stack == 6, "one combat withdrawal");
         Request(UiAction.Recall, Target);
+        TickServer(viewer);
+        TickServer(viewer);
+        Check(sessions[1] == null && viewer.inventory.Where(i => i.type == ItemID.Wood).Sum(i => i.stack) == 6 &&
+            !bag.Any(i => i.type == ItemID.Wood), "held combat cargo returned once on another player's recall");
         Check(!npc.active && player.inventory[0].ModItem is CombatFolded, "direct combat recall");
         player.inventory[0].TurnToAir();
         var station = MiningStation.Current;

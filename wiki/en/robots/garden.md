@@ -26,6 +26,8 @@ After working on the upper row, an idle sentinel prefers the lower planters. Sto
 2. Hold `Shift` and click herb seeds in your inventory to deposit them.
 3. Mature herbs are harvested into the warehouse and replanted automatically.
 
+Before harvesting, the sentinel checks that the herb is mature and can drop seeds. If it swings at a new seedling, check whether the plant disappears and whether herb and seed counts change in storage. When reporting this, include the herb, planter type, single-player or multiplayer mode and any mods that affect growth.
+
 ![Garden Sentinel management UI: Warehouse tab and herb seed slots highlighted](/ui/warehouse.png)
 
 ![Garden Sentinel harvesting and replanting diagram (animated illustration)](/garden.gif)

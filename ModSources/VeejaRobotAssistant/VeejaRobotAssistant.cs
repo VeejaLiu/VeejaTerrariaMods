@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -57,7 +56,6 @@ public sealed class VeejaRobotAssistant : Mod
 			sender.GetModPlayer<CombatBannerPlayer>().Receive(reader);
 			return;
 		}
-		if (!sender.active || sender.dead) return;
 		if (type is PacketType.Control or PacketType.Console)
 		{
 			Network.Control(sender, reader, type);
@@ -67,61 +65,57 @@ public sealed class VeejaRobotAssistant : Mod
 		{
 			int slot = reader.ReadByte();
 			int expected = reader.ReadInt32();
-			if (slot < 58 && sender.selectedItem == slot && sender.inventory[slot].type == expected)
+			if (sender.active && !sender.dead && slot < 58 && sender.selectedItem == slot && sender.inventory[slot].type == expected)
 				Network.Deploy(sender, slot);
 			return;
 		}
 
 		int npcIndex = reader.ReadInt32();
-		if (npcIndex < 0 || npcIndex >= Main.maxNPCs)
-			return;
-
-		NPC npc = Main.npc[npcIndex];
-		if (!npc.active || !sender.active || Vector2.Distance(sender.Center, npc.Center) > InteractionRange)
-			return;
-
+		// A delayed action must be consumed even after death, recall or NPC slot reuse.
+		int x = 0, y = 0;
+		byte value = 0;
+		string name = string.Empty;
+		string deploymentId = string.Empty;
 		switch (type)
 		{
+			case PacketType.MoveWorkArea:
+			case PacketType.AdjustWorkAreaSize:
+				x = reader.ReadInt32();
+				y = reader.ReadInt32();
+				break;
 			case PacketType.UpgradeCargo:
-				int cargoLevel = reader.ReadByte();
-				if (npc.ModNPC is IStorageRobot carrier)
-					carrier.UpgradeCargo(sender, cargoLevel);
-				break;
 			case PacketType.UpgradeMovement:
-				int expectedLevel = reader.ReadByte();
-				if (npc.ModNPC is IStorageRobot mobile)
-					mobile.UpgradeMovement(sender, expectedLevel);
-				break;
 			case PacketType.SetPlantingStrategy:
-				byte mode = reader.ReadByte();
-				if (!sender.dead && mode <= 1 && npc.ModNPC is GardenSentinelRobot gardener)
-					gardener.SetReplantInPlace(mode == 1);
-				break;
-			case PacketType.RepairRobot:
-				if (npc.ModNPC is IStorageRobot damaged)
-					damaged.Repair(sender);
+				value = reader.ReadByte();
 				break;
 			case PacketType.RecallRobot:
-				if (npc.ModNPC is IStorageRobot worker)
-					worker.PackUp(sender.GetSource_GiftOrReward());
-				break;
 			case PacketType.RenameRobot:
-				string name = reader.ReadString();
-				if (npc.ModNPC is IStorageRobot robot)
-					robot.Rename(name);
+				deploymentId = reader.ReadString();
+				if (type == PacketType.RenameRobot) name = reader.ReadString();
 				break;
-			case PacketType.MoveWorkArea:
-				int horizontalTiles = reader.ReadInt32();
-				int verticalTiles = reader.ReadInt32();
-				if (npc.ModNPC is IStorageRobot movableRobot)
-					movableRobot.MoveWorkArea(horizontalTiles, verticalTiles);
+		}
+		if (!sender.active || sender.dead || (uint)npcIndex >= Main.maxNPCs) return;
+		NPC npc = Main.npc[npcIndex];
+		if (!npc.active || npc.ModNPC is not IStorageRobot worker) return;
+		// Direct chat recall and /vjra name work without opening the management window.
+		if (type is PacketType.RecallRobot or PacketType.RenameRobot)
+		{
+			if (worker.DeploymentId != deploymentId || !sender.WithinRange(npc.Center, InteractionRange)) return;
+			if (type == PacketType.RecallRobot) worker.PackUp(sender.GetSource_GiftOrReward());
+			else worker.Rename(name);
+			return;
+		}
+		if (!RobotUi.ManagesWorker(sender, npcIndex)) return;
+		switch (type)
+		{
+			case PacketType.UpgradeCargo: worker.UpgradeCargo(sender, value); break;
+			case PacketType.UpgradeMovement: worker.UpgradeMovement(sender, value); break;
+			case PacketType.SetPlantingStrategy when value <= 1 && worker is GardenSentinelRobot gardener:
+				gardener.SetReplantInPlace(value == 1);
 				break;
-			case PacketType.AdjustWorkAreaSize:
-				int horizontalSizeChange = reader.ReadInt32();
-				int verticalSizeChange = reader.ReadInt32();
-				if (npc.ModNPC is IStorageRobot resizableRobot)
-					resizableRobot.AdjustWorkAreaSize(horizontalSizeChange, verticalSizeChange);
-				break;
+			case PacketType.RepairRobot: worker.Repair(sender); break;
+			case PacketType.MoveWorkArea: worker.MoveWorkArea(x, y); break;
+			case PacketType.AdjustWorkAreaSize: worker.AdjustWorkAreaSize(x, y); break;
 		}
 	}
 }

@@ -313,7 +313,9 @@ internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
     private void ToggleWork()
     {
         RefreshSite();
-        if (RobotUi.Remote) RobotUi.Mine(MineAction.Toggle, Proposal.Site.X, Proposal.Site.Y, Proposal.Depth, Proposal.Reach);
+        if (RobotUi.Remote)
+            RobotUi.Mine(mine.Running || mine.AwaitingMiner ? MineAction.Stop : MineAction.Start,
+                Proposal.Site.X, Proposal.Site.Y, Proposal.Depth, Proposal.Reach);
         else mine.ToggleWork(Proposal);
         if (mine.Running || mine.AwaitingMiner) SelectLayout(mine.Selected);
         else RefreshSite();

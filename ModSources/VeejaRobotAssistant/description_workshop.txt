@@ -8,7 +8,7 @@ All five robots exchange every 100 coins for one of the next denomination on dep
 Drag the title bar to save window positions. Set the miner limit in Server Settings (default 8, range 1–32). Right-click a miner and choose Pack to inspect its cargo. Craft miners with spare pickaxes.
 Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots light up nearby terrain with their thrusters. The glow softens while hovering.
 
-[b]v0.4.0  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
+[b]v0.4.1  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
 
 [b]1. Craft a Blank Robot at an Iron or Lead Anvil.[/b]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/blank.png[/img]
@@ -16,7 +16,7 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/jobs.png[/img]
 [b]3. Deploy the robot.[/b] Choose Manage to adjust its work area. Recall preserves its name and inventory. Multiplayer uses the same windows.
 
-[b]Garden Sentinel[/b] harvests herbs and replants using stored seeds. Idle Garden and Woodland Sentinels descend after high jobs and hover beside nearby players who stop in the work area. Garden Sentinels collect harvests first and wait for storage space. Balanced protects the last plant of each kind. Replant in place reserves one matching seed per harvested pot.
+[b]Garden Sentinel[/b] harvests herbs and replants using stored seeds. Idle Garden and Woodland Sentinels descend after high jobs and hover beside nearby players who stop in the work area. Garden Sentinels leave seedlings and unrecognized herbs alone. They collect harvests first and wait for storage space. Balanced protects the last plant of each kind. Replant in place reserves one matching seed per harvested pot.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/garden.png[/img]
 [b]Woodland Sentinel[/b] covers 41 × 21 tiles by default and flies over slopes to reach trees. Open Manage → Trees to choose forest, Hallow, snow, palm, jungle, Corruption, Crimson and ash trees. New sentinels start with all eight enabled. Existing sentinels keep forest and Hallow only until you opt in. Stock acorns for replanting. Bare mud, stone and ice are excluded.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/forest.png[/img]
@@ -27,7 +27,7 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots
 [b]Combat Sentinel[/b] guards, patrols or escorts you. New Combat Sentinels follow you in Escort mode by default. In Escort mode, Nearest prioritizes enemies closest to the protected player. Combat Sentinels inherit the deployer’s active enemy banner bonuses to damage and protection. Upgrade the backpack independently from 20 to 40 to 60 slots. Equip a Falcon Blade for close combat or a Fruitcake Chakram or boomerang for returning throws. Place Throwing Knives, Poisoned Knives or Shuriken in a weapon slot. Each successful throw uses one from the stack. Combat Sentinels can pull in multiple enemy drops while flying past, even in combat. When idle, they seek drops within 40 tiles. Idle sentinels move closer to submerged or stuck drops.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
 
-[b]Multiplayer[/b] Match server and client versions. Nearby players can open Manage, take items and recall shared robots. Play with trusted friends.
+[b]Multiplayer[/b] Match server and client versions. Fishing Sentinels keep bait in its original slots in multiplayer. If two players start or stop the mine at the same time, the command runs once. Nearby players can open Manage, take items and recall shared robots. Play with trusted friends.
 
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/]📖 Wiki[/url]
 
@@ -38,7 +38,7 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots
 拖动标题栏可保存窗口位置。「服务器设置」可调整采矿机器人部署上限，默认 8 台，范围 1–32 台。右键矿工选择「背包」查看库存。闲置的普通镐可用于制作矿工。
 让机器人帮你收药草、砍树、钓鱼、采矿，或随行作战。飞行机器人的喷焰会照亮周围地形，悬停时光线变柔。
 
-[b]v0.4.0 · 公开测试版 · 单人和多人 · 九种语言[/b]
+[b]v0.4.1 · 公开测试版 · 单人和多人 · 九种语言[/b]
 
 [b]1. 在铁砧或铅砧旁制作空白机器人。[/b]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/blank.png[/img]
@@ -46,7 +46,7 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/jobs.png[/img]
 [b]3. 放置机器人。[/b]点「管理」调整工作范围。收回时保留名字和库存。联机使用同一套窗口。
 
-[b]花圃巡卫[/b]收割药草，用库存里的种子补种。花圃和林地巡卫完成高处任务后会降下来，空闲时靠近工作区内停步的玩家，方便右键交互。花圃巡卫优先收取草药和种子，仓库空间不足时暂缓收割。均衡模式保留每种药草最后一株的盆位，原位模式为每个收获的盆预留一颗同种种子。
+[b]花圃巡卫[/b]收割药草，用库存里的种子补种。花圃和林地巡卫完成高处任务后会降下来，空闲时靠近工作区内停步的玩家，方便右键交互。花圃巡卫保留幼苗和无法识别的药草，优先收取草药和种子，仓库空间不足时暂缓收割。均衡模式保留每种药草最后一株的盆位，原位模式为每个收获的盆预留一颗同种种子。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/garden.png[/img]
 [b]林地巡卫[/b]默认管理 41 × 21 格，会飞越坡坎砍伐树木。在「管理 → 树种」选择普通树、神圣树、雪地树、棕榈树、丛林树、腐化树、猩红树和白蜡树。新制作的巡卫默认全开，旧巡卫默认只开普通树和神圣树。仓库放入橡实可补种。裸泥块、石块和冰块不适用。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/forest.png[/img]
@@ -57,7 +57,7 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots
 [b]战斗哨兵[/b]可驻守、巡逻或随行护卫。 新战斗机器人默认以护卫模式跟随玩家。护卫模式下，「最近目标」优先攻击离被护卫玩家最近的敌人。战斗哨兵继承部署者当前生效的怪物旗帜增伤和减伤。背包可独立从 20 格扩至 40 格、60 格。可装猎鹰刃近身挥砍，也可装水果蛋糕旋刃或回旋镖，收回后再投。投刀、毒刀和手里剑可直接放入武器槽，每成功投出一次消耗一枚。战斗哨兵飞过时可同时吸取多件怪物掉落物，战斗中也能拾取。空闲时主动搜集 40 格内的战利品，遇到水下或卡住的物品会靠近拾取。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
 
-[b]联机提醒[/b] 服务器与客户端版本须一致。附近玩家可以打开「管理」、取走物品并召回共享机器人，建议和信任的朋友一起玩。
+[b]联机提醒[/b] 服务器与客户端版本须一致。联机时，钓鱼哨兵会保留鱼饵的格位。两人同时启动或停止采矿站，只执行一次。附近玩家可以打开「管理」、取走物品并召回共享机器人，建议和信任的朋友一起玩。
 
 [url=https://veejaliu.github.io/VeejaTerrariaMods/robots/]📖 Wiki[/url]
 [url=https://github.com/VeejaLiu/VeejaTerrariaMods]💻 GitHub[/url]

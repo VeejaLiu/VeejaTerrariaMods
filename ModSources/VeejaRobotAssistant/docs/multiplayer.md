@@ -23,7 +23,11 @@ Use the same Robot Assistant build on the server and all clients. Test with a di
 | `/robot 5 priority nearest` / `strongest` / `boss` | Combat priority. 选择目标优先级。 |
 | `/robot 5 recall` | Fold a worker or combat robot. 召回前请预留背包空位，工作机器人会掉落折叠物品。 |
 
+Fishing Sentinels keep bait in its original slots in multiplayer. If two players start or stop the mine at the same time, the command runs once.
+
 The server handles transfers. Closing the window or walking away returns held items to your main inventory. Overflow drops at your feet. On disconnect, held items drop where you left the world.
+
+联机时，钓鱼哨兵会保留鱼饵的格位。两人同时启动或停止采矿站，只执行一次。
 
 服务器负责物品转移。关闭窗口或走远时，手上物品会放回主背包，放不下的部分掉在脚边。断线时，手上物品会掉在角色离线的位置。
 

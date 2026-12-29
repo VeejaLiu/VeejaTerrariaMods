@@ -67,19 +67,23 @@ public sealed partial class GardenSentinelRobot
         int seeds = r.CountItem(ItemID.DaybloomSeeds);
         Check(r.TryPlant(pot) && !r.pendingStyles.ContainsKey(pot) && last.TileFrameX == 0 &&
             r.CountItem(ItemID.DaybloomSeeds) == seeds - 1, "replant once");
+        // Leave enough room for a second harvest so capacity cannot mask a stage check.
+        r.inventory[2].TurnToAir();
+        r.inventory[3].TurnToAir();
+        Check(last.TileType == TileID.ImmatureHerbs && !r.TryHarvest(point) && last.HasTile &&
+            r.CountItem(ItemID.DaybloomSeeds) == seeds - 1, "stale harvest must spare replanted daytime Daybloom");
         r.SetReplantInPlace(true);
         Point16 clay = new(792, 500);
         Main.tile[792, 501].ResetToType(TileID.Stone);
         WorldGen.PlaceTile(792, 500, TileID.ClayPot, mute: true, forced: true);
-        Check(r.IsEmptyPlanter(clay), "supported clay pot");
+        Check(IsEmptyPlanter(clay), "supported clay pot");
         WorldGen.PlaceAlch(792, 499, 0);
         Tile bloom = Main.tile[792, 499];
         bloom.TileType = TileID.BloomingHerbs;
-        r.inventory[2].TurnToAir();
-        r.inventory[3].TurnToAir();
         Check(r.TryHarvest(new Point16(792, 499)) && r.pendingStyles.ContainsKey(clay) && r.TryPlant(clay),
             "clay pot harvest and matching replant");
         Console.WriteLine("checked mixed herb beds, reserved seeds, storage, harvest, reload and replant");
+        r.CheckSeedlings();
         // A job on the half-length upper row interrupted a long idle rest.
         r.workCenter = new Point16(900, 400);
         for (int x = 880; x <= 920; x++)
@@ -115,5 +119,115 @@ public sealed partial class GardenSentinelRobot
             n.velocity.Y < 0, "upper row still accessible");
         Console.WriteLine("checked two-row idle descent, player greeting and upper row access");
         n.active = false;
+    }
+
+    private void CheckSeedlings()
+    {
+        Point16 pot = new(1030, 500), point = new(1030, 499);
+        workCenter = pot;
+        NPC.Center = point.ToWorldCoordinates();
+        Main.tile[pot.X, pot.Y].ResetToType(TileID.PlanterBox);
+        Tile plant = Main.tile[point.X, point.Y];
+        jobs.Clear();
+        pendingStyles.Clear();
+        foreach (Item item in inventory) item.TurnToAir();
+        void Require(bool ok, string detail)
+        {
+            if (!ok) throw new Exception($"garden seedlings: {detail}, type={plant.TileType} frame={plant.TileFrameX}");
+        }
+
+        foreach (bool original in new[] { false, true })
+        foreach (HerbDefinition herb in Herbs)
+        {
+            SetReplantInPlace(original);
+            plant.ClearEverything();
+            inventory[0] = new Item(herb.SeedType, 3);
+            Require(TryPlant(pot) && plant.TileType == TileID.ImmatureHerbs, "plant");
+            for (int scan = 0; scan < 3; scan++)
+            {
+                DiscoverJobs();
+                Require(jobs.Count == 0 && !TryHarvest(point) && !TryClearWeed(pot) && !TryPlant(pot) &&
+                    plant.HasTile && plant.TileType == TileID.ImmatureHerbs && CountItem(herb.SeedType) == 2 &&
+                    CountItem(herb.ProductType) == 0, "repeat scan or stale action");
+            }
+        }
+        Console.WriteLine("checked three scans of all seven seedlings under both planting policies");
+
+        // Another worker may have replanted between discovery and the first swing.
+        plant.TileFrameX = 0;
+        plant.TileType = TileID.BloomingHerbs;
+        DiscoverJobs();
+        Require(jobs.Count == 1 && jobs[0].Type == JobType.Harvest, "queue harvest");
+        FarmJob harvest = jobs[0];
+        jobs.Clear();
+        plant.TileType = TileID.ImmatureHerbs;
+        currentJob = harvest;
+        ExecuteJob(harvest);
+        Require(!currentJob.HasValue && plant.HasTile, "cancel stale harvest before swinging");
+        plant.TileType = TileID.BloomingHerbs;
+        currentJob = harvest;
+        ExecuteJob(harvest);
+        Require(currentJob.HasValue, "start a valid harvest");
+        plant.TileType = TileID.ImmatureHerbs;
+        ExecuteJob(harvest);
+        Require(!currentJob.HasValue && plant.HasTile, "cancel if replaced during swing");
+        plant.TileFrameX = (short)(18 * Herbs.Length);
+        DiscoverJobs();
+        Require(jobs.Count == 0 && !TryClearWeed(pot) && plant.HasTile, "preserve unknown seedling");
+        plant.TileType = TileID.BloomingHerbs;
+        Require(!TryHarvest(point) && !TryClearWeed(pot) && plant.HasTile, "preserve unknown bloom");
+        plant.ResetToType(TileID.Plants);
+        Require(TryClearWeed(pot) && !plant.HasTile, "clear genuine foliage");
+        jobs.Clear();
+        plant.ResetToType(TileID.MatureHerbs);
+        plant.TileFrameX = 0;
+        Main.dayTime = false;
+        Require(!TryHarvest(point) && plant.HasTile, "wait for daytime before harvesting Daybloom");
+        Main.dayTime = true;
+        inventory[0] = new Item(ItemID.DaybloomSeeds, 3);
+        void Complete(FarmJob task)
+        {
+            currentJob = task;
+            for (int i = 0; i < 120 && currentJob.HasValue; i++) ExecuteJob(task);
+            Require(!currentJob.HasValue, "finish action");
+        }
+        // Both server NPCs have already started a swing at the same plant.
+        var otherNpc = new NPC();
+        otherNpc.SetDefaults(ModContent.NPCType<GardenSentinelRobot>());
+        otherNpc.Center = NPC.Center;
+        var other = (GardenSentinelRobot)otherNpc.ModNPC;
+        other.OnSpawn(new EntitySource_Misc("shared planter"));
+        other.workCenter = pot;
+        other.inventory[0] = new Item(ItemID.DaybloomSeeds, 3);
+        other.DiscoverJobs();
+        Require(other.jobs.Count == 1 && other.jobs[0].Type == JobType.Harvest, "second harvest queued");
+        other.currentJob = other.jobs[0];
+        other.jobs.Clear();
+        other.ExecuteJob(harvest);
+        Require(other.currentJob.HasValue, "second swing started");
+        Complete(harvest);
+        other.NPC.netUpdate = false;
+        other.ExecuteJob(harvest);
+        Require(!other.currentJob.HasValue && other.NPC.netUpdate && other.CountItem(ItemID.Daybloom) == 0,
+            "other worker cancels and syncs without duplicating the harvest");
+        other.DiscoverJobs();
+        Require(other.jobs.Count == 1 && other.jobs[0].Type == JobType.Plant, "second planting queued");
+        Require(!plant.HasTile && jobs.Count == 1 && jobs[0].Type == JobType.Plant &&
+            CountItem(ItemID.Daybloom) == 1, "one mature harvest");
+        int seeds = CountItem(ItemID.DaybloomSeeds);
+        FarmJob replant = jobs[0];
+        jobs.Clear();
+        Complete(replant);
+        other.currentJob = other.jobs[0];
+        other.jobs.Clear();
+        other.ExecuteJob(replant);
+        for (int i = 0; i < 3; i++) other.DiscoverJobs();
+        Require(!other.currentJob.HasValue && other.jobs.Count == 0 && other.CountItem(ItemID.DaybloomSeeds) == 3 &&
+            other.CountItem(ItemID.Daybloom) == 0 && !other.TryHarvest(point), "second worker spares seedling");
+        for (int i = 0; i < 3; i++) DiscoverJobs();
+        Require(plant.HasTile && plant.TileType == TileID.ImmatureHerbs && jobs.Count == 0 &&
+            CountItem(ItemID.DaybloomSeeds) == seeds - 1 && CountItem(ItemID.Daybloom) == 1,
+            "one replant and no repeat harvest");
+        Console.WriteLine("checked stale swings, unrecognized herb styles and weed cleanup");
     }
 }

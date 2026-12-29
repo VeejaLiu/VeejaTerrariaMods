@@ -215,8 +215,9 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
     public override void SendExtraAI(BinaryWriter writer)
     {
         base.SendExtraAI(writer);
-        ItemIO.Send(Tackle.Slots[0], writer, true, true);
-        ItemIO.Send(Bait ?? new Item(), writer, true, true);
+        // NPC updates and management snapshots must agree on empty bait slots.
+        foreach (Item item in Tackle.Slots)
+            ItemIO.Send(item, writer, true, true);
         writer.Write(castTicks);
         writer.Write(Reeling ? catchType : 0);
         writer.Write(reelSpot.X);
@@ -226,8 +227,8 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
     public override void ReceiveExtraAI(BinaryReader reader)
     {
         base.ReceiveExtraAI(reader);
-        Tackle.Slots[0] = ItemIO.Receive(reader, true, true);
-        Tackle.Slots[1] = ItemIO.Receive(reader, true, true);
+        for (int i = 0; i < Tackle.Slots.Length; i++)
+            Tackle.Slots[i] = ItemIO.Receive(reader, true, true);
         castTicks = reader.ReadInt32();
         int caught = reader.ReadInt32();
         reelSpot = new Point16(reader.ReadInt16(), reader.ReadInt16());

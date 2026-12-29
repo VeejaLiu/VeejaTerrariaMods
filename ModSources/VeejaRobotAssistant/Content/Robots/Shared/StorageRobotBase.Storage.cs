@@ -128,6 +128,7 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
 
     public override void SendExtraAI(BinaryWriter writer)
     {
+        writer.Write(DeploymentId);
         writer.Write((byte)MovementLevel);
         writer.Write((byte)inventory.Length);
         writer.Write((ushort)RebuildTicks);
@@ -153,6 +154,7 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
 
     public override void ReceiveExtraAI(BinaryReader reader)
     {
+        DeploymentId = reader.ReadString();
         MovementLevel = RobotMovement.Clamp(reader.ReadByte());
         inventory = RobotCargo.Resize(inventory, RobotCargo.ReadSize(reader));
         RestoreRebuild(reader.ReadUInt16());

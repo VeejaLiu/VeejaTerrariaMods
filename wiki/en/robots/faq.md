@@ -1,8 +1,12 @@
 ---
 title: "Robot Assistant FAQ and troubleshooting"
-description: "Troubleshoot sentinel rebuilds, the shared mining pickaxe, Combat Sentinel gem upgrades, unfavorited materials and multiplayer commands."
+description: "Troubleshoot herb harvesting, sentinel rebuilds, the shared mining pickaxe, Combat Sentinel gem upgrades, unfavorited materials and multiplayer commands."
 ---
 # Robot Assistant · FAQ
+
+## Why does a Garden Sentinel return to a freshly planted pot? {#seedlings}
+
+A return trip can be a pickup or a planting job. In v0.4.1 the sentinel cancels an old harvest or weeding job if it finds a seedling. If a seedling disappears, note the herb, whether the game is multiplayer, and any mods that change plant growth. See [Garden Sentinel](./garden.md).
 
 ## Does the Woodland Sentinel only cut trees on grass? {#tree-types}
 

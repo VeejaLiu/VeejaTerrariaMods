@@ -294,6 +294,7 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
             ModPacket packet = Mod.GetPacket();
             packet.Write((byte)VeejaRobotAssistant.PacketType.RenameRobot);
             packet.Write(NPC.whoAmI);
+            packet.Write(DeploymentId);
             packet.Write(name.Trim());
             packet.Send();
             return;
@@ -349,6 +350,7 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
             ModPacket packet = Mod.GetPacket();
             packet.Write((byte)VeejaRobotAssistant.PacketType.RecallRobot);
             packet.Write(NPC.whoAmI);
+            packet.Write(DeploymentId);
             packet.Send();
         }
         else

@@ -44,6 +44,26 @@ export const snapshots = [
       town: [9, 1, 32, 6, 2],
       angler: [8, 0, 26, 0, 2]
     }
+  },
+  {
+    date: '2026-12-29',
+    mods: {
+      robots: [94, 13, 278, 13, 2],
+      fishing: [46, 1, 102, 1, 2],
+      running: [20, 1, 40, 1, 2],
+      town: [9, 1, 33, 6, 2],
+      angler: [9, 0, 29, 0, 2]
+    }
+  },
+  {
+    date: '2026-12-30',
+    mods: {
+      robots: [98, 13, 284, 16, 2],
+      fishing: [49, 1, 108, 1, 2],
+      running: [21, 1, 41, 1, 2],
+      town: [10, 1, 34, 6, 2],
+      angler: [9, 0, 30, 0, 2]
+    }
   }
 ]
 
@@ -97,6 +117,18 @@ export const highlights = [
 const c = (time, text) => ({ time, author: 'Veeja', text })
 export const comments = {
   robots: [
+    c('2026-12-29 20:48', [
+      '回复 P***，询问加快草药生长的模组名称、关掉的是整个模组还是该项设置，并请他提供日志和问题录像。',
+      'Asked P*** for the growth mod name, whether the whole mod or only its growth setting was turned off, and for a log and a video of the issue.'
+    ]),
+    c('2026-12-29 14:28', [
+      '补充询问 P*** 是否安装了会改变植物生长速度或种植机制的模组。',
+      'Also asked P*** whether any installed mods change plant growth speed or planting mechanics.'
+    ]),
+    c('2026-12-29 14:25', [
+      '回复 P*** 关于花圃巡卫反复收割新种草药的反馈，询问是否为原版草药、具体种类，以及是否联机游玩。',
+      'Asked P*** about the Garden Sentinel reharvesting newly planted herbs: whether they are vanilla, which kind, and whether it happened in multiplayer.'
+    ]),
     c('2026-12-26 13:07', [
       '回复 P***：已在 v0.4.0 修复。旧巡卫需在「管理 → 树种」开启对应树种，新巡卫默认全开。裸泥块、石块和冰块仍不适用。',
       'Replied to P***: fixed in v0.4.0. Existing sentinels need the new types enabled under Manage → Trees; new ones have all enabled. Bare mud, stone and ice remain excluded.'

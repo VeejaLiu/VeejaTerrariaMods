@@ -24,6 +24,7 @@ public sealed partial class MiningStation
             FlightChecks.Run();
             WindowChecks.Run();
             CombatLootChecks.Run();
+            global::VeejaRobotAssistant.Content.Robots.Combat.CombatSentinel.CheckPatrol();
             global::VeejaRobotAssistant.Content.Robots.Garden.GardenSentinelRobot.CheckSeeds();
             global::VeejaRobotAssistant.Content.Robots.Woodland.WoodlandSentinelRobot.CheckTrees();
             Console.WriteLine("MINING-CHECK PASS");

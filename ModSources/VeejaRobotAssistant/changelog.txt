@@ -1,3 +1,19 @@
+0.4.2 (Unreleased / 未发布)
+
+Combat Sentinel patrol fixes
+
+- After collecting drops, the sentinel rejoins the nearest point on its patrol route. It no longer flies back to the center and repeats the same side. If you shorten the route during the return trip, it uses the new endpoints.
+- If a patrol extends beyond the world, the sentinel turns at the reachable edge instead of waiting for an endpoint outside the map.
+
+Thanks to Parasite for reporting the patrol issue. Existing robots keep their settings. In multiplayer, update the server and all clients together.
+
+战斗哨兵巡逻修复
+
+- 拾取掉落物后，哨兵会就近回到巡逻路线，避免每次飞回中心再重复巡逻同一侧。返航途中缩小范围时，哨兵会按新的端点返回。
+- 巡逻范围超出世界边界时，哨兵会在可到达的边界折返，避免停在地图边缘。
+
+感谢 Parasite 反馈巡逻问题。已有机器人保留原设置。联机时请将服务器和客户端一起更新。
+
 0.4.1 (Released / 发布于 2026-12-29)
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · tModLoader 2026.10.3.1 · [Source bf6378a](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/bf6378a55c055a5d0516ead84f12b04bdbeb5062) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.1)
 SHA-256 `b95b016ea29eed8773b63e7fac3059d855280004525241081bf42debc379d7f6`

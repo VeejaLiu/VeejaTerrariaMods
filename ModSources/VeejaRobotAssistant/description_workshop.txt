@@ -10,7 +10,7 @@ All five robots exchange every 100 coins for one of the next denomination on dep
 Drag the title bar to save window positions. Set the miner limit in Server Settings (default 8, range 1–32). Right-click a miner and choose Pack to inspect its cargo. Craft miners with spare pickaxes.
 Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots light up nearby terrain with their thrusters. The glow softens while hovering.
 
-[b]v0.4.1  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
+[b]v0.4.2  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
 
 [b]1. Craft a Blank Robot at an Iron or Lead Anvil.[/b]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/blank.png[/img]
@@ -26,7 +26,7 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/angler.png[/img]
 [b]Mining Sentinel[/b] uses the shared pickaxe in the mining computer’s Upgrades tab. Removing it stops the fleet. Check the fleet with /vjra mine status in single player or multiplayer. With flood prevention enabled, stock stone to plug lava released by Hellstone.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/mining.png[/img]
-[b]Combat Sentinel[/b] guards, patrols or escorts you. New Combat Sentinels follow you in Escort mode by default. In Escort mode, Nearest prioritizes enemies closest to the protected player. Combat Sentinels inherit the deployer’s active enemy banner bonuses to damage and protection. Upgrade the backpack independently from 20 to 40 to 60 slots. Equip a Falcon Blade for close combat or a Fruitcake Chakram or boomerang for returning throws. Place Throwing Knives, Poisoned Knives or Shuriken in a weapon slot. Each successful throw uses one from the stack. Combat Sentinels can pull in multiple enemy drops while flying past, even in combat. When idle, they seek drops within 40 tiles. Idle sentinels move closer to submerged or stuck drops.
+[b]Combat Sentinel[/b] guards, patrols or escorts you. Escort is the default. After looting, patrols rejoin the route at the nearest point. In Escort mode, Nearest prioritizes enemies closest to the protected player. Combat Sentinels inherit the deployer’s active enemy banner bonuses to damage and protection. Upgrade the backpack independently from 20 to 40 to 60 slots. Equip a Falcon Blade for close combat or a Fruitcake Chakram or boomerang for returning throws. Place Throwing Knives, Poisoned Knives or Shuriken in a weapon slot. Each successful throw uses one from the stack. Combat Sentinels can pull in multiple enemy drops while flying past, even in combat. When idle, they seek drops within 40 tiles. Idle sentinels move closer to submerged or stuck drops.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
 
 [b]Multiplayer[/b] Match server and client versions. Bait stays in its slot. Simultaneous mine commands run once. Nearby players can open Manage, take items and recall shared robots. Play with trusted friends.
@@ -40,7 +40,7 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots
 拖动标题栏可保存窗口位置。「服务器设置」可调整采矿机器人部署上限，默认 8 台，范围 1–32 台。右键矿工选择「背包」查看库存。闲置的普通镐可用于制作矿工。
 让机器人帮你收药草、砍树、钓鱼、采矿，或随行作战。飞行机器人的喷焰会照亮周围地形，悬停时光线变柔。
 
-[b]v0.4.1 · 公开测试版 · 单人和多人 · 九种语言[/b]
+[b]v0.4.2 · 公开测试版 · 单人和多人 · 九种语言[/b]
 
 [b]1. 在铁砧或铅砧旁制作空白机器人。[/b]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/blank.png[/img]
@@ -56,7 +56,7 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/angler.png[/img]
 [b]采矿哨兵[/b]共用采矿控制电脑「升级」页里的工作镐，取下后整支矿队停工。单人和多人均可用 /vjra mine status 查看矿队状态。开启防洪绕行时，请备好石材，用于封堵挖掘狱石时释放的岩浆。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/mining.png[/img]
-[b]战斗哨兵[/b]可驻守、巡逻或随行护卫。 新战斗机器人默认以护卫模式跟随玩家。护卫模式下，「最近目标」优先攻击离被护卫玩家最近的敌人。战斗哨兵继承部署者当前生效的怪物旗帜增伤和减伤。背包可独立从 20 格扩至 40 格、60 格。可装猎鹰刃近身挥砍，也可装水果蛋糕旋刃或回旋镖，收回后再投。投刀、毒刀和手里剑可直接放入武器槽，每成功投出一次消耗一枚。战斗哨兵飞过时可同时吸取多件怪物掉落物，战斗中也能拾取。空闲时主动搜集 40 格内的战利品，遇到水下或卡住的物品会靠近拾取。
+[b]战斗哨兵[/b]可驻守、巡逻或随行护卫。 默认随行护卫。巡逻拾取后就近回到路线。护卫模式下，「最近目标」优先攻击离被护卫玩家最近的敌人。战斗哨兵继承部署者当前生效的怪物旗帜增伤和减伤。背包可独立从 20 格扩至 40 格、60 格。可装猎鹰刃近身挥砍，也可装水果蛋糕旋刃或回旋镖，收回后再投。投刀、毒刀和手里剑可直接放入武器槽，每成功投出一次消耗一枚。战斗哨兵飞过时可同时吸取多件怪物掉落物，战斗中也能拾取。空闲时主动搜集 40 格内的战利品，遇到水下或卡住的物品会靠近拾取。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
 
 [b]联机提醒[/b] 服务器与客户端版本须一致。联机时，钓鱼哨兵会保留鱼饵的格位。两人同时启动或停止采矿站，只执行一次。附近玩家可以打开「管理」、取走物品并召回共享机器人，建议和信任的朋友一起玩。

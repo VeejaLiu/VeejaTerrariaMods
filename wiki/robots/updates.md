@@ -6,6 +6,15 @@ description: "查看机器人助手的版本历史、创意工坊发布状态、
 
 <ReleaseBadge mod="robots" />
 
+## 0.4.2 · 待发布 {#v0-4-2}
+
+战斗哨兵巡逻修复
+
+- 拾取掉落物后，哨兵会就近回到巡逻路线，避免每次飞回中心再重复巡逻同一侧。返航途中缩小范围时，哨兵会按新的端点返回。
+- 巡逻范围超出世界边界时，哨兵会在可到达的边界折返，避免停在地图边缘。
+
+感谢 Parasite 反馈巡逻问题。已有机器人保留原设置。联机时请将服务器和客户端一起更新。
+
 ## 0.4.1 · 2026-12-29 {#v0-4-1}
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.1)

@@ -64,11 +64,18 @@ public sealed partial class CombatSentinel
             nextSearch = now + 15;
         }
 
+        // Patrol covers a horizontal segment. Rejoin it where we finish collecting
+        // instead of restarting the same leg at the anchor after every pickup.
+        Vector2 RoutePoint(Vector2 position)
+        {
+            if (Kit.Mode != CombatMode.Patrol) return home;
+            float radius = Kit.PatrolTiles * 16f;
+            return new Vector2(Math.Clamp(position.X, home.X - radius, home.X + radius), home.Y);
+        }
+
         bool Eligible(Item item)
         {
-            Vector2 offset = item.Center - home;
-            if (Kit.Mode == CombatMode.Patrol)
-                offset.X -= Math.Clamp(offset.X, -Kit.PatrolTiles * 16, Kit.PatrolTiles * 16);
+            Vector2 offset = item.Center - RoutePoint(item.Center);
             return offset.LengthSquared() <= SearchRadius * SearchRadius &&
                 CombatLoot.CanSeek(item, this, now);
         }
@@ -103,7 +110,7 @@ public sealed partial class CombatSentinel
         }
         if (!returning) return false;
 
-        Vector2 goal = home;
+        Vector2 goal = RoutePoint(NPC.Center);
         if (sweepTarget is Item target)
         {
             CombatLoot.Reserve(target, this, now);
@@ -119,7 +126,7 @@ public sealed partial class CombatSentinel
             if (escort && Vector2.DistanceSquared(goal, player.Center) > 440 * 440)
                 goal = player.Center + (goal - player.Center).SafeNormalize(Vector2.Zero) * 440;
         }
-        else if (Vector2.DistanceSquared(home, NPC.Center) < 16 && NPC.velocity.LengthSquared() < 1)
+        else if (Vector2.DistanceSquared(goal, NPC.Center) < 16 && NPC.velocity.LengthSquared() < 1)
         {
             EndSweep();
             NPC.netUpdate = true;

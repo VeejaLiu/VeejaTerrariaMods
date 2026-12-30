@@ -53,7 +53,7 @@ Combat Sentinels can pull in multiple enemy drops while flying past, even in com
 
 Enabled by default. Toggle it per robot under **Manage → Equipment → Backpack**. Drops fall naturally for half a second. Living players within 4 tiles get one second of priority. Items being picked up remain protected. After that, the nearest eligible sentinel within 14 tiles pulls in visible drops.
 
-Sentinels approach the nearest drop. Once a normal drop is drawn within 8 tiles, they can head to the next one or return home. The search also stays within 40 tiles of the guard post, patrol route or escort position. Combat and keeping up with the player take priority. Unreachable drops are skipped temporarily.
+Sentinels approach the nearest drop. Once a normal drop is drawn within 8 tiles, they can head to the next one or return to their post or route. In Patrol mode, they rejoin the route at the nearest point and continue toward the current endpoint before turning back. The search also stays within 40 tiles of the guard post, patrol route or escort position. Combat and keeping up with the player take priority. Unreachable drops are skipped temporarily.
 
 All unlocked backpack pages are used. Excess stays on the ground. Player drops, health and mana pickups, boss treasure bags and private drops are excluded.
 

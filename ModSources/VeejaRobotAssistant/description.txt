@@ -18,10 +18,10 @@ Use one shared pickaxe in the mining computer’s Upgrades tab. It sets power an
 
 采矿电脑的「升级」页只需放入一把镐。全队共用它的镐力和挖掘速度，取下后暂停采矿。采矿药水不生效。开启防洪绕行时，请备好石材，用于封堵挖掘狱石时释放的岩浆。
 
-New Combat Sentinels follow you in Escort mode by default. In Escort mode, Nearest prioritizes enemies closest to the protected player. Combat Sentinels inherit the deployer’s active enemy banner bonuses to damage and protection. Upgrade the backpack independently from 20 to 40 to 60 slots. Equip a Falcon Blade for close combat or a Fruitcake Chakram or boomerang for returning throws. Place Throwing Knives, Poisoned Knives or Shuriken in a weapon slot. Each successful throw uses one from the stack. Combat Sentinels can pull in multiple enemy drops while flying past, even in combat. When idle, they seek drops within 40 tiles. Idle sentinels move closer to submerged or stuck drops.
+Escort is the default. After looting, patrols rejoin the route at the nearest point. In Escort mode, Nearest prioritizes enemies closest to the protected player. Combat Sentinels inherit the deployer’s active enemy banner bonuses to damage and protection. Upgrade the backpack independently from 20 to 40 to 60 slots. Equip a Falcon Blade for close combat or a Fruitcake Chakram or boomerang for returning throws. Place Throwing Knives, Poisoned Knives or Shuriken in a weapon slot. Each successful throw uses one from the stack. Combat Sentinels can pull in multiple enemy drops while flying past, even in combat. When idle, they seek drops within 40 tiles. Idle sentinels move closer to submerged or stuck drops.
 
 Choose from four two-level chip families. Fire Control improves aim, Supply manages ammunition, Armor raises durability, and Self-Repair reduces downtime. Upgrade a level I chip with 5 Gold or Platinum Bars and 3 matching gems. Diamonds substitute for any of them.
 
-新战斗机器人默认以护卫模式跟随玩家。护卫模式下，「最近目标」优先攻击离被护卫玩家最近的敌人。战斗哨兵继承部署者当前生效的怪物旗帜增伤和减伤。背包可独立从 20 格扩至 40 格、60 格。可装猎鹰刃近身挥砍，也可装水果蛋糕旋刃或回旋镖，收回后再投。投刀、毒刀和手里剑可直接放入武器槽，每成功投出一次消耗一枚。战斗哨兵飞过时可同时吸取多件怪物掉落物，战斗中也能拾取。空闲时主动搜集 40 格内的战利品，遇到水下或卡住的物品会靠近拾取。
+默认随行护卫。巡逻拾取后就近回到路线。护卫模式下，「最近目标」优先攻击离被护卫玩家最近的敌人。战斗哨兵继承部署者当前生效的怪物旗帜增伤和减伤。背包可独立从 20 格扩至 40 格、60 格。可装猎鹰刃近身挥砍，也可装水果蛋糕旋刃或回旋镖，收回后再投。投刀、毒刀和手里剑可直接放入武器槽，每成功投出一次消耗一枚。战斗哨兵飞过时可同时吸取多件怪物掉落物，战斗中也能拾取。空闲时主动搜集 40 格内的战利品，遇到水下或卡住的物品会靠近拾取。
 
 战斗机器人可选火控、供弹、装甲和自修四系芯片，每系两级。一级芯片加 5 个金锭或铂金锭和 3 颗对应宝石即可升级。钻石可替代任意一颗或全部宝石。

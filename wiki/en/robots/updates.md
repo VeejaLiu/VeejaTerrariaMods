@@ -6,6 +6,15 @@ description: "Track Robot Assistant releases, Steam Workshop status, new sentine
 
 <ReleaseBadge mod="robots" />
 
+## 0.4.2 · Pending release {#v0-4-2}
+
+Combat Sentinel patrol fixes
+
+- After collecting drops, the sentinel rejoins the nearest point on its patrol route. It no longer flies back to the center and repeats the same side. If you shorten the route during the return trip, it uses the new endpoints.
+- If a patrol extends beyond the world, the sentinel turns at the reachable edge instead of waiting for an endpoint outside the map.
+
+Thanks to Parasite for reporting the patrol issue. Existing robots keep their settings. In multiplayer, update the server and all clients together.
+
 ## 0.4.1 · 2026-12-29 {#v0-4-1}
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.1)

@@ -441,6 +441,8 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
         if (Kit.Mode == CombatMode.Patrol)
         {
             goal.X += patrol * Kit.PatrolTiles * 16;
+            // Use the reachable endpoint for both steering and the turn decision.
+            goal = Bound(goal);
             if (Math.Abs(goal.X - NPC.Center.X) < 24 || (NPC.collideX && tick % 60 == 1))
                 patrol = -patrol;
         }

@@ -18,6 +18,7 @@ with tempfile.TemporaryDirectory() as folder:
     shutil.copy(here.parent / "navigation" / "FlightChecks.cs", project)
     shutil.copy(here.parent / "ui" / "WindowChecks.cs", project)
     shutil.copy(here.parent / "combat" / "CombatLootChecks.cs", project)
+    shutil.copy(here.parent / "combat" / "PatrolChecks.cs", project)
     shutil.copy(here.parent / "combat" / "BannerChecks.cs", project)
     shutil.copy(here.parent / "garden" / "GardenChecks.cs", project)
     for check in (here.parent / "woodland").glob("*.cs"):

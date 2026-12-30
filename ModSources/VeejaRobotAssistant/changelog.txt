@@ -1,4 +1,6 @@
-0.4.2 (Unreleased / 未发布)
+0.4.2 (Released / 发布于 2026-12-31)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · tModLoader 2026.10.3.1 · [Source 5dba713](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/5dba71355e92af816cbeb9a1825a633eac7ed447) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.2)
+SHA-256 `6dd8bcde4ed04f1a3c013138624ae0f96bca54815eb937cc11ce5c5935381be1`
 
 Combat Sentinel patrol fixes
 

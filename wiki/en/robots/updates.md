@@ -6,7 +6,9 @@ description: "Track Robot Assistant releases, Steam Workshop status, new sentine
 
 <ReleaseBadge mod="robots" />
 
-## 0.4.2 · Pending release {#v0-4-2}
+## 0.4.2 · 2026-12-31 {#v0-4-2}
+
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.2)
 
 Combat Sentinel patrol fixes
 

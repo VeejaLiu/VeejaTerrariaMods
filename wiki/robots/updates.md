@@ -6,7 +6,9 @@ description: "查看机器人助手的版本历史、创意工坊发布状态、
 
 <ReleaseBadge mod="robots" />
 
-## 0.4.2 · 待发布 {#v0-4-2}
+## 0.4.2 · 2026-12-31 {#v0-4-2}
+
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.2)
 
 战斗哨兵巡逻修复
 

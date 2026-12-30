@@ -8,7 +8,7 @@
 
 | 模组 | Steam · GitHub | 安装范围 |
 | --- | --- | --- |
-| [![机器人](ModSources/VeejaRobotAssistant/icon_small.png) 机器人助手](ModSources/VeejaRobotAssistant/) — 种植、伐木、钓鱼、采矿和战斗 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [v0.4.1](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.1) | 客户端和服务端 |
+| [![机器人](ModSources/VeejaRobotAssistant/icon_small.png) 机器人助手](ModSources/VeejaRobotAssistant/) — 种植、伐木、钓鱼、采矿和战斗 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [v0.4.2](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.2) | 客户端和服务端 |
 | [![NPC](ModSources/NPCHappinessDisplay/icon_small.png) NPC 幸福度显示](ModSources/NPCHappinessDisplay/) — 查看价格和邻居影响 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220) · [v1.0.0](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/NPCHappinessDisplay/v1.0.0) | 客户端 |
 | [![时钟](ModSources/KeepRunning/icon_small.png) 后台运行](ModSources/KeepRunning/) — 切换窗口时单人世界继续运行 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647) · [v1.0.0](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/KeepRunning/v1.0.0) | 客户端，仅单人 |
 | [![钓鱼](ModSources/AutoFishingByVeeja/icon_small.png) 自动钓鱼](ModSources/AutoFishingByVeeja/README.zh-CN.md) — 按 K 钓鱼，自动虫网抓饵 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) · [v2.0.0](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/AutoFishingByVeeja/v2.0.0) | 客户端和服务端 |

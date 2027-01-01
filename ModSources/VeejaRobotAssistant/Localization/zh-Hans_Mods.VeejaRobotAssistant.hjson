@@ -452,6 +452,21 @@ UI: {
 	Storage: 管理
 	TabArea: 工作区
 	TabWarehouse: 仓库
+	TabWork: "效率"
+	WorkLevel: "效率 {0} 级 · {1} 秒"
+	WorkHerbs: "近 60 秒 · 收割 {0} 株 · 种植 {1} 株 · 空闲 {2} 秒"
+	WorkWood: "近 60 秒 · 砍树 {0} 棵 · 栽树 {1} 棵 · 空闲 {2} 秒"
+	WorkScan: "等待首次扫描"
+	WorkBusy: "正在执行任务"
+	WorkIdle: "暂无可执行任务"
+	WorkSupplies: "请检查种子或橡实库存"
+	WorkSpace: "仓库空间不足"
+	WorkBlocked: "目标无法到达"
+	WorkPaused: "自动工作已关闭"
+	WorkRepair: "维修中"
+	WorkHint: "打开管理窗口时暂停工作，显示打开前的状态。"
+	WorkLogOn: "诊断日志已开启 · 点击停止"
+	WorkLogOff: "诊断日志已关闭 · 点击记录任务"
 	TabService: 升级与维护
 	TabPower: 渔力明细
 	TabTackle: 钓鱼装备
@@ -632,7 +647,7 @@ Configs: {
 
 		ScanIntervalSeconds: {
 			Label: 巡视间隔（秒）
-			Tooltip: 闲置机器人检查工作范围内新任务的固定时间间隔。
+			Tooltip: "花圃和林地巡卫按此间隔检查新任务，工作中也会检查。"
 		}
 
 		GardenWorkRadius: {

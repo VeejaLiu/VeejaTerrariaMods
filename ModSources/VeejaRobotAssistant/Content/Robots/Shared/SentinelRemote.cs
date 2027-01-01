@@ -26,6 +26,7 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
     protected Item[] StoredInventory => storedInventory;
     private int rebuildTicks;
     private int movementLevel = 1;
+    private int workLevel = 1;
     private int storedLife; // Zero denotes a new item or a legacy save.
     private bool automationEnabled = true;
 
@@ -81,7 +82,7 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
                 spawned.NPC.life = System.Math.Min(storedLife, spawned.NPC.lifeMax);
             // Every deployment establishes a new work area around the player's current position.
             RestoreSpecialty(spawned);
-            spawned.RestoreFromPackedItem(customName, storedInventory, automationEnabled, overflowInventory.ToArray(), rebuildTicks, movementLevel);
+            spawned.RestoreFromPackedItem(customName, storedInventory, automationEnabled, overflowInventory.ToArray(), rebuildTicks, movementLevel, workLevel);
             // The folded robot becomes the deployed robot; it cannot exist in both places.
             Item.TurnToAir();
             if (Main.netMode == NetmodeID.Server)
@@ -104,6 +105,7 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
         clone.customName = customName;
         clone.automationEnabled = automationEnabled;
         clone.movementLevel = movementLevel;
+        clone.workLevel = workLevel;
         clone.storedInventory = storedInventory.Select(item => item.Clone()).ToArray();
         clone.overflowInventory = overflowInventory.Select(item => item.Clone()).ToList();
         return clone;
@@ -112,6 +114,7 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
     public void StoreRobot(TRobot robot)
     {
         movementLevel = robot.MovementLevel;
+        workLevel = robot.Work.Level;
         rebuildTicks = robot.RebuildTicks;
         storedLife = System.Math.Max(1, robot.NPC.life);
         overflowInventory = robot.OverflowItems.Select(item => item.Clone()).ToList();
@@ -129,6 +132,7 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
         tag["customName"] = customName;
         tag["automationEnabled"] = automationEnabled;
         tag["movementLevel"] = movementLevel;
+        tag["workLevel"] = workLevel;
         RobotCargo.Save(tag, storedInventory, overflowInventory, "overflowInventory");
         SaveSpecialty(tag);
     }
@@ -139,6 +143,7 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
         rebuildTicks = System.Math.Clamp(tag.GetInt("rebuildTicks"), 0, RobotRepair.Duration);
         customName = tag.ContainsKey("customName") ? tag.GetString("customName") : string.Empty;
         movementLevel = RobotMovement.Clamp(tag.GetInt("movementLevel"));
+        workLevel = WorkMeter.Clamp(tag.GetInt("workLevel"));
         automationEnabled = !tag.ContainsKey("automationEnabled") || tag.GetBool("automationEnabled");
         storedInventory = RobotCargo.Load(tag, overflowInventory, "overflowInventory");
         LoadSpecialty(tag);
@@ -152,6 +157,7 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
         writer.Write(customName);
         writer.Write(automationEnabled);
         writer.Write((byte)movementLevel);
+        writer.Write((byte)workLevel);
         writer.Write((byte)storedInventory.Length);
         SendSpecialty(writer);
         foreach (Item item in storedInventory)
@@ -168,6 +174,7 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
         customName = reader.ReadString();
         automationEnabled = reader.ReadBoolean();
         movementLevel = RobotMovement.Clamp(reader.ReadByte());
+        workLevel = WorkMeter.Clamp(reader.ReadByte());
         storedInventory = RobotCargo.Resize([], RobotCargo.ReadSize(reader));
         ReceiveSpecialty(reader);
         for (int i = 0; i < storedInventory.Length; i++)
@@ -197,6 +204,8 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
         SpecialtyTooltip(tooltips);
         if (ShowMovement)
             tooltips.Add(new TooltipLine(Mod, "Movement", Language.GetTextValue("Mods.VeejaRobotAssistant.UI.RobotSpeed", movementLevel, RobotMovement.Percent(movementLevel))));
+        if (ShowMovement)
+            tooltips.Add(new TooltipLine(Mod, "Work", Language.GetTextValue("Mods.VeejaRobotAssistant.UI.WorkLevel", workLevel, WorkMeter.Duration(workLevel) / 60f)));
         tooltips.Add(new TooltipLine(Mod, "PackedState", Language.GetTextValue(LocKey("PackedState"), state)));
         tooltips.Add(new TooltipLine(Mod, "PackedInventory", Language.GetTextValue(LocKey("PackedInventory"), occupiedSlots, storedInventory.Length, storedItems)));
         if (overflowInventory.Count > 0)

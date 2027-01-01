@@ -6,6 +6,21 @@ description: "Track Robot Assistant releases, Steam Workshop status, new sentine
 
 <ReleaseBadge mod="robots" />
 
+## 0.5.0 · Pending release {#v0-5-0}
+
+### Faster Garden and Woodland Sentinels
+
+Open **Manage → Work** to upgrade action speed independently of travel speed. Existing sentinels start at level 1 and keep upgrades when recalled or reloaded.
+
+- Harvesting, sowing and chopping now take 0.8, 0.6, 0.4 or 0.3 seconds per action at levels 1–4. Harvesting and replanting are separate actions.
+- Level 2 costs 8 Iron or Lead Bars. Levels 3 and 4 cost 8 and 16 Gold or Platinum Bars respectively. Favorited bars are safe.
+- Both sentinels look for new jobs while working. Woodland Sentinels prioritize queued trees over distant drops and still collect nearby loot in flight.
+- The Work tab shows harvests or trees felled, plantings and idle time over the last 60 seconds. Open it to check why work stopped or enable optional diagnostic logs. Recall or reload resets the counters and turns logging off.
+
+In isolated tests with level 1 movement and a 3-second scan interval, upgrading from v0.4.2 to Work level 4 cut the time to harvest and replant 20 Dayblooms from 55.6 to 20.3 seconds. Felling five trees took 13.7 seconds instead of 18.2. These are six-run medians on open ground. Tree timing excludes cleanup and replanting.
+
+In multiplayer, update the server and all clients to v0.5.0 together.
+
 ## 0.4.2 · 2026-12-31 {#v0-4-2}
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.2)

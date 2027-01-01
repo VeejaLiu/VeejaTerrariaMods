@@ -452,6 +452,21 @@ UI: {
 	Storage: Gerenciar
 	TabArea: Área de trabalho
 	TabWarehouse: Depósito
+	TabWork: "Trabalho"
+	WorkLevel: "Trabalho nv. {0} · {1}s"
+	WorkHerbs: "60s · Colheitas {0} · Plantios {1} · Espera {2}s"
+	WorkWood: "60s · Cortadas {0} · Plantadas {1} · Espera {2}s"
+	WorkScan: "Aguardando a primeira busca"
+	WorkBusy: "Trabalhando"
+	WorkIdle: "Sem tarefas"
+	WorkSupplies: "Confira sementes ou bolotas"
+	WorkSpace: "Espaço insuficiente"
+	WorkBlocked: "Alvo inacessível"
+	WorkPaused: "Automação desligada"
+	WorkRepair: "Em reparo"
+	WorkHint: "O menu pausa o trabalho e mostra o estado anterior."
+	WorkLogOn: "Registro ativo · Clique para parar"
+	WorkLogOff: "Registro inativo · Clique para iniciar"
 	TabService: Melhorias
 	TabPower: Poder de pesca
 	TabTackle: Apetrechos
@@ -632,7 +647,7 @@ Configs: {
 
 		ScanIntervalSeconds: {
 			Label: Intervalo de varredura (segundos)
-			Tooltip: Com que frequência os robôs ociosos inspecionam suas áreas atribuídas em busca de novos trabalhos.
+			Tooltip: "Os robôs de jardim e floresta buscam tarefas mesmo durante o trabalho."
 		}
 
 		GardenWorkRadius: {

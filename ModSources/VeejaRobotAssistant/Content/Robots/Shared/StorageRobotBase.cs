@@ -58,7 +58,7 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
     protected readonly List<TJob> jobs = new();
     protected Point16 workCenter;
     protected TJob? currentJob;
-    private int scanTimer;
+    protected int scanTimer;
     protected int idleBehaviorTimer = IdleWalkMinimum;
     protected float idleTargetX;
     private readonly GroundNavigator navigation = new();
@@ -132,7 +132,16 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
     protected virtual bool IsWoodlandArt => false;
     protected virtual Vector2 SpriteAnchor => new(29, 30);
     private protected RobotWorkAnimation WorkAnimation => (RobotWorkAnimation)(int)NPC.ai[0];
-    protected int WorkAnimationTick => (int)NPC.ai[1];
+    // 动画仍使用原始时间轴。Map elapsed simulation ticks onto the authored poses.
+    protected int WorkAnimationTick
+    {
+        get
+        {
+            int duration = WorkMeter.Duration(Work.Level);
+            int elapsed = Math.Max(0, (int)NPC.ai[1]);
+            return elapsed >= duration - 1 ? RobotAnimation.WorkDuration - 1 : elapsed * RobotAnimation.WorkDuration / duration;
+        }
+    }
 
 
     public override void SetStaticDefaults()
@@ -150,7 +159,11 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
         return true;
     }
 
-    protected int AdvanceWorkAnimation() => (int)++NPC.ai[1];
+    protected int AdvanceWorkAnimation()
+    {
+        NPC.ai[1]++;
+        return WorkAnimationTick;
+    }
 
     protected void ResetWorkAnimation()
     {
@@ -164,7 +177,7 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
     {
         bool paused = !enabled || Recovering || interactionWasOpen || NPC.ai[2] != 0;
         if (Main.netMode == NetmodeID.MultiplayerClient && !paused && WorkAnimation != RobotWorkAnimation.None)
-            NPC.ai[1] = Math.Min(NPC.ai[1] + 1, RobotAnimation.WorkDuration - 1);
+            NPC.ai[1] = Math.Min(NPC.ai[1] + 1, WorkMeter.Duration(Work.Level) - 1);
         bool moving = Math.Abs(NPC.velocity.X) > 0.1f || Flies && Math.Abs(NPC.velocity.Y) > 0.1f;
         if (moving != wasMoving)
             loopAnimationTick = 0;

@@ -57,6 +57,8 @@ Palm Wood controls all four palm variants. In the order listed above, the sands 
 
 ![Woodland Sentinel logging and replanting diagram (animated illustration)](/woodland.gif)
 
+[Work speed, statistics and diagnostics](./garden.md#work) are available under **Manage → Work**.
+
 ## Upgrades {#upgrades}
 
 Open **Manage → Upgrades** to upgrade speed and storage separately. Maxing both tracks costs **16** Iron/Lead Bars and **16** Gold/Platinum Bars in total.

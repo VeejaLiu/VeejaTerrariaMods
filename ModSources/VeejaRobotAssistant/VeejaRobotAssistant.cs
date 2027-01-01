@@ -25,7 +25,9 @@ public sealed class VeejaRobotAssistant : Mod
 		Console,
 		UpgradeCargo,
 		CombatBanners,
-		Ui
+		Ui,
+		UpgradeWork,
+		WorkLogging
 	}
 
 	// Recall/rename are dialogue interactions; anything beyond normal NPC chat range is rejected.
@@ -78,6 +80,11 @@ public sealed class VeejaRobotAssistant : Mod
 		string deploymentId = string.Empty;
 		switch (type)
 		{
+			case PacketType.UpgradeWork:
+			case PacketType.WorkLogging:
+				deploymentId = reader.ReadString();
+				value = reader.ReadByte();
+				break;
 			case PacketType.MoveWorkArea:
 			case PacketType.AdjustWorkAreaSize:
 				x = reader.ReadInt32();
@@ -108,6 +115,12 @@ public sealed class VeejaRobotAssistant : Mod
 		if (!RobotUi.ManagesWorker(sender, npcIndex)) return;
 		switch (type)
 		{
+			case PacketType.UpgradeWork when worker.DeploymentId == deploymentId:
+				worker.UpgradeWork(sender, value);
+				break;
+			case PacketType.WorkLogging when worker.DeploymentId == deploymentId && value <= 1:
+				worker.SetWorkLogging(value == 1);
+				break;
 			case PacketType.UpgradeCargo: worker.UpgradeCargo(sender, value); break;
 			case PacketType.UpgradeMovement: worker.UpgradeMovement(sender, value); break;
 			case PacketType.SetPlantingStrategy when value <= 1 && worker is GardenSentinelRobot gardener:

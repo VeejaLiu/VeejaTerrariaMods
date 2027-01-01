@@ -50,6 +50,7 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
         return preview;
     }
     private (Point16 Center, int Radius, int Height) mappedArea;
+    protected override bool UsesWorkCycle => true;
     protected override bool Flies => true;
     public override bool? CanFallThroughPlatforms() => true;
 
@@ -195,7 +196,12 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
             // Include the herb above a pot on the top boundary, even outside the scan rectangle.
             if (IsPlanterBase(tile))
             {
-                if (!Accessible(PlantTarget(point))) continue;
+                if (!Accessible(PlantTarget(point)))
+                {
+                    waitReason = WorkState.Blocked;
+                    continue;
+                }
+                if (IsEmptyPlanter(point) && !CanPlant(point)) waitReason = WorkState.Supplies;
                 if (point.Y == workCenter.Y - WorkHeight)
                 {
                     Point16 above = new(point.X, point.Y - 1);
@@ -340,7 +346,9 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
 
     private int SeedCount() => inventory.Where(item => !item.IsAir && Herbs.Any(herb => herb.SeedType == item.type)).Sum(item => item.stack);
 
-    private bool HasQueuedJob(JobType type, Point16 position) => jobs.Any(job => job.Type == type && job.Position.Equals(position));
+    private bool HasQueuedJob(JobType type, Point16 position) =>
+        (currentJob is FarmJob active && active.Type == type && active.Position.Equals(position)) ||
+        jobs.Any(job => job.Type == type && job.Position.Equals(position));
 
     private bool HasQueuedPickup(int itemIndex) => (currentJob is FarmJob active && active.Type == JobType.Pickup && active.ItemIndex == itemIndex)
         || jobs.Any(job => job.Type == JobType.Pickup && job.ItemIndex == itemIndex);
@@ -421,6 +429,12 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
         {
             // Revalidate and mutate once at the tool pose, then let the recovery frames finish.
             workApplied = true;
+            if (Work.Logging)
+            {
+                var cell = job.Position;
+                var before = Framing.GetTileSafely(cell.X, job.Type == JobType.Harvest ? cell.Y : cell.Y - 1);
+                Mod.Logger.Info($"[Work {Name} #{NPC.whoAmI}] tick={Main.GameUpdateCount} job={DescribeJob(job)} before={(before.HasTile ? before.TileType : -1)} frame={before.TileFrameX} seeds={SeedCount()}");
+            }
             workCompleted = job.Type switch
             {
                 JobType.Harvest => TryHarvest(job.Position),
@@ -428,6 +442,8 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
                 JobType.Plant => TryPlant(job.Position),
                 _ => false
             };
+            if (workCompleted && job.Type is JobType.Harvest or JobType.Plant)
+                Work.Record(job.Type == JobType.Plant);
             NPC.netUpdate = true;
         }
         if (tick >= RobotAnimation.WorkDuration - 1)

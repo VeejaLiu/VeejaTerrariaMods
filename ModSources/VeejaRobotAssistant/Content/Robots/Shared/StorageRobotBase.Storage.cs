@@ -87,6 +87,7 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
     {
         tag["deploymentId"] = DeploymentId;
         tag["movementLevel"] = MovementLevel;
+        tag["workLevel"] = Work.Level;
         tag["robotLife"] = NPC.life;
         tag["repairDelay"] = repairDelay;
         tag["rebuildTicks"] = RebuildTicks;
@@ -111,6 +112,7 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         previousLife = NPC.life;
         repairDelay = tag.GetInt("repairDelay");
         MovementLevel = RobotMovement.Clamp(tag.GetInt("movementLevel"));
+        Work.Level = WorkMeter.Clamp(tag.GetInt("workLevel"));
         RestoreRebuild(tag.GetInt("rebuildTicks"));
         workCenter = tag.Get<Point16>(CenterTagKey);
         workAreaRadius = tag.ContainsKey("workAreaRadius") ? tag.GetInt("workAreaRadius") : Math.Clamp(DefaultWorkRadius, MinimumWorkAreaRadius, MaximumWorkAreaRadius);
@@ -130,6 +132,7 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
     {
         writer.Write(DeploymentId);
         writer.Write((byte)MovementLevel);
+        if (UsesWorkCycle) Work.Write(writer);
         writer.Write((byte)inventory.Length);
         writer.Write((ushort)RebuildTicks);
         writer.Write(workCenter.X);
@@ -156,6 +159,7 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
     {
         DeploymentId = reader.ReadString();
         MovementLevel = RobotMovement.Clamp(reader.ReadByte());
+        if (UsesWorkCycle) Work.Read(reader);
         inventory = RobotCargo.Resize(inventory, RobotCargo.ReadSize(reader));
         RestoreRebuild(reader.ReadUInt16());
         workCenter = new Point16(reader.ReadInt16(), reader.ReadInt16());

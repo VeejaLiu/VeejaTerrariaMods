@@ -425,6 +425,21 @@ UI: {
 	Storage: "管理"
 	TabArea: "作業範囲"
 	TabWarehouse: "倉庫"
+	TabWork: "効率"
+	WorkLevel: "効率 Lv.{0} · {1}秒"
+	WorkHerbs: "直近60秒 · 収穫 {0} · 種まき {1} · 待機 {2}秒"
+	WorkWood: "直近60秒 · 伐採 {0} · 植林 {1} · 待機 {2}秒"
+	WorkScan: "初回スキャン待ち"
+	WorkBusy: "作業中"
+	WorkIdle: "対象なし"
+	WorkSupplies: "種やドングリを確認"
+	WorkSpace: "倉庫の空き不足"
+	WorkBlocked: "到達不可"
+	WorkPaused: "自動作業停止中"
+	WorkRepair: "修理中"
+	WorkHint: "管理中は作業を一時停止し、直前の状態を表示します。"
+	WorkLogOn: "診断ログ有効 · クリックで停止"
+	WorkLogOff: "診断ログ無効 · クリックで記録"
 	TabService: "強化"
 	TabPower: "釣りパワー"
 	TabTackle: "釣り道具"
@@ -597,7 +612,7 @@ Configs: {
 		DisplayName: "ロボット設定"
 		ScanIntervalSeconds: {
 			Label: "スキャン間隔(秒)"
-			Tooltip: "アイドルロボットは、新しい作業のために割り当てられた領域を検査する方法。"
+			Tooltip: "花壇と森林のロボットは作業中もこの間隔で新しい仕事を探します。"
 		}
 
 		GardenWorkRadius: {

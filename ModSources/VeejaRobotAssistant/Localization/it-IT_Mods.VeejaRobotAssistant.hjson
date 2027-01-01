@@ -452,6 +452,21 @@ UI: {
 	Storage: Maneggio
 	TabArea: Area di lavoro
 	TabWarehouse: Magazzino
+	TabWork: "Lavoro"
+	WorkLevel: "Lavoro liv. {0} · {1}s"
+	WorkHerbs: "60s · Raccolti {0} · Semine {1} · Attesa {2}s"
+	WorkWood: "60s · Abbattuti {0} · Piantati {1} · Attesa {2}s"
+	WorkScan: "In attesa della scansione"
+	WorkBusy: "Al lavoro"
+	WorkIdle: "Nessun lavoro"
+	WorkSupplies: "Controlla semi o ghiande"
+	WorkSpace: "Spazio insufficiente"
+	WorkBlocked: "Meta irraggiungibile"
+	WorkPaused: "Automazione disattivata"
+	WorkRepair: "Riparazione"
+	WorkHint: "Il menu sospende il lavoro e mostra lo stato precedente."
+	WorkLogOn: "Registro attivo · Clic per fermare"
+	WorkLogOff: "Registro inattivo · Clic per avviare"
 	TabService: Potenziamenti
 	TabPower: Potenza di pesca
 	TabTackle: Attrezzatura da pesca
@@ -632,7 +647,7 @@ Configs: {
 
 		ScanIntervalSeconds: {
 			Label: Intervallo di scansione (secondi)
-			Tooltip: La frequenza con cui i robot inattivi ispezionano le aree assegnate per nuovi lavori.
+			Tooltip: "I robot di giardino e foresta cercano incarichi anche durante il lavoro."
 		}
 
 		GardenWorkRadius: {

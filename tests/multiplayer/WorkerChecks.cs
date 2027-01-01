@@ -19,9 +19,11 @@ internal static partial class RobotUi
         var mod = ModContent.GetInstance<VeejaRobotAssistant>();
         var registry = ModContent.GetInstance<RobotRegistry>();
         var old = Main.player[0];
+        var oldSecond = Main.player[1];
         var first = new Player { active = true, whoAmI = 0, Center = new Vector2(11000, 7600) };
         var second = new Player { active = true, whoAmI = 1, Center = first.Center };
         Main.player[0] = first;
+        Main.player[1] = second;
         int folded = ModContent.ItemType<WoodlandSentinelRemote>();
         WoodlandSentinelRobot[] Workers() => Main.npc.Where(n => n.active).Select(n => n.ModNPC)
             .OfType<WoodlandSentinelRobot>().ToArray();
@@ -68,6 +70,39 @@ internal static partial class RobotUi
             void Disable(BinaryWriter w) { w.Write((byte)WoodKind.Palm); w.Write(false); }
             SendUi(first, UiAction.OpenNpc, Open);
             SendUi(second, UiAction.OpenNpc, Open);
+            void WorkRequest(Player player, VeejaRobotAssistant.PacketType type, byte value, string? id = null)
+            {
+                using var data = new MemoryStream();
+                using var writer = new BinaryWriter(data);
+                writer.Write((byte)type);
+                writer.Write(robot.NPC.whoAmI);
+                writer.Write(id ?? robot.DeploymentId);
+                writer.Write(value);
+                data.Position = 0;
+                mod.HandlePacket(new BinaryReader(data), player.whoAmI);
+                Check(data.Position == data.Length, "consumed work request");
+            }
+            const VeejaRobotAssistant.PacketType upgrade = VeejaRobotAssistant.PacketType.UpgradeWork;
+            const VeejaRobotAssistant.PacketType logging = VeejaRobotAssistant.PacketType.WorkLogging;
+            first.inventory[8] = new Item(ItemID.IronBar, 8);
+            second.inventory[8] = new Item(ItemID.LeadBar, 8);
+            WorkRequest(first, upgrade, 1, "old");
+            Check(robot.Work.Level == 1 && !robot.Work.Logging, "ignore stale upgrade");
+            WorkRequest(first, upgrade, 1);
+            WorkRequest(second, upgrade, 1);
+            Check(robot.Work.Level == 2 && first.inventory[8].IsAir && second.inventory[8].stack == 8, "pay once");
+            first.inventory[8] = new Item(ItemID.GoldBar, 23);
+            WorkRequest(first, upgrade, 2);
+            WorkRequest(first, upgrade, 3);
+            Check(robot.Work.Level == 3 && first.inventory[8].stack == 15, "short payment");
+            first.inventory[9] = new Item(ItemID.PlatinumBar);
+            WorkRequest(first, upgrade, 3);
+            WorkRequest(first, upgrade, 4);
+            Check(robot.Work.Level == 4 && first.inventory[8].IsAir && first.inventory[9].IsAir, "work cap");
+            WorkRequest(first, logging, 1);
+            robot.Work.Advance(WorkState.Idle);
+            robot.Work.Advance(WorkState.Busy);
+            robot.Work.Record(false);
             void Move(int dx)
             {
                 using var data = new MemoryStream();
@@ -98,12 +133,18 @@ internal static partial class RobotUi
             state.Position = 0;
             var replica = (WoodlandSentinelRobot)mirror.ModNPC;
             replica.ReceiveExtraAI(new BinaryReader(state));
+            Check(replica.Work.Level == 4 && replica.Work.IdleTicks == 1 && replica.Work.Harvests == 1 &&
+                replica.Work.Logging, "work stats sync");
             Check(replica.DeploymentId == robot.DeploymentId && replica.TreeMask == 247 && state.Position == state.Length, "synced tree mask");
             SendUi(first, UiAction.Click, Take);
             SendUi(second, UiAction.Click, Take);
             Check(sessions[0]!.Held.stack == 11 && sessions[1]!.Held.IsAir, "one worker withdrawal");
             CheckWorkerClient(robot, mirror, sessions[0]!.Previous!, sessions[1]!.Previous!);
             SendUi(first, UiAction.Close);
+            WorkRequest(first, logging, 0);
+            Check(robot.Work.Logging, "closed window cannot change diagnostics");
+            WorkRequest(second, logging, 0);
+            Check(!robot.Work.Logging, "stop diagnostics");
             Move(1);
             Check(robot.WorkCenter.X == start, "closed viewer cannot use another player's session");
             Check(IsOpen(robot.NPC.whoAmI) && first.inventory[0].stack == 11, "second viewer still open");
@@ -131,7 +172,7 @@ internal static partial class RobotUi
             registry.PostUpdateNPCs();
             registry.PostUpdateNPCs();
             robot = Workers().Single();
-            Check(robot.TreeMask == 247 && robot.InventoryItems[0].IsAir &&
+            Check(robot.Work.Level == 4 && robot.TreeMask == 247 && robot.InventoryItems[0].IsAir &&
                 robot.InventoryItems[1].stack == 8 && robot.CustomName == "Pine", "registry reload");
             void Recall(string deployment)
             {
@@ -161,7 +202,7 @@ internal static partial class RobotUi
             first.position.X += 500;
             Deploy(0);
             robot = Workers().Single();
-            Check(robot.TreeMask == 247 && robot.CustomName == "Pine" && robot.InventoryItems[1].stack == 8 &&
+            Check(robot.Work.Level == 4 && robot.TreeMask == 247 && robot.CustomName == "Pine" && robot.InventoryItems[1].stack == 8 &&
                 robot.WorkCenter.X == first.Center.ToTileCoordinates().X, "packed network round trip and redeploy");
             SendUi(second, UiAction.OpenNpc, Open);
             Check(!IsOpen(robot.NPC.whoAmI), "old location out of range");
@@ -182,6 +223,7 @@ internal static partial class RobotUi
             foreach (var robot in Workers()) robot.NPC.active = false;
             registry.ClearWorld();
             Main.player[0] = old;
+            Main.player[1] = oldSecond;
         }
     }
 

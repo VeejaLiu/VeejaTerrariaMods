@@ -22,6 +22,7 @@ public sealed partial class WoodlandSentinelRobot : StorageRobotBase<WoodlandSen
     private ulong mapExpiry;
     // Allow a full crossing plus a climb and descent before the normal work timeout.
     protected override int JobTimeoutTicks => 1200 + (int)(32f * (WorkRadius + WorkHeight) / TravelSpeed);
+    protected override bool UsesWorkCycle => true;
     protected override bool Flies => true;
     public override bool? CanFallThroughPlatforms() => true;
 
@@ -131,12 +132,15 @@ public sealed partial class WoodlandSentinelRobot : StorageRobotBase<WoodlandSen
                 Log($"Queued pickup #{i}: {item.stack}x {Lang.GetItemNameValue(item.type)} at {item.Center.ToTileCoordinates().X},{item.Center.ToTileCoordinates().Y}.");
         }
 
+        if (blockedTrees > 0 && waitReason == WorkState.Idle) waitReason = WorkState.Blocked;
+        else if (waitReason == WorkState.Idle && !HasAcorn() && trees == 0 && ForestTiles().Any(CanQueueSaplingAt)) waitReason = WorkState.Supplies;
         int plantingSites = 0, blockedSites = 0;
         if (HasAcorn())
         {
             // Do not queue thousands of bare tiles when the robot only owns a handful of acorns.
             // A later idle scan fills the next batch after pickups or new seed stock arrive.
             int plantingBudget = CountItem(ItemID.Acorn) - jobs.Count(job => job.Type == JobType.PlantAcorn);
+            if (currentJob is { Type: JobType.PlantAcorn }) plantingBudget--;
             foreach (Point16 point in ForestTiles())
             {
                 if (plantingBudget <= 0)
@@ -145,6 +149,7 @@ public sealed partial class WoodlandSentinelRobot : StorageRobotBase<WoodlandSen
                     continue;
                 if (!Accessible(WorkTarget(point)))
                 {
+                    if (waitReason == WorkState.Idle) waitReason = WorkState.Blocked;
                     if (++blockedSites == 1) LogBlocked($"plant-blocked soil={point.X},{point.Y}", WorkTarget(point));
                     continue;
                 }
@@ -180,7 +185,8 @@ public sealed partial class WoodlandSentinelRobot : StorageRobotBase<WoodlandSen
             yield return new Point16(x, y);
     }
 
-    protected override int JobPriority(Job job) => job.IsPickup ? 1 : 0;
+    // 先完成伐木，近处掉落物仍会自动吸取。Avoid chasing airborne drops ahead of standing trees.
+    protected override int JobPriority(Job job) => job.Type == JobType.ChopTree ? 2 : job.IsPickup ? 1 : 0;
 
     protected override void LogJobSelected(Job job)
     {
@@ -232,6 +238,7 @@ public sealed partial class WoodlandSentinelRobot : StorageRobotBase<WoodlandSen
         }
 
         bool completed = job.Type == JobType.PlantAcorn && PlantAcorn(job.Position);
+        if (completed) Work.Record(true);
         FinishJob(job, completed);
     }
 
@@ -251,14 +258,21 @@ public sealed partial class WoodlandSentinelRobot : StorageRobotBase<WoodlandSen
         }
 
         NPC.velocity.X = 0f;
+        int previous = WorkAnimationTick;
         int tick = AdvanceWorkAnimation();
         // Let clients correct their presentation clock at each authored impact.
-        if (RobotAnimation.IsChopImpact(tick))
-            NPC.netUpdate = true;
+        for (int cue = previous + 1; cue <= tick; cue++)
+            if (RobotAnimation.IsChopImpact(cue)) NPC.netUpdate = true;
         if (tick < RobotAnimation.WorkDuration - 1)
             return;
 
         bool completed = ChopTree(job.Position);
+        if (completed)
+        {
+            Work.Record(false);
+            // 等掉落物离开树冠后补扫。Leave a short settling window before pickup.
+            scanTimer = Math.Max(scanTimer, JobScanFrames - 30);
+        }
         FinishJob(job, completed);
     }
 
@@ -285,8 +299,6 @@ public sealed partial class WoodlandSentinelRobot : StorageRobotBase<WoodlandSen
         bool felled = !Framing.GetTileSafely(root.X, root.Y - 1).HasTile;
         if (felled)
         {
-            // Tree drops launch upward before falling. Do not make a walking robot chase them
-            // in midair; the next normal five-second scan collects them once they settle.
             Log($"Tree fell at {root.X},{root.Y}; waiting for its drops to settle before pickup.");
         }
         return felled;

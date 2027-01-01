@@ -1,3 +1,4 @@
+using VeejaRobotAssistant.Content.Robots.Shared;
 using System.Linq;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -37,7 +38,9 @@ public sealed partial class GardenSentinelRobot
             if (slot.type == herb.ProductType) product -= slot.maxStack - slot.stack;
             else seeds -= slot.maxStack - slot.stack;
         }
-        return empty >= (product > 0 ? 1 : 0) + (seeds > 0 ? 1 : 0);
+        if (empty >= (product > 0 ? 1 : 0) + (seeds > 0 ? 1 : 0)) return true;
+        waitReason = WorkState.Space;
+        return false;
     }
 
     private bool TryHarvest(Point16 point)

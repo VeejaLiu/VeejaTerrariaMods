@@ -30,6 +30,7 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         if (Flies && Main.netMode != NetmodeID.MultiplayerClient)
             NPC.velocity = Vector2.Zero;
         UpdateRepairs();
+        MeasureWork();
         RunAutomationAI();
         // Clients extrapolate flight from the last server velocity. A waypoint or
         // greeting can stop the robot without changing its job or pause state.
@@ -114,17 +115,17 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         }
     }
 
-    // Scan only when idle, then prefer the nearest job within each priority. World changes
-    // invalidate a job instead of retrying forever.
+    // 忙时也补充队列，不打断当前动作。Keep fishing on its original idle-only timer.
     private void RunServerAI()
     {
         // Nearby drops behave like vanilla player pickups: items visibly fly toward the robot
         // and are only transferred after reaching it. Distant drops still become walk-to jobs.
         AttractNearbyItems();
 
-        if (currentJob is null && jobs.Count == 0 && ++scanTimer >= JobScanFrames)
+        if ((UsesWorkCycle || (currentJob is null && jobs.Count == 0)) && ++scanTimer >= JobScanFrames)
         {
             scanTimer = 0;
+            waitReason = WorkState.Idle;
             DiscoverJobs();
         }
 
@@ -253,6 +254,8 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         // Either result consumes the job, preventing duplicate execution and an infinite retry loop.
         ResetWorkAnimation();
         OnJobFinishing(job);
+        if (Work.Logging)
+            Mod.Logger.Info($"[Work {Name} #{NPC.whoAmI}] tick={Main.GameUpdateCount} job={DescribeJob(job)} completed={completed} ticks={activeJobTimer} queue={jobs.Count} {GetInventoryStatusText()}");
         Log(JobFinishedMessage(job, completed));
         DebugChat(Text($"{LogKeyPrefix}.{(completed ? "Completed" : "Discarded")}", DescribeJob(job)));
         currentJob = null;

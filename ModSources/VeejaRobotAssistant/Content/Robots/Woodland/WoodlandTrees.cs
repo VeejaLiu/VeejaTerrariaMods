@@ -1,3 +1,4 @@
+using VeejaRobotAssistant.Content.Robots.Shared;
 using System;
 using System.IO;
 using Terraria;
@@ -126,7 +127,9 @@ public sealed partial class WoodlandSentinelRobot
 
         // A partially filled stack of unrelated items cannot hold the wood.
         int wood = WoodlandTrees.Drop(soil.TileType);
-        return Array.Exists(inventory, slot => slot.IsAir || (slot.type == wood && slot.stack < slot.maxStack));
+        if (Array.Exists(inventory, slot => slot.IsAir || (slot.type == wood && slot.stack < slot.maxStack))) return true;
+        waitReason = WorkState.Space;
+        return false;
     }
 
     private static int GetTrunkHeight(int x, int soilY, ushort trunk)

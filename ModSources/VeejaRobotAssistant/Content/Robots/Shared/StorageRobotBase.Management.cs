@@ -120,11 +120,12 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
             (short)Math.Clamp(workCenter.Y, minY, maxY));
     }
 
-    public void RestoreFromPackedItem(string name, Item[] packedInventory, bool packedEnabled = true, Item[]? packedOverflow = null, int rebuildTicks = 0, int movementLevel = 1)
+    public void RestoreFromPackedItem(string name, Item[] packedInventory, bool packedEnabled = true, Item[]? packedOverflow = null, int rebuildTicks = 0, int movementLevel = 1, int workLevel = 1)
     {
         customName = name;
         enabled = packedEnabled;
         MovementLevel = RobotMovement.Clamp(movementLevel);
+        Work.Level = WorkMeter.Clamp(workLevel);
         RestoreRebuild(rebuildTicks);
         inventory = packedInventory.Select(item => item.Clone()).ToArray();
         if (Rebuilding) RepairLog("rebuild-redeployed");

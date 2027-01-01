@@ -49,6 +49,14 @@ Use the planting button to switch strategies:
 - Switching strategies or recalling clears existing pot reservations.
 - The folded item remembers your selected strategy.
 
+## Work efficiency {#work}
+
+Open **Manage → Work** on a Garden or Woodland Sentinel. Harvesting, sowing or chopping takes **0.8, 0.6, 0.4 or 0.3 seconds** at levels 1–4. Harvesting and replanting are separate actions. Level 2 costs 8 Iron or Lead Bars. Levels 3 and 4 cost 8 and 16 Gold or Platinum Bars respectively. Only unfavorited inventory bars count. Existing sentinels start at level 1 and retain upgrades through recall and reload.
+
+Both sentinels scan while working. After felling a tree the sentinel scans again within half a second. It prioritizes queued trees over distant drops and still attracts nearby loot in flight.
+
+The panel shows successful harvests or trees felled, plantings and idle seconds over the last 60 seconds, plus the last state before opening the window. Management, disabled automation and repairs do not count as idle. Optional diagnostics log job results and a summary every 10 seconds. Search for `[Work ` in single-player `client.log` or multiplayer `server.log`. Recall and reload reset the counters and turn logging off.
+
 ## Upgrades {#upgrades}
 
 Open **Manage → Upgrades** to upgrade speed and storage separately. Maxing both tracks costs **16** Iron/Lead Bars and **16** Gold/Platinum Bars in total.

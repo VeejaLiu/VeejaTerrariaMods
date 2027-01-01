@@ -425,6 +425,21 @@ UI: {
 	Storage: "管理"
 	TabArea: "工作區"
 	TabWarehouse: "倉庫"
+	TabWork: "效率"
+	WorkLevel: "效率 {0} 級 · {1} 秒"
+	WorkHerbs: "近 60 秒 · 收割 {0} 株 · 種植 {1} 株 · 閒置 {2} 秒"
+	WorkWood: "近 60 秒 · 伐木 {0} 棵 · 栽樹 {1} 棵 · 閒置 {2} 秒"
+	WorkScan: "等待首次掃描"
+	WorkBusy: "正在執行任務"
+	WorkIdle: "暫無可執行任務"
+	WorkSupplies: "請檢查種子或橡實庫存"
+	WorkSpace: "倉庫空間不足"
+	WorkBlocked: "無法到達目標"
+	WorkPaused: "自動工作已關閉"
+	WorkRepair: "維修中"
+	WorkHint: "開啟管理視窗時暫停工作，顯示開啟前的狀態。"
+	WorkLogOn: "診斷記錄已開啟 · 點擊停止"
+	WorkLogOff: "診斷記錄已關閉 · 點擊記錄任務"
 	TabService: "升級與維護"
 	TabPower: "漁力明細"
 	TabTackle: "釣魚裝備"
@@ -597,7 +612,7 @@ Configs: {
 		DisplayName: "機器人設定"
 		ScanIntervalSeconds: {
 			Label: "巡視間隔（秒）"
-			Tooltip: "閒置機器人檢查工作範圍內新任務的固定時間間隔。"
+			Tooltip: "花圃和林地巡衛按此間隔搜尋新任務，工作時也會搜尋。"
 		}
 
 		GardenWorkRadius: {

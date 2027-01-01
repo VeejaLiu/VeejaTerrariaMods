@@ -452,6 +452,21 @@ UI: {
 	Storage: Manage
 	TabArea: Work area
 	TabWarehouse: Warehouse
+	TabWork: "Work"
+	WorkLevel: "Work Lv. {0} · {1}s"
+	WorkHerbs: "60s · Harvested {0} · Planted {1} · Idle {2}s"
+	WorkWood: "60s · Felled {0} · Planted {1} · Idle {2}s"
+	WorkScan: "Waiting for first scan"
+	WorkBusy: "Jobs in progress"
+	WorkIdle: "No eligible work found"
+	WorkSupplies: "Check seeds or acorns"
+	WorkSpace: "Not enough storage space"
+	WorkBlocked: "Target out of reach"
+	WorkPaused: "Automation off"
+	WorkRepair: "Repairing"
+	WorkHint: "Opening this window pauses work. Last state shown."
+	WorkLogOn: "Diagnostics on · Click to stop"
+	WorkLogOff: "Diagnostics off · Click to log jobs"
 	TabService: Upgrades
 	TabPower: Fishing power
 	TabTackle: Tackle
@@ -632,7 +647,7 @@ Configs: {
 
 		ScanIntervalSeconds: {
 			Label: Scan interval (seconds)
-			Tooltip: How often idle robots inspect their assigned areas for new work.
+			Tooltip: "Garden and Woodland Sentinels check for new jobs even while working."
 		}
 
 		GardenWorkRadius: {

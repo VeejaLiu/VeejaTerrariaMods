@@ -1,4 +1,5 @@
 using System;
+using VeejaRobotAssistant.Content.Robots.Shared;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -15,10 +16,29 @@ public sealed partial class GardenSentinelRobot
         {
             if (!ok) throw new Exception("garden: " + name);
         }
+        var stats = new WorkMeter();
+        stats.Advance(WorkState.Idle);
+        stats.Advance(WorkState.Busy);
+        stats.Record(true);
+        for (int i = 0; i < 3598; i++) stats.Advance(WorkState.Paused);
+        Check(stats.IdleTicks == 1 && stats.Plants == 1, "rolling window includes oldest tick");
+        stats.Advance(WorkState.Busy);
+        Check(stats.IdleTicks == 0 && stats.Plants == 1, "expire idle");
+        stats.Advance(WorkState.Busy);
+        Check(stats.Plants == 0, "expire planting");
         NPC n = Main.npc[10];
         n.SetDefaults(ModContent.NPCType<GardenSentinelRobot>());
         var r = (GardenSentinelRobot)n.ModNPC;
         r.OnSpawn(new EntitySource_Misc("test"));
+        foreach (var (level, duration) in new[] { (1, 48), (2, 36), (3, 24), (4, 18) })
+        {
+            r.Work.Level = level;
+            r.BeginWorkAnimation(RobotWorkAnimation.Harvest);
+            for (int tick = 0; tick < duration; tick++)
+                Check((r.AdvanceWorkAnimation() == RobotAnimation.WorkDuration - 1) == (tick == duration - 1), "work timing");
+            r.ResetWorkAnimation();
+        }
+        r.Work.Level = 1;
         r.workCenter = new Point16(800, 500);
         Point16 a = new(800, 500), b = new(801, 500);
         for (int i = 0; i < 10; i++)
@@ -205,6 +225,8 @@ public sealed partial class GardenSentinelRobot
         other.jobs.Clear();
         other.ExecuteJob(harvest);
         Require(other.currentJob.HasValue, "second swing started");
+        other.DiscoverJobs();
+        Require(other.jobs.Count == 0, "busy rescan cannot duplicate active job");
         Complete(harvest);
         other.NPC.netUpdate = false;
         other.ExecuteJob(harvest);

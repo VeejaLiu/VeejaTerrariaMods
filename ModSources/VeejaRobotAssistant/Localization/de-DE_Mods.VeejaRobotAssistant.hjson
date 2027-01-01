@@ -446,6 +446,21 @@ UI: {
 	Storage: Verwalten
 	TabArea: Arbeitsbereich
 	TabWarehouse: Lager
+	TabWork: "Arbeit"
+	WorkLevel: "Arbeit St. {0} · {1}s"
+	WorkHerbs: "60s · Ernte {0} · Saat {1} · Leerlauf {2}s"
+	WorkWood: "60s · Gefällt {0} · Gepflanzt {1} · Leerlauf {2}s"
+	WorkScan: "Warte auf ersten Scan"
+	WorkBusy: "In Arbeit"
+	WorkIdle: "Keine Aufgaben"
+	WorkSupplies: "Samen oder Eicheln prüfen"
+	WorkSpace: "Lagerplatz fehlt"
+	WorkBlocked: "Ziel unerreichbar"
+	WorkPaused: "Automatik aus"
+	WorkRepair: "Reparatur"
+	WorkHint: "Fenster pausiert Arbeit. Letzter Status angezeigt."
+	WorkLogOn: "Diagnose aktiv · Zum Stoppen klicken"
+	WorkLogOff: "Diagnose aus · Zum Starten klicken"
 	TabService: Verbesserungen
 	TabPower: Angelkraft
 	TabTackle: Angelzeug
@@ -626,7 +641,7 @@ Configs: {
 
 		ScanIntervalSeconds: {
 			Label: Scanintervall (Sekunden)
-			Tooltip: Wie oft untätige Roboter ihren Bereich prüfen.
+			Tooltip: "Garten- und Waldroboter suchen auch während der Arbeit nach neuen Aufgaben."
 		}
 
 		GardenWorkRadius: {

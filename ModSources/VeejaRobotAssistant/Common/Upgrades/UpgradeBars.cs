@@ -32,15 +32,23 @@ internal static class UpgradeBars
     }
 
     internal static bool TrySpend(Player player, int level) =>
-        TrySpend(level, player.inventory.Take(50), slot =>
+        TrySpend(player, level, Cost(level));
+
+    internal static bool TrySpend(int level, IEnumerable<Item> source, System.Action<int>? sync = null, bool fleet = false)
+    {
+        return Spend(level, source, Cost(level, fleet), sync);
+    }
+
+    internal static bool TrySpend(Player player, int material, int cost) =>
+        Spend(material, player.inventory.Take(50), cost, slot =>
         {
             if (Main.netMode == NetmodeID.Server) Network.SyncSlot(player, slot);
         });
 
-    internal static bool TrySpend(int level, IEnumerable<Item> source, System.Action<int>? sync = null, bool fleet = false)
+    private static bool Spend(int level, IEnumerable<Item> source, int cost, System.Action<int>? sync)
     {
-        if (level is < 1 or >= MaxLevel || Main.netMode == NetmodeID.MultiplayerClient) return false;
-        int remaining = Cost(level, fleet);
+        if (cost <= 0 || level is < 1 or >= MaxLevel || Main.netMode == NetmodeID.MultiplayerClient) return false;
+        int remaining = cost;
         var selected = new List<(Item Item, int Slot)>();
         int slot = -1;
         foreach (Item item in source)
@@ -53,7 +61,7 @@ internal static class UpgradeBars
         }
         if (remaining > 0) return false;
 
-        remaining = Cost(level, fleet);
+        remaining = cost;
         foreach (var stack in selected)
         {
             remaining = Spend(stack.Item, remaining);

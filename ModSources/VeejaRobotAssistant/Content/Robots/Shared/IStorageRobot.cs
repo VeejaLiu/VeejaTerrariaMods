@@ -31,11 +31,14 @@ public interface IStorageRobot : IRobotStatus
     bool SupportsMovementUpgrade { get; }
     int CargoLevel { get; }
     bool UpgradeCargo(Player player, int expectedLevel);
+    WorkMeter Work { get; }
+    void UpgradeWork(Player player, int expected);
+    void SetWorkLogging(bool active);
     int MovementLevel { get; }
     void UpgradeMovement(Player player, int expectedLevel);
     void Repair(Player player);
     void Rename(string name);
-    void RestoreFromPackedItem(string name, Item[] packedInventory, bool packedEnabled = true, Item[]? packedOverflow = null, int rebuildTicks = 0, int movementLevel = 1);
+    void RestoreFromPackedItem(string name, Item[] packedInventory, bool packedEnabled = true, Item[]? packedOverflow = null, int rebuildTicks = 0, int movementLevel = 1, int workLevel = 1);
     void ToggleWorkArea();
     void EnableWorkAreaOverlay();
     void HideWorkArea();

@@ -1,3 +1,31 @@
+0.5.0 (Unreleased / 未发布)
+
+Faster Garden and Woodland Sentinels
+
+Open Manage → Work to upgrade action speed independently of travel speed. Existing sentinels start at level 1 and keep upgrades when recalled or reloaded.
+
+- Harvesting, sowing and chopping now take 0.8, 0.6, 0.4 or 0.3 seconds per action at levels 1–4. Harvesting and replanting are separate actions.
+- Level 2 costs 8 Iron or Lead Bars. Levels 3 and 4 cost 8 and 16 Gold or Platinum Bars respectively. Favorited bars are safe.
+- Both sentinels look for new jobs while working. Woodland Sentinels prioritize queued trees over distant drops and still collect nearby loot in flight.
+- The Work tab shows harvests or trees felled, plantings and idle time over the last 60 seconds. Open it to check why work stopped or enable optional diagnostic logs. Recall or reload resets the counters and turns logging off.
+
+In isolated tests with level 1 movement and a 3-second scan interval, upgrading from v0.4.2 to Work level 4 cut the time to harvest and replant 20 Dayblooms from 55.6 to 20.3 seconds. Felling five trees took 13.7 seconds instead of 18.2. These are six-run medians on open ground. Tree timing excludes cleanup and replanting.
+
+In multiplayer, update the server and all clients to v0.5.0 together.
+
+花圃与林地巡卫提速
+
+打开「管理 → 效率」，即可单独升级动作速度。已有巡卫从一级开始，收回和重载后保留升级等级。
+
+- 收割、播种、伐木的单次动作耗时从一级到四级分别为 0.8、0.6、0.4、0.3 秒。收割和补种各算一次动作。
+- 升二级需要 8 个铁锭或铅锭。升三级和四级分别需要 8 个和 16 个金锭或铂金锭。已收藏的锭不会被消耗。
+- 两种巡卫工作时也会发现新任务。林地巡卫优先砍完排队的树，飞行途中仍会吸取附近掉落物。
+- 效率页显示最近 60 秒的收割或伐木数量、种植数量和空闲时间。可以查看等待原因，或按需开启诊断日志。收回或重载后统计清零，日志自动关闭。
+
+在一级移速、3 秒扫描间隔下，从 v0.4.2 升至新版四级效率后，收割并补种 20 株太阳花从 55.6 秒缩短到 20.3 秒，砍倒 5 棵树从 18.2 秒缩短到 13.7 秒。数据为开阔平地隔离测试的六轮中位数，伐木计时不含后续拾取和补种。
+
+联机时请将服务器和所有客户端一起更新至 v0.5.0。
+
 0.4.2 (Released / 发布于 2026-12-31)
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · tModLoader 2026.10.3.1 · [Source 5dba713](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/5dba71355e92af816cbeb9a1825a633eac7ed447) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.4.2)
 SHA-256 `6dd8bcde4ed04f1a3c013138624ae0f96bca54815eb937cc11ce5c5935381be1`

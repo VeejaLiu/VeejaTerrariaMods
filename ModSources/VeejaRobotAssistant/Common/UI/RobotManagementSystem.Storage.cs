@@ -25,7 +25,7 @@ public sealed partial class RobotManagementSystem
 {
     private sealed class StorageState(RobotManagementSystem owner) : UIState
     {
-        private enum Page { Area, Warehouse, Service, Status, Power, Tackle, Trees }
+        private enum Page { Area, Warehouse, Service, Status, Power, Tackle, Trees, Work }
         private RobotWindow window = null!;
         private readonly UIElement content = new();
         private readonly UIElement tabs = new();
@@ -105,8 +105,8 @@ public sealed partial class RobotManagementSystem
             Page[] pages = owner.GetRobot() switch
             {
                 FishingSentinelRobot => [Page.Tackle, Page.Warehouse, Page.Power, Page.Service, Page.Status],
-                WoodlandSentinelRobot => [Page.Area, Page.Trees, Page.Warehouse, Page.Service, Page.Status],
-                _ => [Page.Area, Page.Warehouse, Page.Service, Page.Status]
+                WoodlandSentinelRobot => [Page.Area, Page.Trees, Page.Warehouse, Page.Service, Page.Work, Page.Status],
+                _ => [Page.Area, Page.Warehouse, Page.Service, Page.Work, Page.Status]
             };
             int stride = 584 / pages.Length;
             int x = 0;
@@ -144,6 +144,7 @@ public sealed partial class RobotManagementSystem
                     else ShowWarehouse(robot);
                     break;
                 case Page.Service: ShowService(robot); break;
+                case Page.Work: ShowWork(robot); break;
                 case Page.Power when robot is FishingSentinelRobot angler:
                     Section(0, 0, 576, 75);
                     Label(14, 9, 548, () => angler.PowerInfo, Color.Gold, true);
@@ -287,6 +288,42 @@ public sealed partial class RobotManagementSystem
                 FishingActions(angler, false);
             }
             else Label(10, 180, 556, () => Text("StorageHint"), Muted);
+        }
+
+        private void ShowWork(IStorageRobot robot)
+        {
+            WorkMeter work = robot.Work;
+            void Send(bool upgrade)
+            {
+                if (owner.GetRobot() != robot) return;
+                int level = work.Level;
+                if (upgrade && (level >= WorkMeter.MaxLevel ||
+                    UpgradeBars.Available(Main.LocalPlayer, WorkMeter.Material(level)) < WorkMeter.Cost(level))) return;
+                if (Main.netMode == NetmodeID.MultiplayerClient)
+                {
+                    ModPacket packet = owner.Mod.GetPacket();
+                    packet.Write((byte)(upgrade ? VeejaRobotAssistant.PacketType.UpgradeWork : VeejaRobotAssistant.PacketType.WorkLogging));
+                    packet.Write(owner.robotIndex);
+                    packet.Write(robot.DeploymentId);
+                    packet.Write((byte)(upgrade ? level : work.Logging ? 0 : 1));
+                    packet.Send();
+                }
+                else if (upgrade) robot.UpgradeWork(Main.LocalPlayer, level);
+                else robot.SetWorkLogging(!work.Logging);
+            }
+            Section(0, 0, 576, 72);
+            Label(14, 12, 270, () => Text("WorkLevel", work.Level, WorkMeter.Duration(work.Level) / 60f), Accent, true);
+            Button(290, 5, 270, () => work.Level >= WorkMeter.MaxLevel ? Text("SpeedMax") :
+                $"{Text("SpeedUpgrade")}  {WorkMeter.Duration(work.Level + 1) / 60f:0.0}s", () => Send(true));
+            Label(14, 43, 548, () => work.Level >= WorkMeter.MaxLevel ? Text("SpeedMax") :
+                Text("FishCost", Text("SpeedBars" + WorkMeter.Material(work.Level)),
+                    UpgradeBars.Available(Main.LocalPlayer, WorkMeter.Material(work.Level)), WorkMeter.Cost(work.Level)), Muted, true);
+            Section(0, 80, 576, 152);
+            Label(14, 90, 548, () => Text(robot is WoodlandSentinelRobot ? "WorkWood" : "WorkHerbs",
+                work.Harvests, work.Plants, work.IdleTicks / 60), Accent, true);
+            Label(14, 120, 548, () => Text("Work" + work.State), left: true);
+            Label(14, 151, 548, () => Text("WorkHint"), Muted, true);
+            Button(14, 186, 548, () => Text(work.Logging ? "WorkLogOn" : "WorkLogOff"), () => Send(false));
         }
 
         private void ShowService(IStorageRobot robot)

@@ -8,9 +8,9 @@
 All five robots exchange every 100 coins for one of the next denomination on deposit, up to platinum. If change needs more space, they keep the original coins.
 
 Drag the title bar to save window positions. Set the miner limit in Server Settings (default 8, range 1–32). Right-click a miner and choose Pack to inspect its cargo. Craft miners with spare pickaxes.
-Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots light up nearby terrain with their thrusters. The glow softens while hovering.
+Garden & Woodland · Manage → Work for faster actions, stats and logs. Thrusters light the way and dim on hover.
 
-[b]v0.4.2  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
+[b]v0.5.0  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
 
 [b]1. Craft a Blank Robot at an Iron or Lead Anvil.[/b]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/blank.png[/img]
@@ -38,9 +38,9 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots
 五种机器人在钱币入库时自动按 100 进位，铜币、银币、金币依次兑换，最高到铂金币。空间不足以找零时保留原币。
 
 拖动标题栏可保存窗口位置。「服务器设置」可调整采矿机器人部署上限，默认 8 台，范围 1–32 台。右键矿工选择「背包」查看库存。闲置的普通镐可用于制作矿工。
-让机器人帮你收药草、砍树、钓鱼、采矿，或随行作战。飞行机器人的喷焰会照亮周围地形，悬停时光线变柔。
+花圃与林地巡卫在「管理 → 效率」升级动作、查看统计和日志。喷焰照明在悬停时变柔。
 
-[b]v0.4.2 · 公开测试版 · 单人和多人 · 九种语言[/b]
+[b]v0.5.0 · 公开测试版 · 单人和多人 · 九种语言[/b]
 
 [b]1. 在铁砧或铅砧旁制作空白机器人。[/b]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/blank.png[/img]

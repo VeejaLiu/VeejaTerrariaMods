@@ -1,4 +1,6 @@
-0.5.0 (Unreleased / 未发布)
+0.5.0 (Released / 发布于 2027-01-01)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · tModLoader 2026.10.3.1 · [Source 73fe0a1](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/73fe0a1197d8eb07ae0fa2bb5a714bb04e72cbac) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.5.0)
+SHA-256 `e0192785708936e4e5fd42e897d14e02a7a321bae6a749e6c96a4aea7bab911a`
 
 Faster Garden and Woodland Sentinels
 

@@ -6,7 +6,9 @@ description: "Track Robot Assistant releases, Steam Workshop status, new sentine
 
 <ReleaseBadge mod="robots" />
 
-## 0.5.0 · Pending release {#v0-5-0}
+## 0.5.0 · 2027-01-01 {#v0-5-0}
+
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.5.0)
 
 ### Faster Garden and Woodland Sentinels
 

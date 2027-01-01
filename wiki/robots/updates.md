@@ -6,7 +6,9 @@ description: "查看机器人助手的版本历史、创意工坊发布状态、
 
 <ReleaseBadge mod="robots" />
 
-## 0.5.0 · 待发布 {#v0-5-0}
+## 0.5.0 · 2027-01-01 {#v0-5-0}
+
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.5.0)
 
 ### 花圃与林地巡卫提速
 

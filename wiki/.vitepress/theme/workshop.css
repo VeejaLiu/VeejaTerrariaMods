@@ -71,7 +71,7 @@ html[lang="zh-CN"] .report .valley h1 {font-family:var(--vp-font-family-base); f
 .report .meta {display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-size:13px; color:var(--vp-c-text-2)}
 .report .meta b {font-size:14px; color:var(--vp-c-text-1)}
 .report .meta .tag {align-self:center}
-.report .feed p {margin-top:4px; font-size:14px; line-height:1.65; overflow-wrap:anywhere}
+.report .feed p {margin-top:4px; font-size:14px; line-height:1.65; overflow-wrap:anywhere; white-space:pre-wrap}
 .report .empty {font-size:14px; color:var(--vp-c-text-2)}
 
 .report .threads {display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px}

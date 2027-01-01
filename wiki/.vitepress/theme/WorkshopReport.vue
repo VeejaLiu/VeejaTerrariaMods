@@ -99,27 +99,26 @@ const tone = n => (n > 0 ? 'up' : n < 0 ? 'down' : 'flat')
       </div>
 
       <fieldset class="controls" :disabled="!ready">
-        <legend>{{ t('作者回复', 'Author replies') }}</legend>
+        <legend>{{ t('留言', 'Comments') }}</legend>
         <button type="button" :aria-pressed="filter === 'all'" @click="filter = 'all'">{{ t('全部', 'All') }}</button>
         <button v-for="mod in modCatalog.filter(m => comments[m.slug].length)" :key="mod.slug" type="button" :aria-pressed="filter === mod.slug" @click="filter = mod.slug">
           {{ name(mod) }} {{ comments[mod.slug].length }}
         </button>
       </fieldset>
       <ol class="panel feed" v-if="feed.length">
-        <li v-for="item in feed" :key="item.mod.slug + item.time + item.author">
+        <li v-for="(item, n) in feed" :key="item.mod.slug + item.time + item.author + n">
           <img :src="icon(item.mod.slug)" alt="" width="32" height="32">
           <div>
             <div class="meta">
               <b>{{ item.author }}</b>
-              <span class="tag">{{ t('作者', 'Author') }}</span>
-              <span class="tag">{{ t('摘要', 'Summary') }}</span>
+              <span class="tag">{{ item.author === 'Veeja' ? t('作者', 'Author') : t('玩家', 'Player') }}</span>
               <span>{{ name(item.mod) }} · {{ item.time }}</span>
             </div>
             <p>{{ item.text[l] }}</p>
           </div>
         </li>
       </ol>
-      <p v-else class="panel empty">{{ t('暂无作者回复。', 'No author replies yet.') }}</p>
+      <p v-else class="panel empty">{{ t('暂无留言。', 'No comments yet.') }}</p>
 
       <h2 id="discussions"><MessagesSquare/>{{ t('讨论区', 'Discussions') }}</h2>
       <div class="threads">

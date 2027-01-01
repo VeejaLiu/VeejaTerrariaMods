@@ -190,12 +190,15 @@ test('Workshop report snapshots and comments cover every mod', () => {
   const latest = snapshots.at(-1)
   const commentIndex = metrics.findIndex(m => m.key === 'comments')
   for (const slug of slugs) {
-    assert(comments[slug].length <= latest.mods[slug][commentIndex], slug + ': more replies than comments')
+    assert.equal(comments[slug].length, latest.mods[slug][commentIndex], slug + ': comment log out of sync')
     assert(threads[slug].bug && threads[slug].suggestion, slug + ': missing discussion threads')
     for (const item of comments[slug]) {
       assert.match(item.time, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/)
-      assert.equal(item.author, 'Veeja', slug + ': only author replies are published')
+      assert.match(item.author, /^(Veeja|[A-Z]\*\*\*)$/, slug + ': player names must be masked')
       assert(item.text.length === 2 && item.text.every(Boolean))
+      for (const text of item.text) {
+        assert.doesNotMatch(text, /Parasite|Hade|Zoey|7656\d{13}|[\w.+-]+@[\w.-]+\.\w+/, slug + ': privacy leak')
+      }
     }
   }
   for (const h of highlights) {
